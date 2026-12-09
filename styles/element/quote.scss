@@ -1,17 +1,24 @@
 @use "../utils" as *;
+@mixin quote-surface($color: currentColor, $fill: 0.05, $edge: 0.08) {
+    background-color: oklch(from #{$color} l c h / #{$fill});
+    outline: 0.5px solid oklch(from #{$color} l c h / #{$edge});
+    outline-offset: -0.5px;
+    @include superellipse-use($radius-block);
+}
 .b3-typography blockquote,
 .b3-typography .bq,
 .protyle-wysiwyg blockquote,
 .protyle-wysiwyg .bq,
 .mindmap-view__content blockquote,
 .mindmap-view__content .bq {
-    background-color: oklch(from currentColor l c h / 0.05);
-    outline: 0.5px solid oklch(from currentColor l c h / 0.08);
-    outline-offset: -0.5px;
+    @include quote-surface;
     padding: 10px 16px;
     margin: 0.4em 0;
-    @include superellipse-use($radius-block);
     &::before {
         display: none;
     }
+}
+.card__v2-occlusion[data-flashcard-occlusion-id] {
+    @include quote-surface(var(--b3-protyle-inline-mark-background), 0.1, 0.22);
+    box-shadow: none;
 }

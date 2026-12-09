@@ -77,14 +77,10 @@
         display: block;
     }
     &.dragover__bottom::after {
-        bottom: -3px;
+        bottom: 0;
     }
     &.dragover__top:first-child::after {
         top: 0;
-    }
-    &.dragover__bottom:last-child::after,
-    &.dragover__bottom:has(+ .tag-tree__drag-source)::after {
-        bottom: 0;
     }
 }
 .tag-tree__list > .tag-tree__drag-source {

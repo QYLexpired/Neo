@@ -4,8 +4,11 @@
 > 重要提醒：必须安装并启用主题的配套插件[Neo+](siyuan://bazaar/plugins/Neo-Plus/readme)
 ## 更新日志
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
-### <span style="font-family: neo;">1.8.7</span>
-- 适配主菜单按钮样式
+### <span style="font-family: neo;">1.8.8</span>
+- 适配思源3.9.0
+    - 适配闪卡管理、统计页面
+    - 适配图片遮挡、分组挖空、单选/多选闪卡
+    - 适配主菜单按钮变更
 - 修复表格固定标题行/列失效的问题
 ## 说明
 - 主题的部分样式和功能无法仅通过CSS实现，因此必须安装并启用主题的配套插件：[Neo+](https://github.com/QYLexpired/Neo-Plus)（点击[此处](siyuan://bazaar/plugins/Neo-Plus/readme)跳转至Neo+集市页）

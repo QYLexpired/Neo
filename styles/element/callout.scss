@@ -19,9 +19,7 @@
 .b3-typography .callout,
 .protyle-wysiwyg .callout,
 .mindmap-view__content .callout {
-    background-color: oklch(from currentColor l c h / 0.08);
-    outline: 0.5px solid oklch(from currentColor l c h / 0.1);
-    outline-offset: -0.5px;
+    @include callout-surface;
     padding: 16px 16px 10px 16px;
     margin: 0.4em 0;
     @include superellipse-use($radius-block);

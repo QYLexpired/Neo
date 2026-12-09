@@ -1,4 +1,5 @@
 @use "../utils" as *;
+@use "appearance" as *;
 // center tab
 body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
     // 修正渐隐颜色
@@ -71,10 +72,7 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
                 }
             }
             &.item--focus {
-                background-color: oklch(from var(--b3-theme-background) l c h / 0.7) !important;
-                box-shadow: var(--neo-main-shadow);
-                color: var(--b3-theme-on-background);
-                animation: neo-tab-focus 0.2s var(--neo-ease-out-2);
+                @include tab-selected(!important);
                 body.body--blur & {
                     background-color: oklch(from var(--b3-theme-background) l c h / 0.7) !important;
                     box-shadow: var(--neo-main-shadow) !important;
@@ -123,16 +121,7 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
             }
             overflow: visible;
             &::before {
-                content: "";
-                position: absolute;
-                left: -3.5px;
-                top: 50%;
-                transform: translateY(-50%);
-                background-color: var(--b3-border-color-trans);
-                height: calc(100% - 8px);
-                width: 1px;
-                pointer-events: none;
-                transition: var(--b3-transition);
+                @include tab-divider;
             }
         }
         &:empty {

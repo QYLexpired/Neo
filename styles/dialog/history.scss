@@ -32,10 +32,7 @@
     background-color: transparent;
 }
 .history__file-modes > .b3-button {
-    @include button-outline;
-    &[aria-pressed="true"] {
-        @include button-solid(primary);
-    }
+    @include button-toggle;
     &:focus-visible {
         outline: 2px solid var(--neo-input-primary);
         outline-offset: 2px;

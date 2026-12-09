@@ -1,0 +1,18 @@
+@mixin tab-selected($priority: null) {
+    background-color: oklch(from var(--b3-theme-background) l c h / 0.7) $priority;
+    box-shadow: var(--neo-main-shadow);
+    color: var(--b3-theme-on-background);
+    animation: neo-tab-focus 0.2s var(--neo-ease-out-2);
+}
+@mixin tab-divider {
+    content: "";
+    position: absolute;
+    left: -3.5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--b3-border-color-trans);
+    height: calc(100% - 8px);
+    width: 1px;
+    pointer-events: none;
+    transition: var(--b3-transition);
+}

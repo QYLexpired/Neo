@@ -125,6 +125,12 @@
         @include contrast-color($var);
     }
 }
+@mixin button-toggle {
+    @include button-outline;
+    &[aria-pressed="true"] {
+        @include button-solid(primary);
+    }
+}
 @mixin chip-removable {
     transition: var(--b3-transition), padding 200ms var(--neo-ease-out-3);
     $offset: 16px;
@@ -270,6 +276,8 @@
 .ai-editor-panel__actions,
 .sync-checkout__actions,
 .memory-manager__actions,
+.card__v2-preview-actions,
+.card__v2-completion-actions,
 .agent-chat__confirm-actions,
 .agent-chat__question-submit,
 .agent-chat__msg--editing .agent-chat__msg-actions {
@@ -285,6 +293,11 @@
     .b3-button--remove {
         @include button-translucent(error);
     }
+}
+.card__v2-preview-actions > .b3-button--outline,
+.card__v2-completion-actions > .b3-button--outline,
+.card__v2-picker-actions > .b3-button--outline {
+    @include button-outline-hover-solid(primary);
 }
 // 添加自定义属性
 .b3-button[data-action="addCustom"] {

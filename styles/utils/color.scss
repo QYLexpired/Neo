@@ -12,6 +12,11 @@
         #{$property}: oklch(from var(#{$var}) var(--_contrast-color-l-limit) clamp(0, calc(c * 0.5 + 0.04 + sign(l - var(--_contrast-color-l-threshold)) * (c * 0.55 + 0.12)), 0.5) h / #{$alpha});
     }
 }
+@mixin callout-surface {
+    background-color: oklch(from currentColor l c h / 0.08);
+    outline: 0.5px solid oklch(from currentColor l c h / 0.1);
+    outline-offset: -0.5px;
+}
 @mixin light-color {
     // default
     --neo-default-base: #6a85e3;

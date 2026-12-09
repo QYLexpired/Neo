@@ -50,23 +50,10 @@
     }
 }
 @container gallery-item (min-width: 200px) {
-    .av__gallery-fields:first-child + .av__gallery-actions {
-        position: relative;
-        top: auto;
-        align-self: flex-end;
-        order: -1;
-        margin-top: 4px;
-    }
-    .av__gallery-fields:first-child:has(> .av__gallery-field:first-child[data-empty="false"] > .av__cell[data-dtype="block"]) {
-        > .av__gallery-field:first-child {
-            box-sizing: border-box;
-            padding-right: 64px;
-        }
-        + .av__gallery-actions {
-            position: absolute;
-            top: 4px;
-            margin-top: 0;
-        }
+    .av__gallery-fields:first-child > .av__gallery-field--full-row:first-child,
+    .av__gallery-fields:first-child > .av__gallery-field--full-row:nth-child(1 of [data-empty="false"]) {
+        box-sizing: border-box;
+        padding-right: 64px;
     }
     .av__gallery-field.av__gallery-field--name {
         display: flex;
