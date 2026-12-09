@@ -1,7 +1,13 @@
 $resize-mark-gap: 4px;
+$resize-mark-length: 24px;
 $resize-mark-thickness: 3px;
+$resize-mark-radius: 2px;
 $resize-mark-outset: $resize-mark-gap + $resize-mark-thickness;
 $resize-corner-mark-size: 16px;
+$resize-mark-opacity: 0.5;
+$resize-opacity-duration: 0.3s;
+$resize-hover-scale: 1.2;
+$resize-scale-transition: 0.6s var(--neo-ease-spring-3);
 .protyle-wysiwyg[data-readonly="true"] .protyle-action__drag,
 .protyle-wysiwyg[data-readonly="true"] .protyle-block-resize {
     display: none !important;
@@ -10,9 +16,9 @@ $resize-corner-mark-size: 16px;
     box-shadow: none;
     background-color: transparent;
     color: var(--b3-theme-on-background);
-    transition: 0.3s;
+    transition: $resize-opacity-duration;
     &::after {
-        transition: scale 0.6s var(--neo-ease-spring-3);
+        transition: scale $resize-scale-transition;
     }
     &[data-resize-axis="width"]::after {
         translate: 0 -50%;
@@ -25,7 +31,7 @@ $resize-corner-mark-size: 16px;
     &:hover {
         opacity: 1;
         &::after {
-            scale: 1.2;
+            scale: $resize-hover-scale;
         }
     }
     &:hover,
@@ -42,13 +48,16 @@ $resize-corner-mark-size: 16px;
 .agent-chat__input-area:hover .agent-chat__input-resize,
 .mindmap-view:hover {
     .protyle-block-resize {
-        opacity: 0.5;
+        opacity: $resize-mark-opacity;
         &:hover,
         &:focus-visible,
         &.touch-resize-active {
             opacity: 1;
         }
     }
+}
+.agent-chat__input-resize .protyle-block-resize[data-resize-axis="height"] {
+    top: -12px;
 }
 .protyle-image-resize > .protyle-block-resize,
 [data-type="NodeIFrame"] > .iframe-content > .protyle-block-resize,
@@ -139,5 +148,65 @@ $resize-corner-mark-size: 16px;
         bottom: auto;
         translate: -50% -50%;
         transform-origin: center;
+    }
+}
+.protyle-table-control__table-height {
+    translate: 0 (10px + $resize-mark-gap + $resize-mark-thickness * 0.5);
+    &::before,
+    &:hover::before,
+    &:focus-visible::before {
+        background-color: var(--b3-theme-on-background);
+    }
+    &::before {
+        width: $resize-mark-length;
+        height: $resize-mark-thickness;
+        border-radius: $resize-mark-radius;
+        opacity: $resize-mark-opacity;
+        transform-origin: center top;
+        transition: opacity $resize-opacity-duration, scale $resize-scale-transition;
+    }
+    &:hover::before,
+    &:focus-visible::before,
+    &:active::before {
+        opacity: 1;
+        scale: $resize-hover-scale;
+        @starting-style {
+            opacity: $resize-mark-opacity;
+            scale: 1;
+        }
+    }
+}
+.mindmap-view__node-width-handle {
+    &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+        width: $resize-mark-thickness;
+        height: min($resize-mark-length, 100%);
+        border-radius: $resize-mark-radius;
+        background-color: var(--b3-theme-on-background);
+        opacity: $resize-mark-opacity;
+        transition: opacity $resize-opacity-duration, scale $resize-scale-transition;
+        pointer-events: none;
+    }
+    &[data-width-side=left] {
+        border-left-color: transparent;
+        margin-left: -3px;
+        &::before {
+            left: calc(50% - 6px);
+        }
+    }
+    &[data-width-side=right] {
+        border-right-color: transparent;
+        margin-right: -3px;
+        &::before {
+            right: calc(50% - 6px);
+        }
+    }
+    &:hover::before,
+    &:active::before {
+        opacity: 1;
+        scale: $resize-hover-scale;
     }
 }

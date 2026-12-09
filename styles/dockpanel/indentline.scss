@@ -13,6 +13,7 @@
     --_indent-arrow-half-width: 7px;
 }
 .file-tree,
+body > .tag-tree__list,
 .fn__flex-column[data-type="sidebar-file"],
 .fn__flex-column[data-type="sidebar-outline"],
 .fn__flex-column[data-type="sidebar-tag"],
@@ -102,5 +103,22 @@
     --_indentline-source-step: 20;
     .b3-list-item[data-treetype] {
         --_indentline-source-step: 18;
+    }
+}
+body > .tag-tree__list > .b3-list-item {
+    margin-inline: 0;
+}
+html[data-frontend="mobile"] body > .tag-tree__list {
+    --_indentline-step-number: 24;
+    > .file-tree__row {
+        --file-tree-toggle-padding: 8px;
+        font-size: 16px;
+        line-height: 40px;
+    }
+    .b3-list-item__toggle {
+        padding-inline-end: var(--file-tree-toggle-padding);
+    }
+    .b3-list-item__graphic {
+        margin-inline-end: 6px;
     }
 }

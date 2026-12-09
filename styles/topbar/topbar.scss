@@ -2,8 +2,8 @@
 .toolbar__item {
     @include icon;
 }
-#barWorkspace {
-    --_barWorkspace-gradient: linear-gradient(
+#barMainMenu {
+    --_bar-main-menu-gradient: linear-gradient(
         in oklch to bottom,
         var(--b3-theme-on-surface) 0%,
         var(--b3-theme-on-surface) 20%,
@@ -21,7 +21,7 @@
         var(--b3-theme-on-background) 100%
     );
     .neo-mode-dark & {
-        --_barWorkspace-gradient: linear-gradient(
+        --_bar-main-menu-gradient: linear-gradient(
             in oklch to bottom,
             var(--b3-theme-on-surface) 0%,
             var(--b3-theme-on-surface) 20%,
@@ -50,14 +50,14 @@
         .toolbar__text {
             color: var(--b3-theme-on-background);
             -webkit-text-fill-color: transparent;
-            background-image: var(--_barWorkspace-gradient);
+            background-image: var(--_bar-main-menu-gradient);
             background-size: 100% 500%;
             background-position: 0 0;
             background-repeat: no-repeat;
             background-clip: text;
             -webkit-background-clip: text;
             transition: color 0s;
-            animation: neo-barWorkspace-sweep 0.75s var(--neo-ease-out-2) both;
+            animation: neo-bar-main-menu-sweep 0.75s var(--neo-ease-out-2) both;
         }
     }
     .toolbar__svg {
@@ -68,7 +68,7 @@
         height: unset;
     }
 }
-@keyframes neo-barWorkspace-sweep {
+@keyframes neo-bar-main-menu-sweep {
     from {
         background-position: 0 0;
     }
@@ -95,6 +95,9 @@
         padding: 13.25px 9px;
         padding-right: 14px;
     }
+}
+.toolbar__window-gap {
+    display: none !important;
 }
 #windowControls {
     z-index: 5 !important;

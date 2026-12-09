@@ -4,12 +4,9 @@
 > **Requires the [Neo+](siyuan://bazaar/plugins/Neo-Plus/readme) companion plugin.** Make sure it's installed and enabled before you start.
 ## <span style="font-family: neo;">Changelog</span>
 See the [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) for the full update history.
-### <span style="font-family: neo;">1.8.6</span>
-- Added support for SiYuan 3.8.11
-    - Removed Neo's custom styling for mind map nodes
-    - Updated styling for the built-in color picker
-    - Updated styling for the built-in date picker
-- Redesigned text fields in menus
+### <span style="font-family: neo;">1.8.7</span>
+- Updated styling for main menu buttons
+- Fixed an issue where pinned table header rows and columns did not work
 ## <span style="font-family: neo;">Notes</span>
 - [Neo+](https://github.com/QYLexpired/Neo-Plus) is required because some of Neo's features cannot be implemented with CSS alone. Install and enable the plugin before using the theme ([open its Bazaar page](siyuan://bazaar/plugins/Neo-Plus/readme)).
 - Neither the Neo theme nor the Neo+ plugin modifies document data. You can enable or disable them at any time without any migration.

@@ -1,16 +1,16 @@
 @use "../utils" as *;
 @use "../tooltip" as *;
 $table-border-color: oklch(from currentColor l c h / 0.2);
+@mixin table-frame {
+    border: 1px solid $table-border-color;
+    @include superellipse-use($radius-block);
+}
 .b3-typography table,
 .protyle-wysiwyg table,
 .mindmap-view__content table {
     --b3-table-even-background: oklch(from currentColor l c h / 0.05);
-    outline: 1px solid $table-border-color !important; // 覆盖.protyle-wysiwyg [data-node-id] [spellcheck]:focus { outline: none; }
-    outline-offset: -1px;
-    border: none;
-    padding: 1px;
-    overflow: hidden;
-    @include superellipse-use($radius-block);
+    overflow: clip;
+    @include table-frame;
     caption {
         border-bottom: 1px solid $table-border-color;
         &[style*="caption-side: bottom"] {
@@ -46,6 +46,30 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
     thead::after,
     tbody:last-of-type::after {
         border: unset;
+    }
+}
+.protyle-wysiwyg,
+.table__cell-rich {
+    .table[custom-pinthead="true"] > div:first-child,
+    .table[custom-sy-table-pin-column="true"] > div:first-child {
+        box-sizing: border-box;
+        width: fit-content;
+        max-width: calc(100% - var(--b3-table-add-column-space, 0px));
+        --b3-table-end-margin: 0px;
+        @include table-frame;
+        > table {
+            border: 0;
+            box-shadow: none;
+        }
+    }
+    .table[custom-pinthead="true"] > div:first-child > table {
+        > thead {
+            box-shadow: none;
+        }
+        > thead::after,
+        + .protyle-action__table::before {
+            content: none;
+        }
     }
 }
 .b3-typography,

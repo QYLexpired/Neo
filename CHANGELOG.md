@@ -1,3 +1,8 @@
+### v1.8.7 / 2026-12-09
+- 适配主菜单按钮样式
+- 修复表格固定标题行/列失效的问题
+- Updated styling for main menu buttons
+- Fixed an issue where pinned table header rows and columns did not work
 ### v1.8.6 / 2026-11-20
 - 适配思源3.8.11
     - 移除主题对思维导图节点样式的修改

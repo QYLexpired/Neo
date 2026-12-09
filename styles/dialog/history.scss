@@ -21,17 +21,25 @@
     background-color: transparent;
     font-weight: bold;
 }
-.history__diff-filters {
+.history__diff-filters,
+.history__action,
+.history__compare-label,
+.history__compare-message {
     border-bottom: unset;
 }
-.history__action {
-    border-bottom: unset;    
+.history__compare-panel,
+.history__compare-message {
+    background-color: transparent;
 }
-.history__compare-panel {
-    background-color: transparent;    
-}
-.history__compare-label {
-    border-bottom: unset;   
+.history__file-modes > .b3-button {
+    @include button-outline;
+    &[aria-pressed="true"] {
+        @include button-solid(primary);
+    }
+    &:focus-visible {
+        outline: 2px solid var(--neo-input-primary);
+        outline-offset: 2px;
+    }
 }
 .history__snapshot-toolbar {
     .b3-button--text {
@@ -78,4 +86,13 @@
 .history__compare-panel:first-child [data-history-diff~="only"],
 .history__compare-panel:first-child [data-history-diff="inline"] {
     background-color: oklch(from var(--b3-theme-error) l c h / 0.2) !important;
+}
+.history__compare-panel {
+    .history__diff--filtered[data-history-diff],
+    .history__diff--filtered [data-history-diff="inline"] {
+        background-color: transparent !important;
+    }
+    .history__diff--filtered[data-history-diff~="modified"] {
+        animation: none;
+    }
 }
