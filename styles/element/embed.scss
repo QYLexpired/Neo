@@ -6,6 +6,12 @@
     padding: 10px 16px;
     box-shadow: var(--neo-main-shadow);
     @include superellipse-use($radius-block);
+    @media screen, print {
+        html[data-ui-density="compact"] &,
+        html.neo-pdfexport-density-compact & {
+            padding: 6px 10px;
+        }
+    }
     .protyle-wysiwyg__embed {
         border-color: var(--b3-border-color-trans);
     }

@@ -3,6 +3,83 @@
 .protyle {
     background-color: transparent;
 }
+@media screen, print {
+    $line-box: calc(var(--_compact-editor-lineheight) * 1em);
+    :where(html[data-ui-density="compact"], html.neo-pdfexport-density-compact) {
+        --_compact-editor-lineheight: 1.5;
+        --neo-list-item-padding-block: 2px;
+        $list-item-height: calc($line-box + 2 * var(--neo-list-item-padding-block));
+        .b3-typography {
+            line-height: var(--_compact-editor-lineheight);
+        }
+        .b3-typography,
+        .protyle-wysiwyg,
+        .table__cell-rich,
+        .mindmap-view__content {
+            li > p,
+            & > p,
+            blockquote > p,
+            [data-node-id],
+            .mindmap-view__preview-block,
+            [data-table-cell-node] {
+                line-height: var(--_compact-editor-lineheight);
+            }
+            li > p {
+                padding-block: var(--neo-list-item-padding-block);
+                margin-block: 1px;
+            }
+            table tr {
+                height: calc($line-box + 9px);
+            }
+        }
+        .protyle-wysiwyg,
+        .table__cell-rich {
+            [data-node-id],
+            [data-table-cell-node] {
+                [spellcheck],
+                [data-table-cell-content] {
+                    min-height: $line-box;
+                }
+                &.li {
+                    min-height: $list-item-height;
+                    margin-block: 1px;
+                    &::before {
+                        top: calc($list-item-height + 4px);
+                        height: calc(100% - $list-item-height - 4px);
+                    }
+                    & > .protyle-action {
+                        height: $list-item-height;
+                        line-height: $list-item-height;
+                    }
+                    & > [data-type="NodeParagraph"],
+                    & > [data-type="NodeHeading"] {
+                        padding-block: var(--neo-list-item-padding-block);
+                    }
+                }
+            }
+        }
+    }
+    @scope (html[data-ui-density="compact"], html.neo-pdfexport-density-compact) to (.av, .av__panel, .protyle-db-attr, .protyle-db-row) {
+        .b3-typography,
+        .protyle-wysiwyg,
+        .table__cell-rich,
+        .mindmap-view__content {
+            & > p,
+            blockquote > p,
+            [data-type="NodeParagraph"] {
+                padding-block: 2px;
+                margin-block: 1px;
+            }
+            table tr {
+                height: calc($line-box + 5px);
+            }
+            table td,
+            table th {
+                padding: 2px 6px;
+            }
+        }
+    }
+}
 .fullscreen {
     background-color: var(--b3-theme-background);
     @include frostedglass($blur: l, $color: background, $scope: global);

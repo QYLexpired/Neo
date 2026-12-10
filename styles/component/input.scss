@@ -2,6 +2,8 @@
 @use "button" as *;
 $input-height: 28px;
 $input-font-size: 13px;
+$menu-padding: var(--_menu-padding);
+$menu-offset: calc(-1 * $menu-padding);
 @mixin input-outline {
     outline: 2px none transparent;
     outline-offset: -3px;
@@ -43,11 +45,11 @@ $input-font-size: 13px;
         }
     }
 }
-@mixin menu-search($inline-margin: 0, $top-margin: -8px) {
+@mixin menu-search($inline-margin: 0, $top-margin: $menu-offset) {
     margin-left: $inline-margin !important;
     margin-right: $inline-margin !important;
     margin-top: $top-margin !important;
-    padding: 8px;
+    padding: $menu-padding;
     height: auto;
     min-height: unset;
     border-radius: 0;
@@ -71,7 +73,7 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         appearance: base-select;
         color: var(--b3-theme-on-background);
         border: none;
-        padding: 8px;
+        padding: $menu-padding;
         background-color: var(--b3-theme-background);
         @include superellipse-use($radius-card);
         @include frostedglass-menu;
@@ -84,8 +86,8 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         @include superellipse-use($radius-item);
         display: flex;
         align-items: center;
-        padding: 0 8px;
-        line-height: 24px;
+        padding: 0 $menu-padding;
+        line-height: var(--_menu-item-lineheight);
         outline: unset;
         &:hover {
             background-color: var(--neo-menu-primary);
@@ -163,8 +165,7 @@ body.body--linux .b3-select { // body用来覆盖思源样式
     }
     .b3-menu__filter > .fn__flex > &,
     .b3-menu__filter > & {
-        margin-left: -8px !important;
-        margin-right: -8px !important;
+        margin-inline: $menu-offset !important;
     }
     .search__header & {
         box-shadow: none !important;
@@ -195,20 +196,22 @@ html[data-frontend*="desktop"] {
         margin: 0;
         padding: 0;
         > .b3-text-field {
-            @include menu-search(-8px);
+            @include menu-search($menu-offset);
             display: block;
-            width: calc(100% + 16px);
+            width: calc(100% + 2 * $menu-padding);
         }
     }
     .b3-menu__submenu > .b3-menu__items > div:first-child > .b3-text-field[data-menu-keymap="true"] {
-        @include menu-search(-8px);
+        @include menu-search($menu-offset);
         display: block;
-        width: calc(100% + 16px);
+        width: calc(100% + 2 * $menu-padding);
     }
     .b3-menu[data-name="av-new-item-content-template"] .b3-menu__custom > [data-menu="true"] > .b3-text-field {
-        @include menu-search(-12px, -12px);
+        $template-inset: calc($menu-padding + 4px);
+        $template-offset: calc(-1 * $template-inset);
+        @include menu-search($template-offset, $template-offset);
         display: block;
-        width: calc(100% + 24px);
+        width: calc(100% + 2 * $template-inset);
     }
 }
 $slider-thumb-border-width: 0;

@@ -6,6 +6,15 @@
 :root {
     --_heading-color: var(--b3-theme-on-background);
 }
+@media screen, print {
+    html[data-ui-density="compact"],
+    html.neo-pdfexport-density-compact {
+        --_heading-margin-top: 0.4em;
+        .protyle-content > .protyle-top .protyle-title {
+            margin-top: 22px;
+        }
+    }
+}
 .neo-element-heading-colored-on {
     --_element-heading-colored-base: oklch(from var(--b3-theme-base) clamp(0.55, l, 0.68) max(c, 0.2) h);
     --_element-heading-colored-initial-hue: h;
@@ -34,7 +43,7 @@
         .h#{$i} {
             @include superellipse-use($radius-block);
             color: var(--_heading-color);
-            margin-top: 1.2em;
+            margin-top: var(--_heading-margin-top, 1.2em);
             line-height: 1.5;
             &[fold="1"] {
                 &::before {

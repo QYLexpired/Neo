@@ -34,11 +34,16 @@
     border: unset;
     background-color: transparent !important; // 覆盖内联
     overflow-y: auto;
+    html[data-ui-density="compact"] & {
+        --_config-nav-line-height: 24px;
+        --_config-nav-margin-block: 2px;
+        padding-block: 4px;
+    }
     .b3-list-item {
         @include superellipse-use($radius-item);
-        line-height: 26px;
+        line-height: var(--_config-nav-line-height, 26px);
         padding: 0 4px; // default
-        margin: 4px 8px;
+        margin: var(--_config-nav-margin-block, 4px) 8px;
         &:first-child {
             margin-top: 0;
         }

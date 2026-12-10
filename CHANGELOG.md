@@ -1,3 +1,16 @@
+### v1.8.8 / 2026-12-10
+- 适配思源3.9.0
+    - 适配闪卡管理、统计页面
+    - 适配图片遮挡、分组挖空、单选/多选闪卡
+- 适配紧凑模式
+- 调整Neo菜单结构
+- 优化多列斜杠菜单布局
+- Added support for SiYuan 3.9.0
+    - Updated styling for the flashcard management and statistics pages
+    - Added styling for image occlusion, grouped cloze deletions, and single- and multiple-choice flashcards
+- Added support for Compact Mode
+- Reorganized the Neo menu
+- Improved the multicolumn slash menu layout
 ### v1.8.7 / 2026-12-09
 - 适配主菜单按钮样式
 - 修复表格固定标题行/列失效的问题

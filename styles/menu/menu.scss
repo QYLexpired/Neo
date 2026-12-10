@@ -84,16 +84,27 @@
         @include frostedglass-luminous($luminous-type);
     }
 }
+:root {
+    --_menu-padding: 8px;
+    --_menu-item-lineheight: 24px;
+}
+:root[data-ui-density="compact"] {
+    --_menu-padding: 6px;
+    --_menu-item-lineheight: 22px;
+}
 .b3-menu,
 .b3-menu__submenu {
     @include menu-container-common;
-    --b3-ui-menu-padding: 8px 0;
-    --b3-ui-menu-item-padding: 0 8px;
+    --b3-ui-menu-padding: var(--_menu-padding) 0;
+    --b3-ui-menu-item-padding: 0 var(--_menu-padding);
+}
+.b3-menu__submenu {
+    padding: var(--b3-ui-menu-padding);
 }
 .b3-menu__items {
     box-sizing: border-box; // 修复 https://github.com/QYLexpired/Neo/issues/83
-    padding: 8px;
-    margin: -8px 0; // 给贴边的菜单输入框留出聚焦环空间
+    padding: var(--_menu-padding);
+    margin: calc(-1 * var(--_menu-padding)) 0; // 给贴边的菜单输入框留出聚焦环空间
 }
 .b3-menu__item {
     background-color: transparent;
@@ -142,7 +153,7 @@
     @include menu-item-child-trans-current;
 }
 .b3-menu__item {
-    line-height: 24px;
+    line-height: var(--_menu-item-lineheight);
     @include superellipse-use($radius-item);
     @include menu-item-child-trans-origin;
     @include menu-item-child {
@@ -159,8 +170,8 @@
 }
 .b3-menu__separator {
     background-color: var(--b3-border-color-trans);
-    width: calc(100% - 16px);
-    margin: 4px 8px;
+    width: calc(100% - 2 * var(--_menu-padding));
+    margin: 4px var(--_menu-padding);
 }
 .neo-menu-item-second-icon {
     margin-right: 0;

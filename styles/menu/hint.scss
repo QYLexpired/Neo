@@ -2,6 +2,7 @@
 @use "menu" as *;
 .protyle-hint {
     @include menu-container-common-simple;
+    padding: var(--_menu-padding) 0;
     animation: neo-hint-menu-entrance 0.45s var(--neo-ease-spring-2);
     transform-origin: center;
     transition: none;
