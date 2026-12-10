@@ -88,6 +88,7 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         align-items: center;
         padding: 0 $menu-padding;
         line-height: var(--_menu-item-lineheight);
+        min-block-size: 1lh;
         outline: unset;
         &:hover {
             background-color: var(--neo-menu-primary);
