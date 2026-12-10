@@ -87,6 +87,8 @@
 .b3-menu,
 .b3-menu__submenu {
     @include menu-container-common;
+    --b3-ui-menu-padding: 8px 0;
+    --b3-ui-menu-item-padding: 0 8px;
 }
 .b3-menu__items {
     box-sizing: border-box; // 修复 https://github.com/QYLexpired/Neo/issues/83

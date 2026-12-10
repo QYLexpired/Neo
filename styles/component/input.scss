@@ -1,5 +1,7 @@
 @use "../utils" as *;
 @use "button" as *;
+$input-height: 28px;
+$input-font-size: 13px;
 @mixin input-outline {
     outline: 2px none transparent;
     outline-offset: -3px;
@@ -12,10 +14,10 @@
 }
 @mixin input-common($focus: focus) {
     @include superellipse-use($radius-item);
-    height: 28px;
-    min-height: 28px;
+    height: $input-height;
+    min-height: $input-height;
     line-height: 20px;
-    font-size: 13px;
+    font-size: $input-font-size;
     caret-color: currentColor;
     color: var(--b3-theme-on-background);
     background-color: var(--b3-list-hover);
@@ -40,6 +42,20 @@
             @include input-outline-active;
         }
     }
+}
+@mixin menu-search($inline-margin: 0, $top-margin: -8px) {
+    margin-left: $inline-margin !important;
+    margin-right: $inline-margin !important;
+    margin-top: $top-margin !important;
+    padding: 8px;
+    height: auto;
+    min-height: unset;
+    border-radius: 0;
+    border-bottom: 1px solid var(--b3-border-color-trans);
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: transparent;
+    @include superellipse-use($radius-card $radius-card 0 0);
 }
 .b3-select,
 body.body--windows .b3-select,
@@ -89,45 +105,61 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         }
     }
 }
-.av__panel .b3-menu .av__filter-row,
-.av__panel .b3-menu .av__filter-group-left {
-    .b3-select,
-    .b3-text-field--text {
+.av__panel .b3-menu .av__filter-row .b3-select,
+.av__panel .b3-menu .av__filter-row .b3-text-field--text,
+.av__panel .b3-menu .av__filter-group-left .b3-select,
+.av__panel .b3-menu .av__filter-group-left .b3-text-field--text,
+.custom-attr .av__row[data-col-id] .b3-text-field--text,
+.av__template-editor .custom-attr .av__row .b3-select,
+.av__template-editor .custom-attr .av__row .b3-text-field {
+    background-color: var(--b3-list-hover);
+    box-shadow: unset;
+    border: unset;
+    @include superellipse-use($radius-item);
+    @include input-outline;
+    &:hover {
         background-color: var(--b3-list-hover);
         box-shadow: unset;
-        border: unset;
-        @include superellipse-use($radius-item);
-        @include input-outline;
-        &:hover {
-            background-color: var(--b3-list-hover);
-            box-shadow: unset;
-        }
-        &:focus {
-            background-color: var(--b3-list-hover);
-            box-shadow: unset;
-            @include input-outline-active;
-            transition-delay: 0s;
-        }
     }
+    &:focus {
+        background-color: var(--b3-list-hover);
+        box-shadow: unset;
+        @include input-outline-active;
+        transition-delay: 0s;
+    }
+}
+.av__template-editor .custom-attr .av__row {
+    .b3-select,
+    .b3-text-field {
+        height: $input-height;
+        min-height: $input-height;
+    }
+    .b3-text-field {
+        padding: 4px 8px;
+    }
+    textarea.b3-text-field {
+        height: auto;
+    }
+}
+.av__automation-value .b3-text-field--text:focus {
+    @include input-outline-active;
+    transition-delay: 0s;
 }
 .b3-text-field {
     @include input-common;
+    &.b3-text-field--touch {
+        min-height: 44px;
+    }
+    .av__panel .b3-menu .av__select-dropdown &,
+    .av__automation-filter .av__select-dropdown & {
+        font-size: $input-font-size;
+    }
     .protyle-hint > &,
+    .protyle-util > .fn__flex-column > &:first-child,
     .b3-menu__filter > .fn__flex > &,
     .b3-menu__filter > &,
     .b3-menu > & {
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        margin-top: -8px !important;
-        padding: 8px;
-        height: auto;
-        min-height: unset;
-        border-radius: 0;
-        border-bottom: 1px solid var(--b3-border-color-trans);
-        outline: none !important;
-        box-shadow: none !important;
-        background-color: transparent;
-        @include superellipse-use($radius-card $radius-card 0 0);
+        @include menu-search;
     }
     .b3-menu__filter > .fn__flex > &,
     .b3-menu__filter > & {
@@ -155,6 +187,28 @@ body.body--linux .b3-select { // body用来覆盖思源样式
     }
     .neo-mobile .toolbar--dark & {
         background-color: var(--b3-theme-background) !important;    
+    }
+}
+html[data-frontend*="desktop"] {
+    .window-workspace__search,
+    .av__panel > .b3-menu > .b3-menu__items.fn__flex-column > .b3-menu__item.fn__flex-shrink[data-type="nobg"]:first-child {
+        margin: 0;
+        padding: 0;
+        > .b3-text-field {
+            @include menu-search(-8px);
+            display: block;
+            width: calc(100% + 16px);
+        }
+    }
+    .b3-menu__submenu > .b3-menu__items > div:first-child > .b3-text-field[data-menu-keymap="true"] {
+        @include menu-search(-8px);
+        display: block;
+        width: calc(100% + 16px);
+    }
+    .b3-menu[data-name="av-new-item-content-template"] .b3-menu__custom > [data-menu="true"] > .b3-text-field {
+        @include menu-search(-12px, -12px);
+        display: block;
+        width: calc(100% + 24px);
     }
 }
 $slider-thumb-border-width: 0;

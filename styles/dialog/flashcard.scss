@@ -66,7 +66,8 @@
     .card__icon {
         display: none;
     }
-    &[data-type="show"] {
+    &[data-type="show"],
+    &[data-type="finish"] {
         @include button-solid(primary);
         padding: 8px;
     }
@@ -240,9 +241,6 @@
         font-size: initial;
         font-weight: bold;
     }
-    > * {
-        display: none;
-    }
 }
 .card__v2-choice-option {
     @include superellipse-use($radius-item);
@@ -257,6 +255,10 @@
     &:hover {
         @include callout-surface;
     }
+}
+.card__v2-answer-result--correct,
+.card__v2-answer-result--incorrect {
+    @include callout-surface;
 }
 .card__v2-answer-input--correct {
     --neo-input-primary: oklch(from var(--b3-card-success-color) l c h / 0.5);
@@ -395,13 +397,15 @@
 }
 .card__v2-session .block__icon:focus-visible,
 .card__v2-session-actions > .b3-button:focus-visible,
+.card__v2-image-review-controls > .block__icon:focus-visible,
 .card__v2-image-selection-tools > .b3-button:focus-visible,
 .card__v2-preview-actions > .b3-button:focus-visible,
 .card__v2-completion-actions > .b3-button:focus-visible,
 .card__stats-tabs > .b3-button:focus-visible,
 .card__stats-range > .b3-button:focus-visible,
 .card__stats-range-row > [data-type="statisticsApply"]:focus-visible,
-.card__manage-toolbar-secondary > .b3-button[data-type="managementAnswers"]:focus-visible,
+.card__v2-management .b3-button:focus-visible,
+.card__v2-management .block__icon:focus-visible,
 .card__v2-picker-actions > .b3-button[data-type="multiple"]:focus-visible,
 .card__v2-managed-leading > button:focus-visible,
 .card__manage-row-actions > button:focus-visible,

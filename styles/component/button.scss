@@ -296,7 +296,9 @@
 }
 .card__v2-preview-actions > .b3-button--outline,
 .card__v2-completion-actions > .b3-button--outline,
-.card__v2-picker-actions > .b3-button--outline {
+.card__v2-picker-actions > .b3-button--outline,
+.card__v2-advanced-dialog .b3-dialog__action > .b3-button--outline,
+.card__v2-source-history + .b3-dialog__action > .b3-button--outline {
     @include button-outline-hover-solid(primary);
 }
 // 添加自定义属性

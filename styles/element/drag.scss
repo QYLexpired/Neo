@@ -151,7 +151,6 @@ $resize-scale-transition: 0.6s var(--neo-ease-spring-3);
     }
 }
 .protyle-table-control__table-height {
-    translate: 0 (10px + $resize-mark-gap + $resize-mark-thickness * 0.5);
     &::before,
     &:hover::before,
     &:focus-visible::before {
@@ -175,6 +174,9 @@ $resize-scale-transition: 0.6s var(--neo-ease-spring-3);
             scale: 1;
         }
     }
+}
+.protyle-table-control--touch > .protyle-table-control__table-height {
+    translate: 0 -10px;
 }
 .mindmap-view__node-width-handle {
     &::before {

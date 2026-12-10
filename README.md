@@ -4,14 +4,17 @@
 > **Requires the [Neo+](siyuan://bazaar/plugins/Neo-Plus/readme) companion plugin.** Make sure it's installed and enabled before you start.
 ## <span style="font-family: neo;">Changelog</span>
 See the [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) for the full update history.
-### <span style="font-family: neo;">1.8.7</span>
-- Updated styling for main menu buttons
-- Fixed an issue where pinned table header rows and columns did not work
+### <span style="font-family: neo;">1.8.8</span>
+- Added support for SiYuan 3.9.0
+    - Updated styling for the flashcard management and statistics pages
+    - Added styling for image occlusion, grouped cloze deletions, and single- and multiple-choice flashcards
+- Added support for Compact Mode
+- Reorganized the Neo menu
+- Improved the multicolumn slash menu layout
 ## <span style="font-family: neo;">Notes</span>
 - [Neo+](https://github.com/QYLexpired/Neo-Plus) is required because some of Neo's features cannot be implemented with CSS alone. Install and enable the plugin before using the theme ([open its Bazaar page](siyuan://bazaar/plugins/Neo-Plus/readme)).
 - Neither the Neo theme nor the Neo+ plugin modifies document data. You can enable or disable them at any time without any migration.
 - Have a question or suggestion? Post in the [Neo theme discussion thread](https://ld246.com/article/1783158376401) or open an issue on [GitHub](https://github.com/QYLexpired/Neo/issues)
-- For reasons including design philosophy, adaptation effort, and maintenance, the Neo theme disables SiYuan's Compact Mode. "Disables" here means that when Compact Mode is enabled in SiYuan, the Neo theme removes the related styles on the front end; it does not modify any SiYuan settings.
 ## <span style="font-family: neo;">Support Me</span>
 Neo is free to use. If you enjoy it, consider starring the project on [GitHub](https://github.com/QYLexpired/Neo) or [buying me a coffee](https://icnmjy02sv9g.feishu.cn/wiki/FekNwrtB7ia1WckYelRckwzZnig?from=from_copylink)
 ## <span style="font-family: neo;">Features</span>

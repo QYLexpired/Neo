@@ -4,14 +4,17 @@
 > 重要提醒：必須安裝並啟用主題的配套外掛 [Neo+](siyuan://bazaar/plugins/Neo-Plus/readme)
 ## 更新日誌
 完整更新紀錄可於 [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) 查看
-### <span style="font-family: neo;">1.8.7</span>
-- 適配主選單按鈕樣式
-- 修正表格固定標題列/欄失效的問題
+### <span style="font-family: neo;">1.8.8</span>
+- 適配思源 3.9.0
+    - 適配閃卡管理與統計頁面
+    - 適配圖片遮擋、分組挖空、單選與多選閃卡
+- 支援緊湊模式
+- 調整 Neo 選單結構
+- 改善多欄斜線選單的版面配置
 ## 說明
 - 主題的部分樣式和功能無法僅透過 CSS 實現，因此必須安裝並啟用主題的配套外掛：[Neo+](https://github.com/QYLexpired/Neo-Plus)（點擊[此處](siyuan://bazaar/plugins/Neo-Plus/readme)前往 Neo+ 市集頁面）
 - Neo 主題和 Neo+ 外掛均不會對文件資料進行任何修改，可隨時啟用或停用，不存在遷移負擔
 - 使用過程中有任何問題或建議，可透過 [Neo 主題介紹及回饋討論串](https://ld246.com/article/1783158376401) 或 [GitHub](https://github.com/QYLexpired/Neo/issues) 提出回饋
-- 基於設計理念、適配難度及維護週期等考量，Neo 主題停用了思源的緊湊模式（停用是指：若思源啟用緊湊模式，Neo 主題會在前端移除相關樣式，不會修改任何思源設定）
 ## 贊助我
 Neo 主題完全免費，如果喜歡這個主題，歡迎在 [GitHub](https://github.com/QYLexpired/Neo) 幫我按顆星星，也可以[請我喝杯咖啡](https://icnmjy02sv9g.feishu.cn/wiki/FekNwrtB7ia1WckYelRckwzZnig?from=from_copylink)
 ## 特性

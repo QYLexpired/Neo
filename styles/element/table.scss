@@ -54,8 +54,7 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
     .table[custom-sy-table-pin-column="true"] > div:first-child {
         box-sizing: border-box;
         width: fit-content;
-        max-width: calc(100% - var(--b3-table-add-column-space, 0px));
-        --b3-table-end-margin: 0px;
+        max-width: 100%;
         @include table-frame;
         > table {
             border: 0;

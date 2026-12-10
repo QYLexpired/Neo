@@ -11,18 +11,18 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
     &:not(.layout-tab-bar--readonly) {
         @include overflow-fade-mask($fade-mask-m, "left right");
         padding: 0;
-        min-height: 42px;
+        min-height: var(--b3-ui-panel-height, 42px);
         .item {
             @include superellipse-use($radius-item);
-            margin: 6px 3px !important;
+            margin: var(--b3-ui-tab-margin, 6px 3px) !important;
             background-color: transparent;
-            min-height: 30px;
+            min-height: calc(var(--b3-ui-tab-min-height, 29px) + 1px);
             // 思源关闭页签时先设置 max-width，直接隐藏以立即补位
             &[style*="max-width: 0px"] {
                 display: none;
             }
             .item__graphic {
-                padding: 4px 0 4px 8px;
+                padding: var(--b3-ui-tab-icon-padding, 4px 0 4px 8px);
             }
             .item__icon,
             .item__graphic,
@@ -133,6 +133,7 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
         }
     }
     &--readonly {
+        align-content: center;
         margin-left: unset;
         .item--readonly {
             padding: 0 3px;
