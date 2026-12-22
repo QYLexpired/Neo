@@ -17,8 +17,8 @@ $switch-width: 36px;
         display: none !important;
     }
     &::after {
-        width: $switch-thumb-width !important;
-        height: $switch-thumb-height !important;
+        width: $switch-thumb-width;
+        height: $switch-thumb-height;
         @include superellipse-use($capsule);
         top: 50%;
         left: 0;
@@ -29,8 +29,6 @@ $switch-width: 36px;
     &:checked {
         background-color: var(--neo-switch-primary);
         &::after {
-            width: $switch-thumb-width;
-            height: $switch-thumb-height;
             @include superellipse-use($capsule);
             top: 50%;
             left: 0;
@@ -40,12 +38,12 @@ $switch-width: 36px;
     }
     &:active {
         &::after {
-            transform: translateX(2px) translateY(-50%) scale(1.35);
+            transform: translateX(2px) translateY(-50%) scale(1.35) !important;
             box-shadow: var(--neo-main-shadow);
         }
         &:checked {
             &::after {
-                transform: translateX(12px) translateY(-50%) scale(1.35);
+                transform: translateX(12px) translateY(-50%) scale(1.35) !important;
             }
         }
     }

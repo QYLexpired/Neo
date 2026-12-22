@@ -46,9 +46,17 @@ $database-title-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000
 .av__cell--header {
     border-color: transparent;
 }
+.av__cell--active,
 .av__cell--select {
-    background-color: transparent !important;
-    &::after {
+    background-color: transparent;
+}
+.av__cell--active {
+    background-image: linear-gradient(var(--b3-list-active), var(--b3-list-active));
+}
+.av__cell--select {
+    background-image: none;
+    &::after,
+    &.av__cell--active::after {
         border-radius: 0;
         outline: 1px solid oklch(from var(--b3-theme-accent) l c h / 0.25);
         outline-offset: -1px;
@@ -59,9 +67,6 @@ $database-title-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000
     .av__drag-fill {
         border-color: oklch(from var(--b3-theme-accent) l c h / 0.25);
     }
-}
-.av__cell--active {
-    background-color: var(--b3-list-active);
 }
 .av__row--hl:not(.av__row--header) .av__cell,
 .av__row--hl:not(.av__row--header) .av__firstcol {
@@ -260,6 +265,81 @@ span.av__celltext--url:not(:empty) {
     }
 }
 // 自动化
+.av__automation-section {
+    border-top-color: var(--b3-border-color-trans);
+    padding-top: 12px;
+}
+.av__automation-section-index {
+    @include superellipse-use($radius-chip);
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    line-height: 20px;
+    font-size: 12px;
+    color: var(--b3-theme-accent);
+    background-color: oklch(from currentColor l c h / 0.12);
+}
+.av__automation-control-label,
+.av__automation-action-description {
+    font-size: 13px;
+    color: var(--b3-theme-on-surface);
+}
+.av__automation-control,
+.av__automation-field[data-field-id] {
+    gap: 6px;
+}
+.av__automation-field-name,
+.av__automation-action-title,
+.av__automation-source-action {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+.av__automation {
+    .b3-button[data-add-condition],
+    .b3-button[data-action="add-action"],
+    .b3-button[data-action="add-field"],
+    .av__automation-source-action[data-action="rename-rule"],
+    .av__automation-template-toggle {
+        @include button-transparent-hover-translucent;
+        padding-inline: 8px;
+    }
+    .av__automation-target-database,
+    .b3-button[data-role="field-value"],
+    .b3-button[data-action="manage-collection"],
+    .b3-button[data-action="revoke-manual"] {
+        @include button-translucent;
+        padding-inline: 8px;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .b3-button[data-template-run],
+    .b3-button[data-action="run-manual"] {
+        @include button-outline-hover-solid;
+    }
+}
+.av__automation-filter .av__filter-rowinner {
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.av__automation-template-editor.b3-text-field {
+    height: auto;
+    min-height: 68px;
+    resize: vertical;
+}
+.av__automation-template-toggle {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.av__automation-template-result:not(:empty) {
+    font-size: 13px;
+}
+.av__automation-menu-list > .b3-list-item,
+.av__automation-filter .av__select-option,
+.av__automation-filter .av__relation-filter-option {
+    @include superellipse-use($radius-item);
+}
 .av__panel .av__automation-chips .b3-chip {
     @include superellipse-use($radius-chip);
     @include chip-removable;
@@ -276,6 +356,19 @@ span.av__celltext--url:not(:empty) {
     color: var(--b3-theme-on-background) !important;
     & > svg {
         margin-left: auto;
+    }
+}
+.av__automation-icon-row > .b3-button[data-action="choose-icon"] {
+    @include button-translucent;
+    padding: 4px 8px;
+    border: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    & > .av__automation-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 6px;
     }
 }
 .av__automation-action[data-index],
@@ -482,7 +575,7 @@ span.av__celltext--url:not(:empty) {
                 @include menu-item-current-style;
                 .av__relation-table-primary,
                 .av__relation-table-check {
-                    box-shadow: none;
+                    box-shadow: inset 0 0 0 9999px var(--neo-menu-primary);
                     color: inherit;
                 }
                 .av__relation-table-cell {
@@ -510,7 +603,7 @@ span.av__celltext--url:not(:empty) {
                 color: var(--b3-theme-on-background);
                 .av__relation-table-check,
                 .av__relation-table-primary {
-                    box-shadow: none;
+                    box-shadow: inset 0 0 0 9999px var(--b3-list-hover);
                     color: inherit;
                 }
                 .av__relation-table-cell {

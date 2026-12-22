@@ -1,5 +1,9 @@
 @use "../utils" as *;
 .search__tip kbd,
+.b3-snackbar__content kbd,
+.b3-snackbar__content span[data-type~=kbd],
+.tooltip kbd,
+.tooltip span[data-type~=kbd],
 .fn__kbd,
 .config-keymap__key,
 .protyle-wysiwyg span[data-type~=kbd],

@@ -1,4 +1,8 @@
 @use "../utils" as *;
+.b3-snackbar__content mark,
+.b3-snackbar__content span[data-type~=mark],
+.tooltip mark,
+.tooltip span[data-type~=mark],
 .b3-typography mark,
 .b3-typography span[data-type~=mark],
 .protyle-wysiwyg mark,

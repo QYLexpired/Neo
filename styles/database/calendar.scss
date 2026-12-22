@@ -1,4 +1,5 @@
 @use "../utils" as *;
+@use "../component/button" as *;
 .av[data-av-type="calendar"] {
     --b3-av-calendar-weekend-background: oklch(from var(--b3-theme-on-background) l c h / 0.05);
     .av__calendar-grid,
@@ -7,6 +8,42 @@
     }
     .av__calendar-grid--empty {
         @include superellipse-use($radius-card, $important: true);
+        border-color: var(--b3-border-color-trans);
+    }
+    .av__calendar-controls {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        max-width: 100%;
+    }
+    .av__calendar-today,
+    .av__calendar-more {
+        @include button-transparent-hover-translucent;
+        padding: 2px 6px;
+        font-size: 12px;
+    }
+    .av__calendar-today {
+        padding: 4px 8px;
+    }
+    .av__calendar-setting {
+        gap: 8px;
+        font-size: 13px;
+        color: var(--b3-theme-on-surface);
+        overflow-wrap: anywhere;
+        .b3-select {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+    .av__calendar-create-fields {
+        gap: 8px;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top-color: var(--b3-border-color-trans);
+        .b3-button {
+            @include button-outline;
+            padding-inline: 8px;
+            overflow-wrap: anywhere;
+        }
     }
     .av__calendar-week {
         border-left: 0;
@@ -62,14 +99,60 @@
             background-color: var(--_av__calendar-item-hover-bg, var(--_av__calendar-item-default-hover-bg));
             outline-color: var(--_av__calendar-item-hover-outline, var(--_av__calendar-item-default-hover-outline));
         }
+        &.av__calendar-preview {
+            --_calendar-preview-color: var(--b3-theme-secondary);
+            background-color: oklch(from var(--_calendar-preview-color) l c h / 0.12);
+            outline: 1px solid oklch(from var(--_calendar-preview-color) l c h / 0.25);
+            outline-offset: -1px;
+        }
+    }
+    .av__calendar--invalid .av__calendar-preview {
+        --_calendar-preview-color: var(--b3-theme-error);
+    }
+    .av__calendar--undated-open [data-calendar-day]:focus-visible {
+        outline-color: var(--neo-input-primary);
     }
 }
 .av[data-av-type="calendar"],
 #commonMenu {
     .av__calendar-undated-panel {
         gap: 8px;
+        box-sizing: border-box;
+    }
+    .av__calendar-undated-head,
+    .av__calendar-undated-search,
+    .av__calendar-undated-hint {
+        padding: 0 calc(2 * var(--_menu-padding));
+        margin-bottom: 0;
+    }
+    .av__calendar-undated-head .b3-menu__label {
+        font-weight: bold;
+    }
+    .av__calendar-undated-hint {
+        overflow-wrap: anywhere;
     }
     .av__calendar-undated-list {
         min-height: unset;
     }
+    .av__calendar-undated-item--selected:not(:hover) {
+        background-color: var(--b3-list-active);
+    }
+    .av__calendar-undated-item:focus-visible {
+        outline: 2px solid var(--neo-input-primary);
+        outline-offset: -2px;
+    }
+    .av__calendar-undated-more,
+    .av__calendar-undated-retry {
+        @include button-transparent-hover-translucent;
+        margin: 0 var(--_menu-padding);
+    }
+}
+.av__calendar-undated-ghost {
+    @include superellipse-use($radius-item);
+    box-shadow: var(--neo-main-shadow);
+}
+.av__calendar-jump-week label {
+    font-size: 13px;
+    color: var(--b3-theme-on-surface);
+    overflow-wrap: anywhere;
 }

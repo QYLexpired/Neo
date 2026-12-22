@@ -1,7 +1,7 @@
 :root {
     --_indentline-color: var(--b3-border-color-trans);
 }
-.file-tree__pins-list {
+.file-tree__pins [data-pin-list] {
     --_file-tree-depth-offset: 1;
 }
 .b3-list--mobile {

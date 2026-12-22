@@ -1,4 +1,11 @@
 @use "../utils" as *;
+@use "../component/button" as *;
+.status .b3-button.status__location {
+    @include button-transparent;
+    padding: 2px 4px;
+    font-size: inherit;
+    border: 0;
+}
 .layout__center {
     anchor-name: --anchor-layout-center;
 }

@@ -4,13 +4,10 @@
 > 重要提醒：必须安装并启用主题的配套插件[Neo+](siyuan://bazaar/plugins/Neo-Plus/readme)
 ## 更新日志
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
-### <span style="font-family: neo;">1.8.8</span>
-- 适配思源3.9.0
-    - 适配闪卡管理、统计页面
-    - 适配图片遮挡、分组挖空、单选/多选闪卡
-- 适配紧凑模式
-- 调整Neo菜单结构
-- 优化多列斜杠菜单布局
+### <span style="font-family: neo;">1.8.9</span>
+- 适配思源3.9.1
+- 为移动端侧栏增加动态模糊效果
+- 自由配色支持配置CSS代码片段
 ## 说明
 - 主题的部分样式和功能无法仅通过CSS实现，因此必须安装并启用主题的配套插件：[Neo+](https://github.com/QYLexpired/Neo-Plus)（点击[此处](siyuan://bazaar/plugins/Neo-Plus/readme)跳转至Neo+集市页）
 - Neo主题和Neo+插件均不会对文档数据进行任何修改，可随时启用或停用，不存在迁移负担

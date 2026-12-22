@@ -235,9 +235,10 @@ $slider-track-height: 6px;
         -webkit-appearance: none;
         height: $slider-thumb-height;
         width: $slider-thumb-width;
+        margin-top: calc(($slider-track-height - $slider-thumb-height) / 2);
         @include superellipse-use($capsule);
         background: #ffffff;
-        box-shadow: var(--neo-main-shadow);
+        box-shadow: var(--neo-main-shadow) !important;
         transition: 0.8s var(--neo-ease-spring-4);
     }
     .neo-mode-dark &::-webkit-slider-thumb {
@@ -245,12 +246,12 @@ $slider-track-height: 6px;
     }
     &:hover {
         &::-webkit-slider-thumb {
-            transform: none;
+            transform: none !important;
         }
     }
     &:focus {
         &::-webkit-slider-thumb {
-            transform: scale(1.25);
+            transform: scale(1.25) !important;
         }
     }
 }

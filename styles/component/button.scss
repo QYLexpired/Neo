@@ -8,7 +8,6 @@
     @include superellipse-use($radius-item);
     box-shadow: none;
     outline: none;
-    font-size: 100%;
     transition: var(--b3-transition), transform 0.45s var(--neo-ease-spring-3);
     box-sizing: border-box !important;
     &:hover,
@@ -242,6 +241,10 @@
     &--primary {
         @include button-solid(primary);
     }
+}
+.b3-button--touch,
+.b3-button--big {
+    font-size: unset;
 }
 .b3-button--progress {
     background-color: transparent !important;

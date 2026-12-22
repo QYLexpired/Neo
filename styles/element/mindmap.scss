@@ -1,6 +1,4 @@
 @use "../utils" as *;
-@use "../menu/menu" as *;
-@use "../component" as *;
 .mindmap-view {
     @include superellipse-use($radius-block);
     border: unset;
@@ -42,8 +40,7 @@
     border-radius: inherit;
     corner-shape: inherit;
 }
-.mindmap-view__document-viewport-surface,
-.mindmap-view__document-frame {
+.mindmap-view__document-viewport-surface {
     @include superellipse-use($radius-block);
     color: var(--b3-theme-on-background);
     border: unset;
@@ -65,14 +62,6 @@
     @include icon-accent($important: true);
     &[data-subtype="lock"] {
         @include icon($important: true);
-    }
-}
-.mindmap-view__summary-actions {
-    .b3-button {
-        @include button-outline-hover-solid;
-    }
-    .b3-button--text {
-        @include button-solid(primary);
     }
 }
 .mindmap-view__inspector,

@@ -62,6 +62,23 @@
         @include frostedglass-luminous(snackbar);
     }
     padding: 12px 24px !important; // 覆盖内联
+    pre {
+        padding: 8px 12px;
+    }
+    .b3-snackbar--error & {
+        padding-left: 36px !important;
+        &::after {
+            top: 12px;
+            left: 12px;
+        }
+    }
+}
+.b3-snackbar__error {
+    top: 14px;
+    color: var(--b3-theme-error);
+}
+.b3-snackbar__content,
+.b3-snackbar__error {
     opacity: 1;
     filter: none;
     transition: none;
@@ -81,11 +98,6 @@
             display 1.2s;
         transition-behavior: allow-discrete;
     }
-    .b3-snackbar--error & {
-        &::after {
-            content: none;
-        }
-    }
 }
 @keyframes neo-message-entrance {
     0% {
@@ -99,8 +111,15 @@
         transform: none;
     }
 }
+.b3-snackbar__hint {
+    color: var(--b3-theme-on-surface);
+    opacity: 1;
+}
 .b3-snackbars {
     .b3-button {
         @include button-outline;
-    }   
+    }
+    .b3-button--snackbar-emphasis {
+        @include button-solid(primary);
+    }
 }

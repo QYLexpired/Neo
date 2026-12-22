@@ -25,12 +25,9 @@
     }
 }
 .file-tree__pins {
-    border: unset !important;
+    border-bottom: 0.5px solid var(--b3-border-color-trans);
     padding-bottom: 2px;
     margin-bottom: 0;
-    &:not(.fn__none) + .fn__flex-1 {
-        border-top: 0.5px solid var(--b3-border-color-trans);
-    }
 }
 .sy__file > .b3-list,
 .fn__flex-column[data-type="sidebar-file"] > .b3-list {
@@ -82,6 +79,7 @@
 .file-tree__item--icon-expand > .b3-list-item__icon::before {
     display: none !important;
 }
+.file-tree__pins [data-pin-heading] > .b3-list-item__text,
 .sy__file > .b3-list > .b3-list-item[data-type="toggle"],
 .fn__flex-column[data-type="sidebar-file"] > .b3-list > .b3-list-item[data-type="toggle"],
 .sy__file .b3-list--background > .b3-list-item:not([role=treeitem]),

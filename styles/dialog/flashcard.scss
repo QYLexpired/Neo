@@ -308,6 +308,9 @@
     }
 }
 .card__manage-sidebar {
+    > .card__manage-section-header:first-child {
+        @include superellipse-use($radius-item);
+    }
     [data-type="stateShortcut"][aria-pressed="true"],
     [data-type="managementDeck"][aria-pressed="true"],
     [data-type="managementFlagFilter"][aria-pressed="true"],
@@ -409,7 +412,8 @@
 .card__v2-picker-actions > .b3-button[data-type="multiple"]:focus-visible,
 .card__v2-managed-leading > button:focus-visible,
 .card__manage-row-actions > button:focus-visible,
-.card__v2-review-set > button:focus-visible {
+.card__v2-review-set > button:focus-visible,
+.card__v2-review-set-actions > button:focus-visible {
     outline: 2px solid var(--neo-input-primary);
     outline-offset: -2px;
 }

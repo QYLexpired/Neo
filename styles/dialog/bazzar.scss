@@ -12,7 +12,7 @@
             background-color: transparent;
             input,
             select,
-            button,
+            button:not([data-bazaar-filter-menu]),
             .counter--bg {
                 backdrop-filter: blur(3px);
             }
@@ -35,14 +35,39 @@
         .config-bazaar__tools {
             min-height: 28px;
         }
+        .config-bazaar__content[data-filtered="true"] > .b3-card[data-package-type="plugins"] {
+            --bazaar-drag-width: 16px;
+        }
         .config-bazaar__content .b3-card {
             display: grid;
             grid-template-areas: "img info" "buttons buttons";
-            grid-template-columns: 90px minmax(0, 1fr) !important;
+            grid-template-columns: calc(74px + var(--bazaar-drag-width, 16px)) minmax(0, 1fr) !important;
+            & > .config-bazaar__drag {
+                height: auto;
+            }
+            &.dragover__top,
+            &.dragover__bottom {
+                overflow: visible;
+                box-shadow: none;
+                &::after {
+                    content: "";
+                    position: absolute;
+                    inset-inline: 0;
+                    height: 4px;
+                    background-color: var(--b3-theme-secondary);
+                    pointer-events: none;
+                }
+            }
+            &.dragover__top::after {
+                top: -10px;
+            }
+            &.dragover__bottom::after {
+                bottom: -10px;
+            }
             & > .b3-card__img {
                 grid-area: img !important;
                 align-self: stretch !important;
-                margin: 16px 0 16px 16px !important;
+                margin: 16px 0 16px var(--bazaar-drag-width, 16px) !important;
                 & > img,
                 & > span {
                     width: 74px !important;

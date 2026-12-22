@@ -43,10 +43,10 @@ $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoas
         &:active {
             &::after {
                 box-shadow: 0 0 0 1px var(--_brutalism-ink) inset;
-                transform: translateX(3px) translateY(-50%);
+                transform: translateX(3px) translateY(-50%) !important;
             }
             &:checked::after {
-                transform: translateX(21px) translateY(-50%);
+                transform: translateX(21px) translateY(-50%) !important;
             }
         }
         &:checked {

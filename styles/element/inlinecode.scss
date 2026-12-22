@@ -1,4 +1,8 @@
 @use "../utils" as *;
+.b3-snackbar__content span[data-type~=code],
+.b3-snackbar__content code:not(.hljs, pre code),
+.tooltip span[data-type~=code],
+.tooltip code:not(.hljs),
 .b3-typography span[data-type~=code],
 .b3-typography code:not(.hljs),
 .protyle-wysiwyg span[data-type~=code],

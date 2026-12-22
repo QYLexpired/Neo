@@ -15,6 +15,7 @@ a {
         color: var(--b3-theme-accent);
     }
     .protyle-wysiwyg &,
+    .tooltip &,
     .b3-typography & {
         color: inherit;
         &:hover {
@@ -36,6 +37,7 @@ a {
     }
 }
 a[href]:not(.b3-button, .block__icon, #menuFeedback) {
+    .tooltip &,
     .b3-typography & {
         @include link.link-underline;
     }

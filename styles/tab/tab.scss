@@ -98,6 +98,9 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
                 }
             }
             &.item--pin {
+                &:not(.item--focus):not(:hover) {
+                    background-color: transparent;
+                }
                 .item__icon,
                 .item__graphic,
                 .item__text {
