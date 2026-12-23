@@ -1,4 +1,14 @@
+@use "../utils" as *;
 .sy__backlink {
+    .backlinkTypeFold,
+    .backlinkList__source {
+        @include icon;
+    }
+    > .backlinkList > .b3-list > .backlinkList__item > .b3-list-item > .counter,
+    > .backlinkMList > .b3-list > .backlinkList__item > .b3-list-item > .counter {
+        @include icon;
+        font-weight: normal;
+    }
     .protyle-wysiwyg {
         font-size: 0.98em;
         .protyle-breadcrumb__bar {

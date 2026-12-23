@@ -71,6 +71,9 @@ svg.protyle-breadcrumb__arrow {
     height: auto;
     color: var(--b3-theme-on-surface);
     @include icon;
+    &:hover:not(.protyle-breadcrumb__item--active) {
+        background-color: transparent;
+    }
     svg {
         height: 15.5px;
         width: 15.5px;
@@ -111,6 +114,9 @@ svg.protyle-breadcrumb__arrow {
     outline: 0.5px solid oklch(from currentColor l c h / 0.18);
     outline-offset: -0.5px;
     box-shadow: none !important; // 覆盖粗野主义
+}
+.protyle-breadcrumb__toggle:enabled:active > .protyle-breadcrumb__icon {
+    background-color: oklch(from currentColor l c h / 0.12);
 }
 .block__icon[data-subtype="unlock"] {
     @include icon-accent($important: true);

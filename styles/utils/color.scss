@@ -12,10 +12,39 @@
         #{$property}: oklch(from var(#{$var}) var(--_contrast-color-l-limit) clamp(0, calc(c * 0.5 + 0.04 + sign(l - var(--_contrast-color-l-threshold)) * (c * 0.55 + 0.12)), 0.5) h / #{$alpha});
     }
 }
-@mixin callout-surface {
-    background-color: oklch(from currentColor l c h / 0.08);
-    outline: 0.5px solid oklch(from currentColor l c h / 0.1);
-    outline-offset: -0.5px;
+@mixin siyuan-color-mappings {
+    --b3-theme-primary-text: var(--b3-theme-accent);
+    --b3-theme-error-text: var(--b3-theme-error);
+    --b3-focus-color: var(--neo-input-primary);
+    --b3-focus-shadow-color: var(--b3-theme-primary-lighter);
+    --b3-field-hover-border-color: var(--b3-border-color);
+    --b3-config-divider: var(--b3-border-color);
+    --b3-config-description: var(--b3-theme-on-surface);
+    --b3-av-grid-line: var(--b3-border-color);
+    --b3-toolbar-color: var(--b3-theme-on-surface);
+    --b3-toolbar-emphasis: var(--b3-toolbar-color);
+    --b3-body-background: var(--b3-theme-background);
+    --b3-sidebar-background: var(--b3-theme-background);
+    --b3-menu-icon-color: var(--b3-theme-on-surface);
+    --b3-tooltips-color: var(--b3-theme-on-background);
+    --b3-tooltips-second-color: var(--b3-theme-on-surface);
+    --b3-button-background: var(--neo-button-primary);
+    --b3-button-text-color: var(--b3-theme-on-surface);
+    --b3-button-outline-color: var(--b3-button-text-color);
+    --b3-button-hover: var(--b3-list-hover);
+    --b3-switch-border: var(--b3-border-color-trans);
+    --b3-switch-hover: var(--b3-list-hover);
+    --b3-switch-checked: var(--b3-switch-thumb);
+    --b3-switch-checked-background: var(--neo-switch-primary);
+    --b3-switch-checked-hover: var(--b3-switch-checked);
+    --b3-switch-checked-hover2: var(--b3-switch-hover);
+    --b3-snackbar-background: var(--b3-theme-surface);
+    --b3-snackbar-color: var(--b3-theme-on-background);
+    --b3-snackbar-error: var(--b3-theme-error);
+    --b3-bq-border-color: var(--b3-border-color-trans);
+    --b3-embed-border-color: var(--b3-border-color-trans);
+    --b3-search-mark-background: var(--b3-highlight-background);
+    --b3-protyle-inline-fileref-color: var(--b3-protyle-inline-blockref-color);
 }
 @mixin light-color {
     // default
@@ -54,7 +83,6 @@
     --b3-menu-background: oklch(from var(--b3-theme-background) calc(l - 0.015) c h);
     --b3-border-color: oklch(from var(--b3-theme-on-background) l c h / 0.2);
     --b3-border-color-trans: oklch(from var(--b3-theme-on-background) l c h / 0.15);
-    --b3-toolbar-color: var(--b3-theme-on-surface);
     --b3-list-hover: oklch(from var(--b3-theme-on-background) l c h / 0.08);
     --b3-list-active: oklch(from var(--b3-theme-accent) min(0.6, l) min(0.16, c) h / 0.15);
     --b3-av-background-hl: color-mix(in srgb, var(--b3-theme-primary) 20%, var(--b3-theme-background));
@@ -63,7 +91,6 @@
     --b3-scroll-color-hover: oklch(from var(--b3-theme-on-background) l c h / 0.2);
     --b3-protyle-code-background: oklch(from var(--b3-theme-surface) 0.9 c h / 0.5);
     --b3-empty-color: oklch(from var(--b3-theme-on-background) l c h / 0.45);
-    --b3-body-background: var(--b3-theme-background);
     // hue
     --b3-theme-error-bg: oklch(from var(--b3-theme-base) max(l, 0.58) max(c, 0.2) 30);
     --b3-theme-error: oklch(from var(--b3-theme-error-bg) clamp(0.55, l, 0.7) c h);
@@ -77,18 +104,22 @@
     --b3-highlight-background: oklch(from var(--b3-theme-base) 0.95 0.2 calc(h + 90));
     --b3-highlight-current-background: oklch(from var(--b3-highlight-background) l c calc(h + 10));
     @include contrast-color(--b3-highlight-background, --b3-highlight-color);
-    --b3-tooltips-color: var(--b3-theme-on-background);
-    --b3-tooltips-second-color: var(--b3-theme-on-surface);
+    // 白底按钮在暗色模式下也使用浅色背景
+    --b3-button-white-color: oklch(from var(--b3-theme-primary) min(l, 0.52) c h);
+    --b3-button-outline-shadow: inset 0 0 0 1px var(--b3-border-color-trans);
+    --b3-button-outline-hover-shadow: inset 0 0 0 1px var(--neo-button-primary);
+    --b3-button-active: oklch(from var(--b3-theme-on-background) l c h / 0.12);
+    --b3-switch-background: oklch(from var(--b3-theme-on-background) l c h / 0.12);
+    --b3-switch-thumb: var(--b3-theme-background);
     --b3-protyle-inline-mark-background: #ffbb00;
     --b3-protyle-inline-blockref-color: currentColor;
-    --b3-protyle-inline-fileref-color: var(--b3-protyle-inline-blockref-color);
     --b3-protyle-inline-link-color: currentColor;
-    --b3-menu-icon-color: var(--b3-theme-on-surface);
     // neo
     --neo-input-primary: oklch(from var(--b3-theme-base) clamp(0, l, 0.76) c h / 0.7);
     --neo-button-primary: var(--b3-base-fill);
     --neo-switch-primary: var(--b3-base-fill);
     --neo-menu-primary: var(--b3-base-fill);
+    @include siyuan-color-mappings;
 }
 @mixin dark-color {
     // default
@@ -124,7 +155,6 @@
     --b3-menu-background: oklch(from var(--b3-theme-background) calc(l + 0.025) c h);
     --b3-border-color: oklch(from var(--b3-theme-on-background) l c h / 0.2);
     --b3-border-color-trans: oklch(from var(--b3-theme-on-background) l c h / 0.15);
-    --b3-toolbar-color: var(--b3-theme-on-surface);
     --b3-list-hover: oklch(from var(--b3-theme-on-background) l c h / 0.08);
     --b3-list-active: oklch(from var(--b3-theme-accent) max(l, 0.925) min(0.125, c) h / 0.115);
     --b3-av-background-hl: color-mix(in srgb, var(--b3-theme-primary) 20%, var(--b3-theme-background));
@@ -133,7 +163,6 @@
     --b3-scroll-color-hover: oklch(from var(--b3-theme-on-background) l c h / 0.2);
     --b3-protyle-code-background: oklch(from var(--b3-theme-surface) 0.4 c h / 0.6);
     --b3-empty-color: oklch(from var(--b3-theme-on-background) l c h / 0.45);
-    --b3-body-background: var(--b3-theme-background);
     // hue
     --b3-theme-error-bg: oklch(from var(--b3-theme-base) max(l, 0.6) max(c, 0.18) 30);
     --b3-theme-error: oklch(from var(--b3-theme-error-bg) clamp(0.65, l, 0.95) c h);
@@ -147,18 +176,22 @@
     --b3-highlight-background: oklch(from var(--b3-theme-base) 0.95 0.2 calc(h + 90));
     --b3-highlight-current-background: oklch(from var(--b3-highlight-background) l c calc(h + 10));
     @include contrast-color(--b3-highlight-background, --b3-highlight-color);
-    --b3-tooltips-color: var(--b3-theme-on-background);
-    --b3-tooltips-second-color: var(--b3-theme-on-surface);
+    // 白底按钮在暗色模式下也使用浅色背景
+    --b3-button-white-color: oklch(from var(--b3-theme-primary) min(l, 0.52) c h);
+    --b3-button-outline-shadow: inset 0 0 0 1px var(--b3-border-color-trans);
+    --b3-button-outline-hover-shadow: inset 0 0 0 1px var(--neo-button-primary);
+    --b3-button-active: oklch(from var(--b3-theme-on-background) l c h / 0.12);
+    --b3-switch-background: oklch(from var(--b3-theme-on-background) l c h / 0.12);
+    --b3-switch-thumb: var(--b3-theme-on-background);
     --b3-protyle-inline-mark-background: #ffbb00;
     --b3-protyle-inline-blockref-color: currentColor;
-    --b3-protyle-inline-fileref-color: var(--b3-protyle-inline-blockref-color);
     --b3-protyle-inline-link-color: currentColor;
-    --b3-menu-icon-color: var(--b3-theme-on-surface);
     // neo
     --neo-input-primary: oklch(from var(--b3-theme-base) clamp(0.5, l, 1) c h / 0.7);
     --neo-button-primary: var(--b3-base-fill);
     --neo-switch-primary: oklch(from var(--b3-theme-base) clamp(0.42, l, 0.76) c h);
     --neo-menu-primary: var(--b3-base-fill);
+    @include siyuan-color-mappings;
 }
 @mixin light-font-color {
     $font-l-light: 0.58;

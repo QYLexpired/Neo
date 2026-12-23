@@ -71,6 +71,10 @@
         }
     }
 }
+.b3-list--background .file-tree__row.dragover__top::before,
+.b3-list--background .file-tree__row.dragover__bottom::before {
+    display: block;
+}
 .tag-tree__list > .b3-list-item {
     &.dragover__top::before,
     &.dragover__bottom::before {

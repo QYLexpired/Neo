@@ -111,6 +111,7 @@
         color: var(--b3-theme-on-background);
     }
 }
+.mindmap-view__content .code-block:not(pre) .protyle-action,
 .b3-typography .code-block:not(pre) .protyle-action,
 .protyle-wysiwyg .code-block:not(pre) .protyle-action {
     display: grid;
@@ -184,6 +185,7 @@
         margin-top: -2px;
     }
 }
+.mindmap-view__content .code-block:not(pre):hover .protyle-action,
 .b3-typography .code-block:not(pre):hover .protyle-action,
 .protyle-wysiwyg .code-block:not(pre):hover .protyle-action {
     &::before,
@@ -196,6 +198,8 @@
 .av__gallery-item:hover .av__gallery-actions,
 .protyle-wysiwyg[data-readonly=false] .img:hover .protyle-icons,
 .protyle-wysiwyg [data-node-id].render-node:hover > .protyle-icons,
+.mindmap-view__content .code-block:not(pre):hover .protyle-icon,
+.mindmap-view__content .code-block:not(pre):hover .protyle-action__language,
 .b3-typography .code-block:not(pre):hover .protyle-icon,
 .b3-typography .code-block:not(pre):hover .protyle-action__language,
 .protyle-wysiwyg .code-block:not(pre):hover .protyle-icon,

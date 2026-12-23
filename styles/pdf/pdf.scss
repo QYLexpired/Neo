@@ -15,6 +15,39 @@
 #sidebarContainer { 
     background-color: var(--b3-theme-background);
 }
+#outlineView .treeItem {
+    .treeItemToggler {
+        @include icon;
+        &:hover ~ .treeItems {
+            background-color: transparent;
+        }
+    }
+    > a {
+        @include superellipse-use($radius-item);
+        transition: var(--b3-transition);
+    }
+    > .treeItemToggler:hover + a,
+    > a:hover {
+        background-color: var(--b3-list-hover);
+        color: var(--b3-theme-on-background);
+    }
+    &.selected > a {
+        background-color: var(--b3-list-active);
+        color: var(--b3-theme-accent);
+    }
+}
+#thumbnailView .thumbnail {
+    @include superellipse-use($radius-item);
+    transition: var(--b3-transition);
+    &:hover {
+        border-color: transparent;
+        background-color: var(--b3-list-hover);
+    }
+    &.selected {
+        border-color: transparent;
+        background-color: var(--b3-list-active);
+    }
+}
 #sidebarResizer {
     right: 0;
     &::after {
@@ -75,7 +108,7 @@
     --b3-pdf-background5: oklch(0.85 0.15 185);
     --b3-pdf-background6: oklch(0.85 0.15 250);
     --b3-pdf-background7: oklch(0.85 0.15 280);
-    .pdf__outer--dark {
+    &.pdf__outer--dark {
         --b3-pdf-background1: oklch(0.55 0.12 30);
         --b3-pdf-background2: oklch(0.55 0.12 50);
         --b3-pdf-background3: oklch(0.55 0.12 90);

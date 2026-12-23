@@ -1,0 +1,86 @@
+@use "../component/input" as *;
+@use "../element/table";
+.av__chart-settings {
+    gap: 6px;
+    .av__chart-setting {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 6px;
+        padding: 4px 10px;
+        min-block-size: $input-height;
+        font-size: $input-font-size;
+        line-height: 20px;
+        .av__chart-caption {
+            grid-column: auto;
+            font-size: 12px;
+            color: var(--b3-theme-on-surface);
+        }
+        .ft__on-background {
+            font-weight: 500;
+        }
+        &:enabled:hover,
+        &[aria-expanded="true"] {
+            background-color: var(--b3-list-hover) !important;
+        }
+        &[aria-expanded="true"] svg {
+            color: var(--b3-theme-accent) !important;
+            transform: rotate(180deg);
+        }
+        &:focus-visible {
+            @include input-outline-active;
+        }
+    }
+}
+.av__chart table {
+    @extend %neo-table;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.b3-typography,
+.protyle-wysiwyg,
+.mindmap-view__content {
+    .av__chart {
+        thead th,
+        thead td {
+            font-weight: bold;
+        }
+    }
+}
+.av__chart-pages {
+    gap: 4px;
+    color: var(--b3-theme-on-surface);
+    font-size: $input-font-size;
+    font-variant-numeric: tabular-nums;
+    > span {
+        min-inline-size: 12ch;
+        text-align: center;
+    }
+    // 保留原生按钮文字作为无障碍名称
+    button[data-page] {
+        justify-content: center;
+        inline-size: $input-height;
+        block-size: $input-height;
+        padding: 0;
+        font-size: 0;
+        line-height: 0;
+        color: var(--b3-theme-on-surface) !important;
+        &::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-block-start: 1.5px solid;
+            border-inline-start: 1.5px solid;
+            margin-inline-start: 3px;
+            transform: rotate(-45deg);
+        }
+        &[data-page="1"]::before {
+            margin-inline: 0 3px;
+            transform: rotate(135deg);
+        }
+        &:enabled:hover {
+            background-color: var(--b3-list-hover) !important;
+        }
+        &:focus-visible {
+            @include input-outline-active;
+        }
+    }
+}

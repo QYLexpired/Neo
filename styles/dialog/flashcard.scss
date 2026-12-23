@@ -250,15 +250,14 @@
     }
 }
 .card__v2-choice-option--correct,
-.card__v2-choice-option--incorrect {
-    &,
-    &:hover {
-        @include callout-surface;
-    }
-}
+.card__v2-choice-option--incorrect,
+.card__v2-choice-option--correct:hover,
+.card__v2-choice-option--incorrect:hover,
 .card__v2-answer-result--correct,
 .card__v2-answer-result--incorrect {
-    @include callout-surface;
+    background-color: oklch(from currentColor l c h / 0.08);
+    outline: 0.5px solid oklch(from currentColor l c h / 0.1);
+    outline-offset: -0.5px;
 }
 .card__v2-answer-input--correct {
     --neo-input-primary: oklch(from var(--b3-card-success-color) l c h / 0.5);
@@ -271,6 +270,9 @@
     box-shadow: none;
     @include input-outline-active;
     transition-delay: 0s;
+}
+.card__v2-managed-title:hover {
+    color: inherit;
 }
 .card__v2-management {
     --flashcard-management-surface: var(--b3-theme-background);

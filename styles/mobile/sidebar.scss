@@ -15,6 +15,20 @@
         color: var(--b3-theme-on-surface);
     }
 }
+.fn__flex-column[data-type="sidebar-file"] {
+    .file-tree__pins--fixed {
+        min-height: 49px;
+    }
+    .file-tree__items .file-tree__row[data-type="navigation-root"] > .b3-list-item__text {
+        font-weight: bold;
+    }
+    & > .b3-list {
+        padding-block: 0;
+        & > .b3-list-item[data-type="toggle"] {
+            flex-shrink: 0;
+        }
+    }
+}
 .sy__agentChat--mobile {
     background-color: transparent;
 }

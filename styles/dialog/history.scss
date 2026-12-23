@@ -31,7 +31,8 @@
 .history__compare-message {
     background-color: transparent;
 }
-.history__file-modes > .b3-button {
+.history__file-modes > .b3-button,
+.history__snapshot-diff-nav .b3-button[data-type="snapshotVersion"] {
     @include button-toggle;
     &:focus-visible {
         outline: 2px solid var(--neo-input-primary);

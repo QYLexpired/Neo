@@ -5,12 +5,11 @@ $switch-thumb-height: 13px;
 $switch-thumb-width: 21px;
 $switch-width: 36px;
 .b3-switch {
-    --_switch-thumb-color: var(--b3-theme-background);
     width: $switch-width;
     height: calc($switch-thumb-height + $switch-border-width * 2);
     @include superellipse-use($capsule);
     border: none;
-    background-color: oklch(from var(--b3-theme-on-background) l c h / 0.12);
+    background-color: var(--b3-switch-background);
     box-shadow: 0 4px 8px -3px rgba(0, 0, 0, 0.15) inset;
     transition: 0.8s, transform 0.45s var(--neo-ease-spring-3);
     &::before {
@@ -23,7 +22,7 @@ $switch-width: 36px;
         top: 50%;
         left: 0;
         transform: translateX(2px) translateY(-50%);
-        background-color: var(--_switch-thumb-color);
+        background-color: var(--b3-switch-thumb);
         transition: 0.6s var(--neo-ease-spring-3);
     }
     &:checked {
@@ -33,7 +32,8 @@ $switch-width: 36px;
             top: 50%;
             left: 0;
             transform: translateX(13px) translateY(-50%);
-            background-color: var(--_switch-thumb-color) !important;
+            background-color: var(--b3-switch-checked) !important;
+            box-shadow: var(--b3-switch-thumb-shadow);
         }
     }
     &:active {
@@ -48,7 +48,6 @@ $switch-width: 36px;
         }
     }
     [data-theme-mode="dark"] & {
-        --_switch-thumb-color: var(--b3-theme-on-background);
         box-shadow: inset 0 0 0 1px oklch(from var(--b3-theme-on-background) l c h / 0.12);
         &:checked {
             box-shadow: 0 4px 8px -3px rgba(0, 0, 0, 0.5) inset;

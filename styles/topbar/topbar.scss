@@ -2,6 +2,9 @@
 .toolbar__item {
     @include icon;
 }
+.toolbar__window .toolbar__item:not(.toolbar__item--disabled):not(.toolbar__item--close):not(.toolbar__item--kde):hover {
+    background-color: transparent;
+}
 #barMainMenu {
     --_bar-main-menu-gradient: linear-gradient(
         in oklch to bottom,

@@ -9,6 +9,8 @@
 .b3-typography .bq,
 .protyle-wysiwyg blockquote,
 .protyle-wysiwyg .bq,
+.table__cell-rich blockquote,
+.table__cell-rich .bq,
 .mindmap-view__content blockquote,
 .mindmap-view__content .bq {
     @include quote-surface;

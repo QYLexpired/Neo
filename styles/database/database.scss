@@ -3,6 +3,9 @@
 @use "../component" as *;
 @use "../menu/menu" as *;
 @use "../element/link" as link;
+.av__button svg[data-type="set-page-size"] {
+    @include icon;
+}
 .av__cell,
 .av__row,
 .av__row--footer {
@@ -78,6 +81,9 @@ $database-title-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000
 }
 .av__group-icon {
     @include icon;
+}
+.av__cell:hover .block__icon {
+    background-color: transparent !important;
 }
 .av__row-actions .av__row-action,
 .av__cell-action {
@@ -238,7 +244,7 @@ span.av__celltext--url:not(:empty) {
         color: var(--b3-theme-on-background);
     }
 }
-.b3-button[data-type="av-add-bottom"] {
+.b3-button.av__button {
     @include button-transparent-hover-translucent;
     padding: 3px 6px;
 }
@@ -335,9 +341,26 @@ span.av__celltext--url:not(:empty) {
 .av__automation-template-result:not(:empty) {
     font-size: 13px;
 }
-.av__automation-menu-list > .b3-list-item,
-.av__automation-filter .av__select-option,
-.av__automation-filter .av__relation-filter-option {
+.av__panel .b3-menu,
+.av__automation-filter {
+    .av__select-dropdown {
+        @include menu-container-common-simple;
+        padding: var(--_menu-padding);
+    }
+    .av__select-option,
+    .av__relation-filter-option {
+        @include superellipse-use($radius-item);
+        &:hover,
+        &:focus-visible {
+            background-color: var(--neo-menu-primary);
+            @include contrast-color(--neo-menu-primary);
+            .av__relation-filter-option-id {
+                color: inherit;
+            }
+        }
+    }
+}
+.av__automation-menu-list > .b3-list-item {
     @include superellipse-use($radius-item);
 }
 .av__panel .av__automation-chips .b3-chip {

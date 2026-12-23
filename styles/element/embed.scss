@@ -1,5 +1,5 @@
 @use "../utils" as *;
-.protyle-wysiwyg [data-node-id].render-node[data-type=NodeBlockQueryEmbed],
+:is(.protyle-wysiwyg, .table__cell-rich) :is([data-node-id], [data-table-cell-node]).render-node[data-type=NodeBlockQueryEmbed],
 .mindmap-view__content .render-node[data-type=NodeBlockQueryEmbed] {
     border: unset;
     background-color: transparent;

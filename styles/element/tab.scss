@@ -111,8 +111,11 @@
             @include tab-divider;
         }
     }
+    .tabs-attributes,
     .tabs-control {
         @include icon;
+    }
+    .tabs-control {
         margin: var(--_tab-item-margin);
         margin-left: 9px;
         margin-right: 0;

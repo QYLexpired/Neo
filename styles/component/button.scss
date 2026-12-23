@@ -223,6 +223,9 @@
         }
     }
 }
+.startup-error__button:not(.startup-error__button--outline) {
+    @include contrast-color(--b3-button-background);
+}
 // 通用
 .b3-button {
     @include button-outline;

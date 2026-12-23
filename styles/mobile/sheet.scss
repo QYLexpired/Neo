@@ -68,11 +68,16 @@
             background-color: transparent;
             box-shadow: var(--b3-menu-shadow-blur);
         }
-        .b3-menu__title:not(.b3-menu__title--root) {
+        > .b3-menu__title:not(.b3-menu__title--root) {
+            z-index: 2;
             border-radius: inherit;
             corner-shape: inherit;
-            background-color: var(--b3-menu-background);
-            @include frostedglass-menu;
+            background-color: transparent;
+        }
+        > .b3-menu__title:not(.b3-menu__title--root) ~ .b3-menu__items .b3-menu__submenu {
+            top: 0;
+            box-sizing: border-box;
+            padding-top: 56px;
         }
         .b3-menu__submenu {
             background-color: var(--b3-menu-background);

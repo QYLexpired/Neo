@@ -5,6 +5,7 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
     border: 1px solid $table-border-color;
     @include superellipse-use($radius-block);
 }
+%neo-table,
 .b3-typography table,
 .protyle-wysiwyg table,
 .mindmap-view__content table {
@@ -78,19 +79,6 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
         thead th,
         thead td {
             font-weight: bold;
-        }
-    }
-}
-table + .protyle-action__table .table__resize {
-    &::after {
-        width: 1px;
-        left: 3px;
-        transition: var(--b3-transition);
-        background-color: transparent;
-    }
-    &:hover {
-        &::after {
-            background-color: var(--_resize-hl);
         }
     }
 }

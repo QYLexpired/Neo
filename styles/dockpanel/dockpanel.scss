@@ -28,12 +28,31 @@
     border-bottom: 0.5px solid var(--b3-border-color-trans);
     padding-bottom: 2px;
     margin-bottom: 0;
+    [data-pin-heading] {
+        flex-shrink: 0;
+        > .b3-list-item__text:focus-visible,
+        > [data-pin-layout]:focus-visible {
+            outline: 2px solid var(--neo-input-primary);
+            outline-offset: -2px;
+        }
+    }
+}
+.sy__file .b3-list-item--hide-action:not(:focus-within) {
+    &.dragover,
+    &.dragover__top,
+    &.dragover__bottom {
+        > .b3-list-item__action,
+        > .fn__space {
+            display: none;
+        }
+    }
 }
 .sy__file > .b3-list,
 .fn__flex-column[data-type="sidebar-file"] > .b3-list {
     border-top: 0.5px solid var(--b3-border-color-trans) !important;
     padding-block: 2px;
 }
+.file-tree__pins .b3-list-item,
 .sy__file > .b3-list .b3-list-item {
     @include superellipse-use($radius-item);
 }
