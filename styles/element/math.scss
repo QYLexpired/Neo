@@ -1,0 +1,13 @@
+.protyle-wysiwyg,
+.table__cell-rich,
+.mindmap-view__content,
+.b3-typography {
+    div[data-type="NodeMathBlock"]:not([fold="1"]) {
+        min-height: 1.5em !important;
+        padding: 0 var(--_card-block-padding-x);
+        .katex-display {
+            margin-block: 0;
+            padding-block: var(--_card-block-padding-y);
+        }
+    }
+}

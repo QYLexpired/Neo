@@ -25,9 +25,6 @@
             color: var(--b3-theme-accent) !important;
             transform: rotate(180deg);
         }
-        &:focus-visible {
-            @include input-outline-active;
-        }
     }
 }
 .av__chart table {
@@ -78,9 +75,6 @@
         }
         &:enabled:hover {
             background-color: var(--b3-list-hover) !important;
-        }
-        &:focus-visible {
-            @include input-outline-active;
         }
     }
 }

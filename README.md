@@ -4,13 +4,15 @@
 > **Requires the [Neo+](siyuan://bazaar/plugins/Neo-Plus/readme) companion plugin.** Make sure it's installed and enabled before you start.
 ## <span style="font-family: neo;">Changelog</span>
 See the [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) for the full update history.
-### <span style="font-family: neo;">1.8.8</span>
-- Added support for SiYuan 3.9.0
-    - Updated styling for the flashcard management and statistics pages
-    - Added styling for image occlusion, grouped cloze deletions, and single- and multiple-choice flashcards
-- Added support for Compact Mode
-- Reorganized the Neo menu
-- Improved the multicolumn slash menu layout
+### <span style="font-family: neo;">1.8.9</span>
+- Added support for SiYuan 3.9.1
+- Added a dynamic blur effect to the sidebar on mobile
+- Freeform Palette now supports custom CSS snippets
+- Added a quick toggle for Compact Mode and a separate Compact Mode setting for the editor
+- Added an option to enable Print Mode when exporting to PDF
+- Added support for the database chart view
+- Redesigned some textures, removed others, and added new ones
+- Refined numerous interface details
 ## <span style="font-family: neo;">Notes</span>
 - [Neo+](https://github.com/QYLexpired/Neo-Plus) is required because some of Neo's features cannot be implemented with CSS alone. Install and enable the plugin before using the theme ([open its Bazaar page](siyuan://bazaar/plugins/Neo-Plus/readme)).
 - Neither the Neo theme nor the Neo+ plugin modifies document data. You can enable or disable them at any time without any migration.

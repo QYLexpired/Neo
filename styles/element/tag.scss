@@ -1,5 +1,11 @@
 @use "../utils" as *;
+.mindmap-view__content {
+    --b3-protyle-inline-tag-color: var(--b3-theme-accent);
+}
 .protyle-wysiwyg [data-node-id] span[data-type~=tag],
+.protyle-wysiwyg [data-table-cell-node] span[data-type~=tag],
+.table__cell-rich [data-node-id] span[data-type~=tag],
+.table__cell-rich [data-table-cell-node] span[data-type~=tag],
 .mindmap-view__content span[data-type~=tag],
 .b3-typography span[data-type~=tag],
 .b3-typography.document-title-preview span[data-type~=tag],

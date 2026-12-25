@@ -2,15 +2,6 @@
 :root::selection {
     background-color: oklch(from var(--b3-theme-accent) l c h / 0.25);
 }
-:focus-visible {
-    outline-color: var(--neo-input-primary);
-}
-.protyle-toolbar .protyle-toolbar__item:focus-visible,
-.status .b3-button.status__location:focus-visible,
-.config-bazaar__rating-action:focus-visible {
-    outline: 2px solid var(--neo-input-primary);
-    outline-offset: -2px;
-}
 .ft__primary {
     color: var(--b3-theme-accent);
 }

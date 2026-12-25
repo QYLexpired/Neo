@@ -14,14 +14,8 @@
 .mindmap-view__content blockquote,
 .mindmap-view__content .bq {
     @include quote-surface;
-    padding: 10px 16px;
+    padding: var(--_card-block-padding);
     margin: 0.4em 0;
-    @media screen, print {
-        html[data-ui-density="compact"] &,
-        html.neo-pdfexport-density-compact & {
-            padding: 6px 10px;
-        }
-    }
     &::before {
         display: none;
     }

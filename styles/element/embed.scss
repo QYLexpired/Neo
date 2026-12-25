@@ -1,17 +1,12 @@
 @use "../utils" as *;
 :is(.protyle-wysiwyg, .table__cell-rich) :is([data-node-id], [data-table-cell-node]).render-node[data-type=NodeBlockQueryEmbed],
+.b3-typography .render-node[data-type=NodeBlockQueryEmbed],
 .mindmap-view__content .render-node[data-type=NodeBlockQueryEmbed] {
     border: unset;
     background-color: transparent;
-    padding: 10px 16px;
+    padding: var(--_card-block-padding);
     box-shadow: var(--neo-main-shadow);
     @include superellipse-use($radius-block);
-    @media screen, print {
-        html[data-ui-density="compact"] &,
-        html.neo-pdfexport-density-compact & {
-            padding: 6px 10px;
-        }
-    }
     .protyle-wysiwyg__embed {
         border-color: var(--b3-border-color-trans);
     }

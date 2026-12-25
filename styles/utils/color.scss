@@ -15,7 +15,7 @@
 @mixin siyuan-color-mappings {
     --b3-theme-primary-text: var(--b3-theme-accent);
     --b3-theme-error-text: var(--b3-theme-error);
-    --b3-focus-color: var(--neo-input-primary);
+    --b3-focus-color: var(--neo-focus-color);
     --b3-focus-shadow-color: var(--b3-theme-primary-lighter);
     --b3-field-hover-border-color: var(--b3-border-color);
     --b3-config-divider: var(--b3-border-color);
@@ -115,7 +115,7 @@
     --b3-protyle-inline-blockref-color: currentColor;
     --b3-protyle-inline-link-color: currentColor;
     // neo
-    --neo-input-primary: oklch(from var(--b3-theme-base) clamp(0, l, 0.76) c h / 0.7);
+    --neo-focus-color: oklch(from var(--b3-theme-base) clamp(0, l, 0.76) c h / 0.7);
     --neo-button-primary: var(--b3-base-fill);
     --neo-switch-primary: var(--b3-base-fill);
     --neo-menu-primary: var(--b3-base-fill);
@@ -187,7 +187,7 @@
     --b3-protyle-inline-blockref-color: currentColor;
     --b3-protyle-inline-link-color: currentColor;
     // neo
-    --neo-input-primary: oklch(from var(--b3-theme-base) clamp(0.5, l, 1) c h / 0.7);
+    --neo-focus-color: oklch(from var(--b3-theme-base) clamp(0.5, l, 1) c h / 0.7);
     --neo-button-primary: var(--b3-base-fill);
     --neo-switch-primary: oklch(from var(--b3-theme-base) clamp(0.42, l, 0.76) c h);
     --neo-menu-primary: var(--b3-base-fill);

@@ -9,7 +9,7 @@
     padding: 0 !important;
     margin: 0 8px 0 0 !important;
     outline: none !important;
-    transition: 0.65s var(--neo-ease-spring-4) !important;
+    transition: scale 0.65s var(--neo-ease-spring-4) !important;
     &::before {
         content: none !important;
     }

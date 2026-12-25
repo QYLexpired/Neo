@@ -99,6 +99,9 @@ $database-title-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000
         transition: color var(--b3-transition);
     }
 }
+.av__new {
+    flex-shrink: 0;
+}
 .av__new,
 .av__views--mobile > .av__mobile-view {
     overflow: hidden;
@@ -387,11 +390,12 @@ span.av__celltext--url:not(:empty) {
     border: 0;
     max-width: 100%;
     overflow-wrap: anywhere;
-    & > .av__automation-icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        margin-right: 6px;
+}
+.av__automation-bound-icon {
+    row-gap: 6px;
+    cursor: pointer;
+    > .b3-switch {
+        margin: 0;
     }
 }
 .av__automation-action[data-index],

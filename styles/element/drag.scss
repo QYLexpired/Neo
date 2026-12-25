@@ -58,6 +58,10 @@ $resize-scale-transition: 0.6s var(--neo-ease-spring-3);
 }
 .agent-chat__input-resize .protyle-block-resize[data-resize-axis="height"] {
     top: -12px;
+    // 有待发送消息时，把手中心对齐队列底部的 1px 分隔线
+    .agent-chat__queue:not(.fn__none) + & {
+        top: -6px;
+    }
 }
 .protyle-image-resize > .protyle-block-resize,
 [data-type="NodeIFrame"] > .iframe-content > .protyle-block-resize,

@@ -34,10 +34,6 @@
 .history__file-modes > .b3-button,
 .history__snapshot-diff-nav .b3-button[data-type="snapshotVersion"] {
     @include button-toggle;
-    &:focus-visible {
-        outline: 2px solid var(--neo-input-primary);
-        outline-offset: 2px;
-    }
 }
 .history__snapshot-toolbar {
     .b3-button--text {

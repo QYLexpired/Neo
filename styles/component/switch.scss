@@ -11,7 +11,7 @@ $switch-width: 36px;
     border: none;
     background-color: var(--b3-switch-background);
     box-shadow: 0 4px 8px -3px rgba(0, 0, 0, 0.15) inset;
-    transition: 0.8s, transform 0.45s var(--neo-ease-spring-3);
+    transition: background-color 0.8s, box-shadow 0.8s, transform 0.45s var(--neo-ease-spring-3);
     &::before {
         display: none !important;
     }

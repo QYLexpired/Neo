@@ -25,10 +25,6 @@
     outline: 0.5px solid oklch(from currentColor l c h / 0.12);
     outline-offset: -0.5px;
     transition: var(--b3-transition);
-    .protyle-title & {
-        right: 0;
-        top: -24px;
-    }
     &:hover {
         color: var(--b3-theme-accent);
         background-color: oklch(from currentColor l c h / 0.18);
@@ -36,6 +32,9 @@
 }
 .protyle-attr > div:not(.protyle-attr--refcount) {
     transition: var(--b3-transition);
+    .protyle-title > &:hover {
+        background-color: transparent;
+    }
     svg {
         height: 16px;
         width: 16px;

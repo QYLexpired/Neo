@@ -6,10 +6,13 @@
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
 ### <span style="font-family: neo;">1.8.9</span>
 - 适配思源3.9.1
-- 为移动端侧栏增加动态模糊效果
+- 为移动端增加侧栏动态模糊效果
 - 自由配色支持配置CSS代码片段
+- 支持快速开关紧凑模式、支持单独配置编辑器紧凑模式
 - 导出PDF时支持开启打印模式
 - 适配数据库图表视图
+- 重做、移除并新增部分纹理
+- 优化大量细节
 ## 说明
 - 主题的部分样式和功能无法仅通过CSS实现，因此必须安装并启用主题的配套插件：[Neo+](https://github.com/QYLexpired/Neo-Plus)（点击[此处](siyuan://bazaar/plugins/Neo-Plus/readme)跳转至Neo+集市页）
 - Neo主题和Neo+插件均不会对文档数据进行任何修改，可随时启用或停用，不存在迁移负担

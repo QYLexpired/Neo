@@ -38,10 +38,9 @@
     & > .b3-menu__label .b3-text-field,
     & > .b3-select,
     & > .b3-menu__label .b3-select {
-        @include contrast-color(--neo-menu-primary, --_b3-text-field-outline-reverse, 0.3);
         @include contrast-color(--neo-menu-primary);
         &:focus {
-            outline: 2px solid var(--_b3-text-field-outline-reverse) !important;
+            outline: $input-outline-width solid var(--neo-focus-color) !important;
             outline-offset: -1px;
         }
     }

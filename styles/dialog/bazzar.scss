@@ -1,6 +1,39 @@
 @use "../utils" as *;
 @use "../component" as *;
 .config-bazaar__panel {
+    html[data-ui-density="compact"] & {
+        --_bazaar-inset: 10px;
+        --_bazaar-image: 64px;
+        .config-bazaar__title {
+            padding-block: 4px;
+            margin-inline: 12px;
+            min-height: var(--b3-ui-panel-height, 34px);
+        }
+        .config-bazaar__content {
+            margin-inline: 12px;
+        }
+        .b3-cards {
+            gap: var(--_bazaar-inset);
+        }
+        &:not([data-type=downloaded]) .config-bazaar__cards {
+            grid-auto-rows: minmax(92px, auto);
+            .b3-card__img {
+                align-self: flex-start;
+                margin: var(--_bazaar-inset) 0 var(--_bazaar-inset) var(--_bazaar-inset);
+                img,
+                span {
+                    width: var(--_bazaar-image);
+                    height: var(--_bazaar-image);
+                }
+            }
+            .b3-card__info {
+                padding: var(--_bazaar-inset) var(--_bazaar-inset) 0;
+            }
+            .b3-card__actions {
+                padding-bottom: 6px;
+            }
+        }
+    }
     .config-bazaar__title {
         background-color: var(--b3-theme-background);
         backdrop-filter: none;
@@ -36,12 +69,12 @@
             min-height: 28px;
         }
         .config-bazaar__content[data-filtered="true"] > .b3-card[data-package-type="plugins"] {
-            --bazaar-drag-width: 16px;
+            --bazaar-drag-width: var(--_bazaar-inset, 16px);
         }
         .config-bazaar__content .b3-card {
             display: grid;
             grid-template-areas: "img info" "buttons buttons";
-            grid-template-columns: calc(74px + var(--bazaar-drag-width, 16px)) minmax(0, 1fr) !important;
+            grid-template-columns: calc(var(--_bazaar-image, 74px) + var(--bazaar-drag-width, var(--_bazaar-inset, 16px))) minmax(0, 1fr) !important;
             & > .config-bazaar__drag {
                 height: auto;
             }
@@ -59,30 +92,30 @@
                 }
             }
             &.dragover__top::after {
-                top: -10px;
+                top: calc(var(--_bazaar-inset, 16px) / -2 - 2px);
             }
             &.dragover__bottom::after {
-                bottom: -10px;
+                bottom: calc(var(--_bazaar-inset, 16px) / -2 - 2px);
             }
             & > .b3-card__img {
                 grid-area: img !important;
                 align-self: stretch !important;
-                margin: 16px 0 16px var(--bazaar-drag-width, 16px) !important;
+                margin: var(--_bazaar-inset, 16px) 0 var(--_bazaar-inset, 16px) var(--bazaar-drag-width, var(--_bazaar-inset, 16px)) !important;
                 & > img,
                 & > span {
-                    width: 74px !important;
-                    height: 74px !important;
+                    width: var(--_bazaar-image, 74px) !important;
+                    height: var(--_bazaar-image, 74px) !important;
                 }
                 & + div {
                     grid-area: info !important;
                     .b3-card__info {
-                        padding: 16px 8px 16px 16px !important;
+                        padding: var(--_bazaar-inset, 16px) 8px var(--_bazaar-inset, 16px) var(--_bazaar-inset, 16px) !important;
                     }
                 }
             }
             & > .b3-card__actions {
                 grid-area: buttons !important;
-                padding: 3px 11px 11px 16px !important;
+                padding: 3px 11px 11px var(--_bazaar-inset, 16px) !important;
                 align-self: flex-end;
                 max-width: none !important;
                 min-width: 0;

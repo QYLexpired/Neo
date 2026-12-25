@@ -22,15 +22,9 @@
     background-color: oklch(from currentColor l c h / 0.08);
     outline: 0.5px solid oklch(from currentColor l c h / 0.1);
     outline-offset: -0.5px;
-    padding: 16px 16px 10px 16px;
+    padding: var(--_card-block-padding);
     margin: 0.4em 0;
     @include superellipse-use($radius-block);
-    @media screen, print {
-        html[data-ui-density="compact"] &,
-        html.neo-pdfexport-density-compact & {
-            padding: 8px 10px 6px;
-        }
-    }
     @at-root {
         .b3-typography .callout-title,
         .protyle-wysiwyg .callout-title,

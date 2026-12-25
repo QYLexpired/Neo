@@ -19,7 +19,8 @@
     .file-tree__pins--fixed {
         min-height: 49px;
     }
-    .file-tree__items .file-tree__row[data-type="navigation-root"] > .b3-list-item__text {
+    .file-tree__items .file-tree__row[data-type="navigation-root"] > .b3-list-item__text,
+    .file-tree__items .file-tree__row[data-type="navigation-closed"] > .b3-list-item__text {
         font-weight: bold;
     }
     & > .b3-list {

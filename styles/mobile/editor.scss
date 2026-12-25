@@ -8,10 +8,6 @@
     padding: 2px 6px;
     line-height: 16px;
 }
-.neo-mobile .protyle-breadcrumb__toggle[data-type="mobile-menu"]:focus-visible > .protyle-breadcrumb__icon {
-    outline: 2px solid var(--neo-input-primary);
-    outline-offset: 2px;
-}
 #mobileTopBar {
     .toolbar__button {
         @include icon;

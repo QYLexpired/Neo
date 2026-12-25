@@ -17,3 +17,22 @@ hr {
     border-top: 1.5px solid;
     border-color: oklch(from var(--b3-theme-on-background) l c h / 0.18);
 }
+@media screen, print {
+    html[data-ui-density="compact"].neo-compactmode-editor-on,
+    html.neo-pdfexport-density-compact {
+        .protyle-wysiwyg,
+        .table__cell-rich,
+        .mindmap-view__content {
+            .hr > div {
+                min-height: 14px;
+                &::after {
+                    top: 50%;
+                    transform: translateY(-50%);
+                }
+            }
+        }
+        .b3-typography hr {
+            margin-block: 6px;
+        }
+    }
+}

@@ -1,5 +1,8 @@
 @use "../utils" as *;
 @use "../component" as *;
+#criteria > .b3-button {
+    @include button-transparent-hover-translucent;
+}
 .search__history-icon {
     @include icon;
 }

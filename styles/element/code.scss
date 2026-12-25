@@ -1,5 +1,7 @@
 @use "../utils" as *;
+@use "../component/floatingtitle" as *;
 .b3-snackbar__content pre,
+.agent-chat__body--mirror pre,
 .b3-typography .code-block:not(pre),
 .protyle-wysiwyg .code-block:not(pre),
 .mindmap-view__content .code-block:not(pre),
@@ -14,5 +16,45 @@
     @include superellipse-use($radius-block);
     .neo-sidebarmute .dockPanel & {
         background-color: oklch(from var(--b3-theme-background) l c h / 0.32);
+    }
+}
+.b3-typography,
+.protyle-wysiwyg,
+.table__cell-rich,
+.mindmap-view__content {
+    .code-block:not(.render-node):not([fold="1"]) {
+        & > .hljs,
+        &:not(pre)[data-type="NodeCodeBlock"][style*="max-height:"] > .hljs {
+            padding: var(--_card-block-padding);
+            @media screen, print {
+                html[data-ui-density="compact"].neo-compactmode-editor-on &,
+                html.neo-pdfexport-density-compact & {
+                    line-height: 1.5em;
+                }
+            }
+        }
+        &:not(pre)[data-type="NodeCodeBlock"][style*="max-height:"] {
+            padding-top: 0;
+        }
+        &:not(pre) > .protyle-action {
+            left: auto;
+            top: 6px;
+            right: 6px;
+            visibility: hidden;
+            & > .protyle-action__language {
+                @include floating-title;
+                position: relative;
+                margin: 0 4px 0 0;
+                padding: 4px 12px;
+                line-height: 20px;
+                &:hover {
+                    color: var(--b3-theme-on-background);
+                }
+            }
+        }
+        &:not(pre):hover > .protyle-action,
+        &:not(pre):focus-within > .protyle-action {
+            visibility: visible;
+        }
     }
 }

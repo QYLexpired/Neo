@@ -108,6 +108,9 @@ $link-local-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg
 .b3-typography.outline-document-title span[data-type~=a],
 .b3-list-item[data-treetype=outline] > .b3-list-item__text span[data-type~=a] {
     @include link-underline;
+    &:not(:hover) {
+        border-bottom-color: var(--b3-theme-accent);
+    }
     @include link-style;
 }
 .protyle-wysiwyg [data-node-id] span[data-type~=a],

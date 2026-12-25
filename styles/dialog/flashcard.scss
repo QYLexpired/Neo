@@ -260,10 +260,10 @@
     outline-offset: -0.5px;
 }
 .card__v2-answer-input--correct {
-    --neo-input-primary: oklch(from var(--b3-card-success-color) l c h / 0.5);
+    --neo-focus-color: oklch(from var(--b3-card-success-color) l c h / 0.5);
 }
 .card__v2-answer-input--incorrect {
-    --neo-input-primary: oklch(from var(--b3-card-error-color) l c h / 0.5);
+    --neo-focus-color: oklch(from var(--b3-card-error-color) l c h / 0.5);
 }
 .card__v2-session .b3-text-field.card__v2-answer-input--correct,
 .card__v2-session .b3-text-field.card__v2-answer-input--incorrect {
@@ -399,28 +399,4 @@
     inline-size: 28px;
     block-size: 28px;
     justify-content: center;
-}
-.card__v2-session .block__icon:focus-visible,
-.card__v2-session-actions > .b3-button:focus-visible,
-.card__v2-image-review-controls > .block__icon:focus-visible,
-.card__v2-image-selection-tools > .b3-button:focus-visible,
-.card__v2-preview-actions > .b3-button:focus-visible,
-.card__v2-completion-actions > .b3-button:focus-visible,
-.card__stats-tabs > .b3-button:focus-visible,
-.card__stats-range > .b3-button:focus-visible,
-.card__stats-range-row > [data-type="statisticsApply"]:focus-visible,
-.card__v2-management .b3-button:focus-visible,
-.card__v2-management .block__icon:focus-visible,
-.card__v2-picker-actions > .b3-button[data-type="multiple"]:focus-visible,
-.card__v2-managed-leading > button:focus-visible,
-.card__manage-row-actions > button:focus-visible,
-.card__v2-review-set > button:focus-visible,
-.card__v2-review-set-actions > button:focus-visible {
-    outline: 2px solid var(--neo-input-primary);
-    outline-offset: -2px;
-}
-.card__v2-review-picker button.b3-list-item:focus-visible {
-    box-shadow: none;
-    outline: 2px solid var(--neo-input-primary);
-    outline-offset: -2px;
 }

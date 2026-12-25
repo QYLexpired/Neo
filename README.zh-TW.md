@@ -4,13 +4,15 @@
 > 重要提醒：必須安裝並啟用主題的配套外掛 [Neo+](siyuan://bazaar/plugins/Neo-Plus/readme)
 ## 更新日誌
 完整更新紀錄可於 [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) 查看
-### <span style="font-family: neo;">1.8.8</span>
-- 適配思源 3.9.0
-    - 適配閃卡管理與統計頁面
-    - 適配圖片遮擋、分組挖空、單選與多選閃卡
-- 支援緊湊模式
-- 調整 Neo 選單結構
-- 改善多欄斜線選單的版面配置
+### <span style="font-family: neo;">1.8.9</span>
+- 適配思源 3.9.1
+- 為行動版側欄新增動態模糊效果
+- 自由配色支援自訂 CSS 程式碼片段
+- 支援快速切換緊湊模式，也可單獨設定編輯器的緊湊模式
+- 匯出 PDF 時可啟用列印模式
+- 適配資料庫圖表檢視
+- 重新設計部分紋理，移除部分舊紋理並加入新紋理
+- 改善多項介面細節
 ## 說明
 - 主題的部分樣式和功能無法僅透過 CSS 實現，因此必須安裝並啟用主題的配套外掛：[Neo+](https://github.com/QYLexpired/Neo-Plus)（點擊[此處](siyuan://bazaar/plugins/Neo-Plus/readme)前往 Neo+ 市集頁面）
 - Neo 主題和 Neo+ 外掛均不會對文件資料進行任何修改，可隨時啟用或停用，不存在遷移負擔

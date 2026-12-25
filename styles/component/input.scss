@@ -5,14 +5,14 @@ $input-font-size: 13px;
 $menu-padding: var(--_menu-padding);
 $menu-offset: calc(-1 * $menu-padding);
 @mixin input-outline {
-    outline: 2px none transparent;
+    outline: $input-outline-width none transparent;
     outline-offset: -3px;
     transition: $input-outline-transition;
     transition-behavior: allow-discrete;
 }
-@mixin input-outline-active {
-    outline: 2px solid var(--neo-input-primary);
-    outline-offset: -1px;
+@mixin input-outline-active($offset: -1px) {
+    outline: $input-outline-width solid var(--neo-focus-color);
+    outline-offset: $offset;
 }
 @mixin input-common($focus: focus) {
     @include superellipse-use($radius-item);
@@ -102,9 +102,6 @@ body.body--linux .b3-select { // body用来覆盖思源样式
             display: inline-block;
             order: 1;
             margin-left: auto;
-        }
-        &:focus-visible {
-            outline: unset;
         }
     }
 }
@@ -285,10 +282,17 @@ input[type="checkbox"]:not(.b3-switch) {
     mask-size: 100% 100%;
     animation: neo-ratio-entrance 0.36s var(--neo-ease-out-3);
     transform-origin: center;
+    &:checked,
+    &:indeterminate {
+        animation: neo-ratio-checked-entrance 0.36s var(--neo-ease-out-3);
+    }
     &:checked {
         background-color: var(--b3-theme-accent);
         mask-image: $input-checkbox-checked-mask;
-        animation: neo-ratio-checked-entrance 0.36s var(--neo-ease-out-3);
+    }
+    &:indeterminate {
+        background-color: var(--b3-theme-secondary);
+        mask-image: $input-checkbox-indeterminate-mask;
     }
     &:disabled {
         background-color: var(--b3-theme-on-surface);

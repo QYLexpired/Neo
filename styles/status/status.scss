@@ -35,9 +35,6 @@
                 opacity: 1;
                 transition-delay: 0s;
             }
-            @media (prefers-reduced-motion: reduce) {
-                transition: none;
-            }
         }
         &:not(.status--floating) {
             @include superellipse-use($capsule);

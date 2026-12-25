@@ -2,8 +2,8 @@
   "name": "Neo",
   "author": "QYL",
   "url": "https://github.com/QYLexpired/Neo",
-  "version": "1.8.8",
-  "minAppVersion": "3.9.0",
+  "version": "1.8.9",
+  "minAppVersion": "3.9.1",
   "displayName": {
     "default": "Neo"
   },

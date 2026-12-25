@@ -1,0 +1,72 @@
+@use "../utils" as *;
+@use "../component/input" as *;
+$focus-gap: 2px;
+:focus-visible {
+    outline-width: $input-outline-width !important;
+    outline-color: var(--neo-focus-color) !important;
+}
+button:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="reset"]:focus-visible,
+input[type="image"]:focus-visible,
+[role="button"]:focus-visible,
+.b3-switch:focus-visible,
+.b3-slider:focus-visible,
+.mindmap-view__node:focus-visible {
+    outline: $input-outline-width solid var(--neo-focus-color) !important;
+    outline-offset: $focus-gap !important;
+}
+.block__icon:focus-visible,
+.toolbar__item:focus-visible,
+.toolbar__button:focus-visible,
+.protyle-toolbar__item:focus-visible,
+.protyle-breadcrumb__toggle:focus-visible > .protyle-breadcrumb__icon,
+.b3-list-item__action:focus-visible,
+.b3-menu__action:focus-visible,
+.b3-chip__close:focus-visible,
+.config-bazaar__rating-action:focus-visible,
+.neo-menu-item-second-icon:focus-visible {
+    outline: $input-outline-width solid var(--neo-focus-color) !important;
+    outline-offset: 0 !important;
+}
+.b3-button:focus-visible,
+.config-account__profile-avatar:focus-visible,
+.av__chart-settings .av__chart-setting:focus-visible,
+.card__stats-range-row > [data-type="statisticsApply"]:focus-visible {
+    outline: $input-outline-width solid var(--neo-focus-color) !important;
+    outline-offset: $focus-gap !important;
+}
+button.protyle-breadcrumb__toggle:focus-visible {
+    outline-style: none !important;
+}
+.neo-menu-item-second-icon[data-neo-slider-reset]:focus:not(:focus-visible) {
+    outline: none;
+}
+.mindmap-view__level-control:focus-within {
+    outline: $input-outline-width solid var(--neo-focus-color);
+}
+.b3-list-item:focus-visible,
+.b3-menu__item:focus-visible,
+.card__v2-review-picker button.b3-list-item:focus-visible {
+    outline-offset: -$input-outline-width !important;
+}
+.card__v2-review-picker button.b3-list-item:focus-visible {
+    box-shadow: none;
+}
+.file-tree__pins [data-pin-heading] > .b3-list-item__text:focus-visible,
+.file-tree__pins [data-pin-heading] > [data-pin-layout]:focus-visible,
+.b3-select option:focus-visible,
+body.body--windows .b3-select option:focus-visible,
+body.body--linux .b3-select option:focus-visible,
+.av[data-av-type="calendar"] .av__calendar-undated-item:focus-visible,
+#commonMenu .av__calendar-undated-item:focus-visible {
+    @include input-outline-active(-2px);
+}
+.search__list:focus-visible {
+    box-shadow: none;
+    .b3-list-item--focus:not(.b3-list-item--split),
+    .b3-list-item--split.b3-list-item--focus > .b3-list-item__summary {
+        @include input-outline-active;
+    }
+}

@@ -109,9 +109,6 @@
     .av__calendar--invalid .av__calendar-preview {
         --_calendar-preview-color: var(--b3-theme-error);
     }
-    .av__calendar--undated-open [data-calendar-day]:focus-visible {
-        outline-color: var(--neo-input-primary);
-    }
 }
 .av[data-av-type="calendar"],
 #commonMenu {
@@ -136,10 +133,6 @@
     }
     .av__calendar-undated-item--selected:not(:hover) {
         background-color: var(--b3-list-active);
-    }
-    .av__calendar-undated-item:focus-visible {
-        outline: 2px solid var(--neo-input-primary);
-        outline-offset: -2px;
     }
     .av__calendar-undated-more,
     .av__calendar-undated-retry {

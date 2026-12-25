@@ -65,6 +65,9 @@
     }
     .config__tab-head {
         margin-bottom: 16px;
+        html[data-ui-density="compact"] & {
+            margin-bottom: 12px;
+        }
     }
     .config__tab-scroll {
         margin: 0;
@@ -77,10 +80,13 @@
 }
 .config__tab-container {
     background-color: transparent;
+    html[data-ui-density="compact"] & {
+        --b3-ui-config-row-padding: 8px 0;
+    }
 }
 .config-group {
     @include superellipse-use($radius-card);
-    margin: 24px;
+    margin: var(--b3-ui-config-padding, 24px);
 }
 .config-items {
     background-color: oklch(from var(--b3-theme-surface) l c h / 0.7);

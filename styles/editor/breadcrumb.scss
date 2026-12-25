@@ -2,6 +2,9 @@
 @use "../component" as *;
 .protyle-breadcrumb {
     background-color: transparent;
+    & > .protyle-breadcrumb__actions {
+        flex-shrink: 0;
+    }
 }
 .protyle-breadcrumb__bar {
     @include overflow-fade-mask($fade-mask-m, "left right");

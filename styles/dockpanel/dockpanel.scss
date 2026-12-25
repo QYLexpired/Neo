@@ -30,11 +30,6 @@
     margin-bottom: 0;
     [data-pin-heading] {
         flex-shrink: 0;
-        > .b3-list-item__text:focus-visible,
-        > [data-pin-layout]:focus-visible {
-            outline: 2px solid var(--neo-input-primary);
-            outline-offset: -2px;
-        }
     }
 }
 .sy__file .b3-list-item--hide-action:not(:focus-within) {

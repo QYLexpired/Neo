@@ -1,3 +1,20 @@
+### v1.8.9 / 2026-12-25
+- 适配思源3.9.1
+- 为移动端增加侧栏动态模糊效果
+- 自由配色支持配置CSS代码片段
+- 支持快速开关紧凑模式、支持单独配置编辑器紧凑模式
+- 导出PDF时支持开启打印模式
+- 适配数据库图表视图
+- 重做、移除并新增部分纹理
+- 优化大量细节
+- Added support for SiYuan 3.9.1
+- Added a dynamic blur effect to the sidebar on mobile
+- Freeform Palette now supports custom CSS snippets
+- Added a quick toggle for Compact Mode and a separate Compact Mode setting for the editor
+- Added an option to enable Print Mode when exporting to PDF
+- Added support for the database chart view
+- Redesigned some textures, removed others, and added new ones
+- Refined numerous interface details
 ### v1.8.8 / 2026-12-10
 - 适配思源3.9.0
     - 适配闪卡管理、统计页面

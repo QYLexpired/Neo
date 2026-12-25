@@ -60,6 +60,9 @@ body:not(.body--window) {
         }
     }
 }
+.layout__empty .b3-list-item {
+    --b3-list-hover: transparent;
+}
 .layout__empty,
 #empty.b3-list--mobile {
     .b3-list-item {

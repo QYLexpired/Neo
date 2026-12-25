@@ -50,14 +50,7 @@
 .emojis__title {
     max-width: fit-content;
     padding: 4px 12px !important;
-    @include superellipse-use($radius-item);
-    background-color: var(--b3-menu-background);
-    @include frostedglass($blur: t, $color: menu);
-    outline: 0.5px solid var(--b3-border-color-trans);
-    outline-offset: -0.5px;
-    .neo-frostedglass-luminous-on & {
-        @include frostedglass-luminous(tooltip);
-    }
+    @include floating-title;
 }
 .emojis__types {
     padding: 8px 8px 0 8px;

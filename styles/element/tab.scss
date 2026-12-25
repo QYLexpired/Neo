@@ -137,13 +137,7 @@
     & > .tab-item {
         @include superellipse-use($radius-block);
         background-color: oklch(from var(--b3-theme-on-background) l c h / 0.05);
-        padding: 6px 12px;
-        @media screen, print {
-            html[data-ui-density="compact"] &,
-            html.neo-pdfexport-density-compact & {
-                padding: 4px 8px;
-            }
-        }
+        padding: var(--_card-block-padding);
     }
     .tabs-title-editor {
         @include input-common($focus: focus-within);
@@ -169,9 +163,12 @@
     }
 }
 // pdf导出
-.protyle-wysiwyg .tabs[data-node-id],
-.b3-typography .tabs[data-node-id] {
+.protyle-wysiwyg .tabs[data-node-id]:not([data-tabs-ready=true]),
+.b3-typography .tabs[data-node-id]:not([data-tabs-ready=true]) {
     @include superellipse-use($radius-block);
     border: 1px solid var(--b3-border-color-trans);
-    padding: 4px 8px;
+    padding: var(--_card-block-padding);
+    & > .tab-item {
+        padding: 0;
+    }
 }

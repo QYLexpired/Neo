@@ -43,15 +43,22 @@
         @include contrast-color($hover-var);
     }
 }
-@mixin button-translucent($color: on-surface) {
+@function -button-text-color($color) {
     $colors: (
         on-surface: "--b3-theme-on-surface",
-        error: "--b3-theme-error",
+        primary: "--b3-theme-primary",
         accent: "--b3-theme-accent",
+        error: "--b3-theme-error",
+        success: "--b3-theme-success",
+        warning: "--b3-theme-warning",
     );
     @if map.has-key($colors, $color) {
-        $color: var(#{map.get($colors, $color)});
+        @return var(#{map.get($colors, $color)});
     }
+    @return $color;
+}
+@mixin button-translucent($color: on-surface) {
+    $color: -button-text-color($color);
     @include button-common;
     background-color: oklch(from currentColor l c h / 0.08);
     color: $color;
@@ -76,15 +83,16 @@
         color: var(--b3-theme-on-background);
     }
 }
-@mixin button-transparent-hover-translucent {
+@mixin button-transparent-hover-translucent($color: on-surface) {
+    $color: -button-text-color($color);
     @include button-common;
     background-color: transparent;
-    color: var(--b3-theme-on-surface);
+    color: $color;
     &:hover,
     &:active,
     &:focus {
         background-color: oklch(from currentColor l c h / 0.08);
-        color: var(--b3-theme-on-surface);
+        color: $color;
     }
 }
 @mixin button-outline {
@@ -299,6 +307,18 @@
     .b3-button--remove {
         @include button-translucent(error);
     }
+}
+.date-picker__actions {
+    .b3-button {
+        @include button-transparent-hover-translucent;
+    }
+    .b3-button[data-type="clearDate"]:hover {
+        color: var(--b3-theme-error);
+    }
+}
+[data-frontend="mobile"] .date-picker__actions > .b3-button,
+[data-frontend="browser-mobile"] .date-picker__actions > .b3-button {
+    min-height: 44px !important;
 }
 .card__v2-preview-actions > .b3-button--outline,
 .card__v2-completion-actions > .b3-button--outline,

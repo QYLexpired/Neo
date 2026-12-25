@@ -21,7 +21,17 @@
         opacity: 0.38;
     }
 }
+@media screen, print {
+    html[data-ui-density="compact"].neo-compactmode-editor-on,
+    html.neo-pdfexport-density-compact {
+        --_card-block-padding-y: 6px;
+        --_card-block-padding-x: 10px;
+    }
+}
 :root {
+    --_card-block-padding-y: 10px;
+    --_card-block-padding-x: 16px;
+    --_card-block-padding: var(--_card-block-padding-y) var(--_card-block-padding-x);
     text-underline-position: under;
     text-decoration-skip-ink: all;
     text-spacing-trim: trim-start;

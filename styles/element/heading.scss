@@ -7,7 +7,7 @@
     --_heading-color: var(--b3-theme-on-background);
 }
 @media screen, print {
-    html[data-ui-density="compact"],
+    html[data-ui-density="compact"].neo-compactmode-editor-on,
     html.neo-pdfexport-density-compact {
         --_heading-margin-top: 0.4em;
         .protyle-content > .protyle-top .protyle-title {

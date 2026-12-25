@@ -346,9 +346,6 @@ $neo-custom-task-codes: neo-list-exclude($neo-task-codes, $neo-standard-task-cod
     --b3-list-icon-hover: transparent;
     min-width: max(14px, 1em - 4px);
     min-height: max(14px, 1em - 4px);
-    &:focus-visible {
-        outline-color: var(--b3-theme-accent);
-    }
 }
 @include task-entrance-keyframes(neo-task-default-entrance);
 @each $code in $neo-task-codes {

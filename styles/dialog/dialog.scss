@@ -88,8 +88,15 @@
     line-height: 28px; // 与按钮高度一致
     text-align: center;
     border: unset;
-    & > .fn__flex {
+    & > .fn__flex,
+    .b3-dialog__title {
         justify-content: center;
+    }
+    .b3-dialog__title-text {
+        flex: 0 1 auto;
+    }
+    .b3-dialog__icon {
+        color: var(--b3-theme-on-surface) !important;
     }
     .b3-button {
         font-size: 12px;

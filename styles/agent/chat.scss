@@ -13,6 +13,26 @@
         padding: 4px 8px !important; 
     }
 }
+// 待发送消息
+.agent-chat__queue {
+    margin: 6px 6px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--b3-border-color-trans);
+    > .fn__flex {
+        align-items: center;
+        padding-inline-start: 6px;
+        color: var(--b3-theme-on-surface);
+        font-size: 0.875em;
+        .b3-button--icon {
+            padding: 4px 6px;
+        }
+    }
+    > .b3-list-item {
+        margin: 0;
+        padding: 0 4px 0 6px;
+        cursor: default;
+    }
+}
 .agent-chat__buttons {
     margin: 6px;
     .b3-button--icon {
@@ -38,6 +58,26 @@
     }
     .protyle-wysiwyg {
         padding: 4px 12px !important;
+    }
+}
+// 行内引用
+.sy__agentChat [custom-agent-quote] {
+    @include superellipse-use($capsule);
+    margin: 0 4px;
+    padding: 2px 8px;
+    color: var(--b3-theme-accent);
+    background-color: oklch(from currentColor l c h / 0.12);
+    outline: 0.5px solid oklch(from currentColor l c h / 0.25);
+    outline-offset: -0.5px;
+    &::before {
+        content: "";
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        margin-inline-end: 0.25em;
+        vertical-align: -0.12em;
+        background-color: currentColor;
+        mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 4C5 5 2 9 2 15v3a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H6c.5-2 2-3.5 5-4zM21 4c-5 1-8 5-8 11v3a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-3c.5-2 2-3.5 5-4z"/></svg>') center / contain no-repeat;
     }
 }
 // 交互框
@@ -212,7 +252,47 @@
         transition: color var(--b3-transition), transform 0.15s var(--neo-ease-out-3);
     }
 }
+// Token 用量
+.agent-token-popup {
+    .b3-menu__items {
+        padding-inline: 0;
+    }
+    &__total {
+        padding: 5px 16px;
+        .agent-token-popup__value {
+            color: var(--b3-theme-accent);
+        }
+    }
+    &__row {
+        padding: 4px 16px;
+        font-variant-numeric: tabular-nums;
+    }
+    &__divider {
+        height: 0.5px;
+        margin: 7px 16px;
+        background-color: var(--b3-border-color-trans);
+    }
+    &__bar {
+        @include progress-track;
+        > span {
+            @include progress-fill;
+        }
+    }
+}
 // 对话历史
+.agent-session-popup__tools {
+    &[data-type="batch"] > label {
+        display: flex;
+        align-items: center;
+        padding-inline-start: 4px;
+    }
+    .b3-button {
+        @include button-transparent-hover-translucent;
+    }
+    .b3-button--remove {
+        @include button-transparent-hover-translucent(error);
+    }
+}
 .agent-session-status {
     width: 10px;
     height: 10px;

@@ -1,11 +1,18 @@
 @use "../utils" as *;
 @use "../component" as *;
+@use "../tooltip/tooltip" as tooltip;
 .protyle {
     background-color: transparent;
 }
+.protyle__formatting {
+    @include tooltip.tooltip-common;
+    border: 0;
+    line-height: 20px;
+    animation: neo-tooltip-entrance 0.2s var(--neo-ease-out-3);
+}
 @media screen, print {
     $line-box: calc(var(--_compact-editor-lineheight) * 1em);
-    :where(html[data-ui-density="compact"], html.neo-pdfexport-density-compact) {
+    :where(html[data-ui-density="compact"].neo-compactmode-editor-on, html.neo-pdfexport-density-compact) {
         --_compact-editor-lineheight: 1.5;
         --neo-list-item-padding-block: 2px;
         $list-item-height: calc($line-box + 2 * var(--neo-list-item-padding-block));
@@ -59,7 +66,7 @@
             }
         }
     }
-    @scope (html[data-ui-density="compact"], html.neo-pdfexport-density-compact) to (.av, .av__panel, .protyle-db-attr, .protyle-db-row) {
+    @scope (html[data-ui-density="compact"].neo-compactmode-editor-on, html.neo-pdfexport-density-compact) to (.av, .av__panel, .protyle-db-attr, .protyle-db-row) {
         .b3-typography,
         .protyle-wysiwyg,
         .table__cell-rich,
@@ -113,6 +120,7 @@
 }
 .mindmap-view__content .code-block:not(pre) .protyle-action,
 .b3-typography .code-block:not(pre) .protyle-action,
+.table__cell-rich .code-block:not(pre) .protyle-action,
 .protyle-wysiwyg .code-block:not(pre) .protyle-action {
     display: grid;
     min-width: max-content;
@@ -187,6 +195,7 @@
 }
 .mindmap-view__content .code-block:not(pre):hover .protyle-action,
 .b3-typography .code-block:not(pre):hover .protyle-action,
+.table__cell-rich .code-block:not(pre):hover .protyle-action,
 .protyle-wysiwyg .code-block:not(pre):hover .protyle-action {
     &::before,
     &::after {
@@ -202,6 +211,8 @@
 .mindmap-view__content .code-block:not(pre):hover .protyle-action__language,
 .b3-typography .code-block:not(pre):hover .protyle-icon,
 .b3-typography .code-block:not(pre):hover .protyle-action__language,
+.table__cell-rich .code-block:not(pre):hover .protyle-icon,
+.table__cell-rich .code-block:not(pre):hover .protyle-action__language,
 .protyle-wysiwyg .code-block:not(pre):hover .protyle-icon,
 .protyle-wysiwyg [data-node-id].render-node[data-type=NodeBlockQueryEmbed] > .protyle-wysiwyg__embed .code-block:not(pre):hover .protyle-action > .protyle-icon,
 .protyle-wysiwyg .code-block:not(pre):hover .protyle-action__language {
