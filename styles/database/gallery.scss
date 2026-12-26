@@ -19,6 +19,9 @@
     right: 4px;
     top: 4px;
 }
+.av__gallery-cover--positioning ~ .av__gallery-actions {
+    display: none;
+}
 .av__gallery-add {
     @include button-transparent-hover-translucent;
     @include superellipse-use($radius-card);
@@ -36,7 +39,11 @@
 }
 .av__gallery-cover-position-tip {
     @include tooltip-common;
-    padding: 4px 12px;
+    font-size: min(85%, 9cqi);
+    padding: 4px min(12px, 5cqi);
+}
+.av__gallery-cover-position-actions {
+    opacity: 1;
 }
 // 卡片字段合并为单行
 .av__gallery-item {

@@ -473,7 +473,7 @@ div.card__v2-occlusion[data-flashcard-occlusion-id] {
 div.card__v2-occlusion[data-flashcard-occlusion-id] {
     inline-size: 100%;
     & + & {
-        margin-block-start: 0.5em;
+        display: none;
     }
 }
 .card__block--hidemark span[data-type~="mark"],

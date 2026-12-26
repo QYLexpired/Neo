@@ -93,7 +93,8 @@
     @include frostedglass($blur: l, $color: background, $scope: global);
 }
 .protyle-icons,
-.av__gallery-actions {
+.av__gallery-actions,
+.av__gallery-cover-position-actions {
     padding: 0 4px;
     max-width: max-content;
     transition: var(--b3-transition);
