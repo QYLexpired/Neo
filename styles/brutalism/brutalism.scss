@@ -1,4 +1,5 @@
 @use "../utils/variables/ease" as *;
+@use "../utils/rootstate" as *;
 $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoast, bubblegum;
 @mixin brutalism-palette {
     @each $p in $brutalism-palettes {
@@ -9,7 +10,7 @@ $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoas
 }
 @mixin brutalism-palette-x {
     @each $p in $brutalism-palettes {
-        .neo-palette-#{$p} & {
+        @include root-state(".neo-palette-#{$p}") {
             @content;
         }
     }

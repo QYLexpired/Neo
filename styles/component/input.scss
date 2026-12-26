@@ -184,7 +184,7 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         @include superellipse-use($radius-chip);
         background-color: var(--b3-theme-background) !important;
     }
-    .neo-mobile .toolbar--dark & {
+    [data-frontend$="mobile"] .toolbar--dark & {
         background-color: var(--b3-theme-background) !important;    
     }
 }

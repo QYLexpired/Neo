@@ -1,8 +1,10 @@
 .side-mask {
     opacity: 0 !important;
 }
-.neo-mobile {
-    -webkit-tap-highlight-color: var(--b3-list-hover);
+[data-frontend$="mobile"] {
+    body {
+        -webkit-tap-highlight-color: var(--b3-list-hover);
+    }
     .toolbar {
         border-bottom: unset;
         background-color: transparent;

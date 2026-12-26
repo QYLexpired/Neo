@@ -67,11 +67,11 @@
     box-shadow: var(--b3-menu-shadow);
     background-color: var(--b3-menu-background);
     @include superellipse-use($radius-card);
-    .neo-frostedglass & {
+    @include root-state(".neo-frostedglass") {
         background-color: transparent;
         box-shadow: var(--b3-menu-shadow-blur);
     }
-    .neo-frostedglass-luminous-on & {
+    @include root-state(".neo-frostedglass-luminous-on") {
         @include frostedglass-luminous(menu);
     }
     &::before {
@@ -86,7 +86,7 @@
     @include frostedglass-menu;
     border: unset;
     box-shadow: var(--b3-menu-shadow);
-    .neo-frostedglass-luminous-on & {
+    @include root-state(".neo-frostedglass-luminous-on") {
         @include frostedglass-luminous($luminous-type);
     }
 }

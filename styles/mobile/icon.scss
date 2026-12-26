@@ -88,7 +88,7 @@
 .mobile-main-menu__title {
     display: none;
 }
-.neo-mobile .config__view .b3-dialog__header .block__logo,
+[data-frontend$="mobile"] .config__view .b3-dialog__header .block__logo,
 #model .config--mobile .config-bazaar__readme .item__header {
     width: 32px;
     height: 32px;

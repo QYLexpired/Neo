@@ -1,4 +1,4 @@
-.neo-mobile {
+[data-frontend$="mobile"] {
     .b3-dialog__container:not(.mobile-bottom-sheet) {
         max-width: 95vw !important;
         // 键盘弹出时，弹窗高度不能超过思源提供的可用空间

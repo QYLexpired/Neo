@@ -29,7 +29,7 @@
         top: 0;
         right: 0;
     }
-    .neo-mobile & {
+    [data-frontend$="mobile"] & {
         top: 30px;
         right: -15px;
     }

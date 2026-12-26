@@ -6,6 +6,7 @@
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
 ### <span style="font-family: neo;">1.8.10</span>
 - 提升与挂件的兼容性
+- 重构为使用思源原生平台标识
 ### <span style="font-family: neo;">1.8.9</span>
 - 适配思源3.9.1
 - 为移动端增加侧栏动态模糊效果

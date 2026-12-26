@@ -42,11 +42,11 @@
     box-shadow: var(--b3-dialog-shadow);
     background-color: var(--b3-theme-background);
     @include superellipse-use($radius-box);
-    .neo-frostedglass-scope-global & {
+    @include root-state(".neo-frostedglass-scope-global") {
         background-color: transparent;
         box-shadow: var(--b3-dialog-shadow-blur);
     }
-    .neo-frostedglass-scope-global.neo-frostedglass-luminous-on & {
+    @include root-state(".neo-frostedglass-scope-global.neo-frostedglass-luminous-on") {
         @include frostedglass-luminous(dialog);
     }
     &::before {

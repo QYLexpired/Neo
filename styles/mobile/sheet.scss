@@ -1,6 +1,6 @@
 @use "../utils" as *;
 @use "icon" as *;
-.neo-mobile {
+[data-frontend$="mobile"] {
     .b3-menu.b3-menu--sheet,
     .b3-dialog__container.mobile-bottom-sheet,
     .mobile-sheet-layout--standalone > .mobile-sheet-panel {
@@ -10,25 +10,25 @@
         margin: 0;
     }
     .b3-dialog__container.mobile-bottom-sheet {
-        .neo-frostedglass & {
+        @include root-state(".neo-frostedglass") {
             background-color: transparent;
         }
-        .neo-frostedglass-scope-global.neo-frostedglass-luminous-on & {
+        @include root-state(".neo-frostedglass-scope-global.neo-frostedglass-luminous-on") {
             box-shadow: var(--b3-dialog-shadow-blur);
         }
         &::before {
             @include frostedglass($blur: t, $color: background);
-            .neo-frostedglass & {
+            @include root-state(".neo-frostedglass") {
                 content: "";
             }
         }
     }
     .mobile-sheet-layout--standalone > .mobile-sheet-panel {
-        .neo-frostedglass & {
+        @include root-state(".neo-frostedglass") {
             background-color: var(--b3-theme-background);
             box-shadow: var(--b3-dialog-shadow);
         }
-        .neo-frostedglass-scope-global & {
+        @include root-state(".neo-frostedglass-scope-global") {
             background-color: transparent;
             box-shadow: var(--b3-dialog-shadow-blur);
             z-index: 0;
@@ -64,7 +64,7 @@
     }
     .b3-menu.b3-menu--sheet {
         overflow: clip;
-        .neo-frostedglass & {
+        @include root-state(".neo-frostedglass") {
             background-color: transparent;
             box-shadow: var(--b3-menu-shadow-blur);
         }
@@ -84,8 +84,10 @@
             transition: none;
             box-shadow: none;
             @include frostedglass-menu;
-            .neo-frostedglass &::before {
-                display: none;
+            &::before {
+                @include root-state(".neo-frostedglass") {
+                    display: none;
+                }
             }
         }
     }
@@ -125,7 +127,7 @@
             opacity: 1 !important;
         }
     }
-    .neo-frostedglass & {
+    @include root-state(".neo-frostedglass") {
         .av__panel > .b3-dialog__scrim[data-type="close"] {
             background-color: transparent !important;
         }
@@ -148,14 +150,14 @@
         }
     }
     .mobile-sheet-layout--standalone > .sync-checkout__scrim {
-        .neo-frostedglass & {
+        @include root-state(".neo-frostedglass") {
             background-color: transparent !important;
             backdrop-filter: brightness(0.75);
         }
-        .neo-mode-dark.neo-frostedglass & {
+        @include root-state(".neo-mode-dark.neo-frostedglass") {
             backdrop-filter: brightness(0.5);
         }
-        .neo-frostedglass.neo-frostedglass-scope-global & {
+        @include root-state(".neo-frostedglass.neo-frostedglass-scope-global") {
             backdrop-filter: blur(2px);
             z-index: -2;
         }

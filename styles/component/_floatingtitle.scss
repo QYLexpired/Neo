@@ -6,7 +6,7 @@
     @include frostedglass($blur: t, $color: menu);
     outline: 0.5px solid var(--b3-border-color-trans);
     outline-offset: -0.5px;
-    .neo-frostedglass-luminous-on & {
+    @include root-state(".neo-frostedglass-luminous-on") {
         @include frostedglass-luminous(tooltip);
     }
 }

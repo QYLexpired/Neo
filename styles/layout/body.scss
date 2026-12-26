@@ -3,10 +3,10 @@ body {
     background-color: var(--b3-theme-surface);
     background-image: unset;
     &.body--window,
-    &.neo-mobile {
+    [data-frontend$="mobile"] & {
         background-color: var(--b3-theme-background);
     }
-    &:not(.body--window):not(.neo-mobile) {
+    :not([data-frontend$="mobile"]) &:not(.body--window) {
         & > .fn__flex-1 {
             margin-top: calc(var(--_layout-gap) / -2);
             margin-bottom: calc(var(--_layout-gap) / 2);

@@ -1,0 +1,25 @@
+@use "sass:list";
+@use "sass:selector";
+$-root-states: (
+    "html",
+    ":root",
+    '[data-frontend$="mobile"]',
+    '[data-frontend$="desktop"]',
+    ".neo-mode-light",
+    ".neo-mode-dark"
+);
+@mixin root-state($state) {
+    $targets: ();
+    @each $branch in & {
+        $first: list.nth($branch, 1);
+        @if selector.is-superselector($-root-states, $first) {
+            $branch: list.set-nth($branch, 1, selector.unify($state, $first));
+        } @else {
+            $branch: list.join($state, $branch, space);
+        }
+        $targets: list.append($targets, $branch, comma);
+    }
+    @at-root #{$targets} {
+        @content;
+    }
+}

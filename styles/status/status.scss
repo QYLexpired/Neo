@@ -10,7 +10,7 @@
     anchor-name: --anchor-layout-center;
 }
 @supports (bottom: anchor(--a bottom)) {
-    body:not(.neo-mobile) .status {
+    html:not([data-frontend$="mobile"]) .status {
         background-color: var(--b3-menu-background);
         &:not(.status--floating),
         &.status--floating-open {
@@ -43,7 +43,7 @@
             right: calc(anchor(--anchor-layout-center right) + calc(var(--_layout-gap) * var(--_status-position-factor, 1.5)));
             max-width: max(anchor-size(--anchor-layout-center) - 16px, 200px);
         }
-        .neo-frostedglass-luminous-on & {
+        @include root-state(".neo-frostedglass-luminous-on") {
             @include frostedglass-luminous(status);
         }
         .toolbar__item {
