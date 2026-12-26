@@ -66,7 +66,7 @@ Some features substantially change SiYuan's default styling and may cause compat
 - Fluid Cursor
     - Its cursor trail can significantly slow down the interface; enable it with care
 ## <span style="font-family: neo;">Final Notes</span>
-- Performance: Neo's changes throughout the interface use more resources than the default theme, although we have optimized them where we can (including Neo+'s `performancetuning` module). Responsiveness also depends on your device, plugins, and code snippets. Suppose the default theme's smoothness is 1 and Neo's is 0.9. A demanding plugin could bring the combined result to 0.9 × 0.9 = 0.81. Lag may have more than one cause.
+- Performance: Neo's changes throughout the interface use more resources than the default theme, although we have optimized them where we can. Responsiveness also depends on your device, plugins, and code snippets. Suppose the default theme's smoothness is 1 and Neo's is 0.9. A demanding plugin could bring the combined result to 0.9 × 0.9 = 0.81. Lag may have more than one cause.
 - Easter eggs: Neo has many small details to discover. For example, change an entire blockquote's text color from the block menu under Appearance and see what happens.
 - Thanks again to [mustakshif](https://github.com/mustakshif), creator of the [Asri theme](https://github.com/mustakshif/Asri)
 ## <span style="font-family: neo;">Acknowledgements</span>

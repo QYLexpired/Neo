@@ -1,6 +1,6 @@
 :root {
-    --neo-tab-bar-min-height: var(--b3-ui-panel-height, 42px);
-    --neo-tab-item-height: calc(var(--b3-ui-tab-min-height, 29px) + 1px);
+    --_tab-bar-min-height: var(--b3-ui-panel-height, 42px);
+    --_tab-item-height: calc(var(--b3-ui-tab-min-height, 29px) + 1px);
     --_tab-item-margin: var(--b3-ui-tab-margin, 6px 3px);
 }
 @mixin tab-selected($priority: null) {

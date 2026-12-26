@@ -14,8 +14,8 @@
     $line-box: calc(var(--_compact-editor-lineheight) * 1em);
     :where(html[data-ui-density="compact"].neo-compactmode-editor-on, html.neo-pdfexport-density-compact) {
         --_compact-editor-lineheight: 1.5;
-        --neo-list-item-padding-block: 2px;
-        $list-item-height: calc($line-box + 2 * var(--neo-list-item-padding-block));
+        --_list-item-padding-block: 2px;
+        $list-item-height: calc($line-box + 2 * var(--_list-item-padding-block));
         .b3-typography {
             line-height: var(--_compact-editor-lineheight);
         }
@@ -32,7 +32,7 @@
                 line-height: var(--_compact-editor-lineheight);
             }
             li > p {
-                padding-block: var(--neo-list-item-padding-block);
+                padding-block: var(--_list-item-padding-block);
                 margin-block: 1px;
             }
             table tr {
@@ -60,7 +60,7 @@
                     }
                     & > [data-type="NodeParagraph"],
                     & > [data-type="NodeHeading"] {
-                        padding-block: var(--neo-list-item-padding-block);
+                        padding-block: var(--_list-item-padding-block);
                     }
                 }
             }

@@ -4,6 +4,8 @@
 > 重要提醒：必须安装并启用主题的配套插件[Neo+](siyuan://bazaar/plugins/Neo-Plus/readme)
 ## 更新日志
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
+### <span style="font-family: neo;">1.8.10</span>
+- 提升与挂件的兼容性
 ### <span style="font-family: neo;">1.8.9</span>
 - 适配思源3.9.1
 - 为移动端增加侧栏动态模糊效果
@@ -65,10 +67,6 @@ Neo主题是完全免费的，如果喜欢这个主题，欢迎在[GitHub](https
     - 导致渲染压力增加，若感知卡顿需关闭或调整至轻量档位
 - 流体光标
     - 光标拖尾动画会导致性能显著降低，需谨慎开启
-## 写在最后
-- Neo的性能：全局样式改造比默认主题需要更多资源，虽然已尽力优化（包括Neo+的`performancetuning`模块），流畅度仍取决于设备、插件和代码片段等多种因素。若以默认主题的流畅度为1，Neo可能为0.9；叠加复杂插件或低效代码片段后，还可能降至0.9 × 0.9 = 0.81，因此卡顿未必只由主题引起
-- Neo的彩蛋：Neo主题有很多隐藏的小细节，期待你的探索（比如试试在块菜单-外观处改变引述块的整体文字颜色，看看会发生什么）
-- 再次感谢[Asri主题](https://github.com/mustakshif/Asri)和其作者[mustakshif](https://github.com/mustakshif)
 ## 致谢
 制作Neo主题时，从以下项目汲取了大量灵感，感谢这些项目的制作者
 - [Asri](https://github.com/mustakshif/Asri)

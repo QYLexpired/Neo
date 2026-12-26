@@ -17,6 +17,7 @@ body {
 // neo+提示
 html[data-frontend] {
     &::after {
+        display: var(--_neo-plus-inactive-notice, block);
         content: "Note: Neo+ is not installed or enabled, so the theme will not display correctly.";
         position: fixed;
         top: 50%;
@@ -46,6 +47,7 @@ html[data-frontend][lang="zh-CN"] {
         content: "注意：当前未安装或未启用Neo+插件，Neo主题无法正常显示";
     }
 }
+// 兼容尚未提供 --_neo-plus-inactive-notice 的旧版 Neo+，避免仅更新主题时宿主误报。
 html.neo-enabled::after {
-    display: none !important;
+    display: none;
 }

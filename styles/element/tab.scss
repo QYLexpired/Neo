@@ -13,7 +13,7 @@
         scrollbar-width: none;
         @include overflow-fade-mask($fade-mask-m, "left right");
         padding: 0;
-        min-height: var(--neo-tab-bar-min-height);
+        min-height: var(--_tab-bar-min-height);
         border: unset;
         &::before,
         &::after {
@@ -57,7 +57,7 @@
         @include superellipse-use($radius-item);
         margin: var(--_tab-item-margin);
         background-color: transparent;
-        min-height: var(--neo-tab-item-height);
+        min-height: var(--_tab-item-height);
         color: var(--b3-theme-on-surface);
         transition: var(--b3-transition);
         position: relative;
@@ -141,7 +141,7 @@
     }
     .tabs-title-editor {
         @include input-common($focus: focus-within);
-        min-height: min($input-height, var(--neo-tab-item-height));
+        min-height: min($input-height, var(--_tab-item-height));
         background-color: var(--b3-theme-background) !important;
         clip-path: unset !important; //覆盖内联
         [neo-focusblock]::before {

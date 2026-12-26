@@ -606,8 +606,8 @@ span.av__celltext--url:not(:empty) {
                     color: inherit;
                 }
                 .av__relation-table-cell {
-                    @include contrast-color(--neo-menu-primary, --neo-menu-item-child-color);
-                    @include relation-menu-content-color(--neo-menu-item-child-color);
+                    @include contrast-color(--neo-menu-primary, --_menu-item-child-color);
+                    @include relation-menu-content-color(--_menu-item-child-color);
                 }
                 .av__relation-row-open {
                     &,
@@ -657,8 +657,8 @@ span.av__celltext--url:not(:empty) {
         }
         &:hover {
             @include menu-item-current-style;
-            @include contrast-color(--neo-menu-primary, --neo-menu-item-child-color);
-            @include relation-menu-content-color(--neo-menu-item-child-color);
+            @include contrast-color(--neo-menu-primary, --_menu-item-child-color);
+            @include relation-menu-content-color(--_menu-item-child-color);
         }
     }
 }
