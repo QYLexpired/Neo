@@ -291,7 +291,6 @@
 .sync-checkout__actions,
 .memory-manager__actions,
 .card__v2-preview-actions,
-.card__v2-completion-actions,
 .agent-chat__confirm-actions,
 .agent-chat__question-submit,
 .agent-chat__msg--editing .agent-chat__msg-actions {
@@ -321,7 +320,6 @@
     min-height: 44px !important;
 }
 .card__v2-preview-actions > .b3-button--outline,
-.card__v2-completion-actions > .b3-button--outline,
 .card__v2-picker-actions > .b3-button--outline,
 .card__v2-advanced-dialog .b3-dialog__action > .b3-button--outline,
 .card__v2-source-history + .b3-dialog__action > .b3-button--outline {

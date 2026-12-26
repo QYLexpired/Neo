@@ -182,7 +182,7 @@
     --b3-button-outline-hover-shadow: inset 0 0 0 1px var(--neo-button-primary);
     --b3-button-active: oklch(from var(--b3-theme-on-background) l c h / 0.12);
     --b3-switch-background: oklch(from var(--b3-theme-on-background) l c h / 0.12);
-    --b3-switch-thumb: var(--b3-theme-on-background);
+    --b3-switch-thumb: oklch(from var(--b3-theme-on-background) max(l, 0.95) c h);
     --b3-protyle-inline-mark-background: #ffbb00;
     --b3-protyle-inline-blockref-color: currentColor;
     --b3-protyle-inline-link-color: currentColor;

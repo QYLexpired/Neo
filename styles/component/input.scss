@@ -14,7 +14,12 @@ $menu-offset: calc(-1 * $menu-padding);
     outline: $input-outline-width solid var(--neo-focus-color);
     outline-offset: $offset;
 }
-@mixin input-common($focus: focus) {
+@mixin input-focus {
+    box-shadow: none;
+    @include input-outline-active;
+    transition-delay: 0s;
+}
+@mixin input-common {
     @include superellipse-use($radius-item);
     height: $input-height;
     min-height: $input-height;
@@ -35,13 +40,13 @@ $menu-offset: calc(-1 * $menu-padding);
             outline-style: none;
         }
     }
-    &:#{$focus} {
+    // 普通输入框和内部可编辑的复合输入框共用聚焦样式。
+    &:focus-within {
         box-shadow: unset;
         background-color: var(--b3-list-hover);
         outline-style: none;
-        transition-delay: 0s;
         &:not(.b3-text-field--text) {
-            @include input-outline-active;
+            @include input-focus;
         }
     }
 }
@@ -121,11 +126,9 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         background-color: var(--b3-list-hover);
         box-shadow: unset;
     }
-    &:focus {
+    &:focus-within {
         background-color: var(--b3-list-hover);
-        box-shadow: unset;
-        @include input-outline-active;
-        transition-delay: 0s;
+        @include input-focus;
     }
 }
 .av__template-editor .custom-attr .av__row {
@@ -141,9 +144,15 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         height: auto;
     }
 }
-.av__automation-value .b3-text-field--text:focus {
-    @include input-outline-active;
-    transition-delay: 0s;
+.av__automation-value .b3-text-field--text:focus-within {
+    @include input-focus;
+}
+.b3-form__img,
+.pcr-app .pcr-interaction .pcr-result {
+    @include input-outline;
+    &:focus-within:not(.b3-text-field--text) {
+        @include input-focus;
+    }
 }
 .b3-text-field {
     @include input-common;
@@ -187,6 +196,10 @@ body.body--linux .b3-select { // body用来覆盖思源样式
     [data-frontend$="mobile"] .toolbar--dark & {
         background-color: var(--b3-theme-background) !important;    
     }
+}
+// 验证码图片与输入框共用外层描边。
+.b3-form__img > .b3-text-field:focus-within {
+    outline: none;
 }
 html[data-frontend*="desktop"] {
     .window-workspace__search,

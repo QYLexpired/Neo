@@ -1,5 +1,8 @@
 @use "../utils" as *;
-:is(.protyle-wysiwyg, .table__cell-rich) :is([data-node-id], [data-table-cell-node]).render-node[data-type=NodeBlockQueryEmbed],
+.protyle-wysiwyg [data-node-id].render-node[data-type=NodeBlockQueryEmbed],
+.protyle-wysiwyg [data-table-cell-node].render-node[data-type=NodeBlockQueryEmbed],
+.table__cell-rich [data-node-id].render-node[data-type=NodeBlockQueryEmbed],
+.table__cell-rich [data-table-cell-node].render-node[data-type=NodeBlockQueryEmbed],
 .b3-typography .render-node[data-type=NodeBlockQueryEmbed],
 .mindmap-view__content .render-node[data-type=NodeBlockQueryEmbed] {
     border: unset;

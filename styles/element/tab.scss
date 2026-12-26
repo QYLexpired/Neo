@@ -140,7 +140,7 @@
         padding: var(--_card-block-padding);
     }
     .tabs-title-editor {
-        @include input-common($focus: focus-within);
+        @include input-common;
         min-height: min($input-height, var(--_tab-item-height));
         background-color: var(--b3-theme-background) !important;
         clip-path: unset !important; //覆盖内联

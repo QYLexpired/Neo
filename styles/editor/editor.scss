@@ -12,7 +12,8 @@
 }
 @media screen, print {
     $line-box: calc(var(--_compact-editor-lineheight) * 1em);
-    :where(html[data-ui-density="compact"].neo-compactmode-editor-on, html.neo-pdfexport-density-compact) {
+    :where(html[data-ui-density="compact"].neo-compactmode-editor-on),
+    :where(html.neo-pdfexport-density-compact) {
         --_compact-editor-lineheight: 1.5;
         --_list-item-padding-block: 2px;
         $list-item-height: calc($line-box + 2 * var(--_list-item-padding-block));

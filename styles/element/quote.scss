@@ -20,7 +20,3 @@
         display: none;
     }
 }
-.card__v2-occlusion[data-flashcard-occlusion-id] {
-    @include quote-surface(var(--b3-protyle-inline-mark-background), 0.1, 0.22);
-    box-shadow: none;
-}

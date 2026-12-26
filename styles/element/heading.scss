@@ -153,7 +153,8 @@
             background-color: var(--b3-empty-color);
         }
     }
-    &:is(.document-title-dialog .protyle-title__input, .mobile-document-title-editor .protyle-title__input) {
+    &:is(.document-title-dialog .protyle-title__input),
+    &:is(.mobile-document-title-editor .protyle-title__input) {
         color: var(--b3-theme-on-background);
         padding-inline-start: 0;
         &::before {
