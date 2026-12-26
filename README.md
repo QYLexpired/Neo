@@ -4,6 +4,11 @@
 > **Requires the [Neo+](siyuan://bazaar/plugins/Neo-Plus/readme) companion plugin.** Make sure it's installed and enabled before you start.
 ## <span style="font-family: neo;">Changelog</span>
 See the [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) for the full update history.
+### <span style="font-family: neo;">1.8.10</span>
+- Improved compatibility with widgets
+- Switched to SiYuan’s native platform identifiers
+- Redesigned the flashcard review interface
+- Updated the styling across flashcard types
 ### <span style="font-family: neo;">1.8.9</span>
 - Added support for SiYuan 3.9.1
 - Added a dynamic blur effect to the sidebar on mobile
@@ -65,10 +70,6 @@ Some features substantially change SiYuan's default styling and may cause compat
     - Increases rendering load; if you notice lag, turn it off or select the Light setting
 - Fluid Cursor
     - Its cursor trail can significantly slow down the interface; enable it with care
-## <span style="font-family: neo;">Final Notes</span>
-- Performance: Neo's changes throughout the interface use more resources than the default theme, although we have optimized them where we can. Responsiveness also depends on your device, plugins, and code snippets. Suppose the default theme's smoothness is 1 and Neo's is 0.9. A demanding plugin could bring the combined result to 0.9 × 0.9 = 0.81. Lag may have more than one cause.
-- Easter eggs: Neo has many small details to discover. For example, change an entire blockquote's text color from the block menu under Appearance and see what happens.
-- Thanks again to [mustakshif](https://github.com/mustakshif), creator of the [Asri theme](https://github.com/mustakshif/Asri)
 ## <span style="font-family: neo;">Acknowledgements</span>
 Neo also draws inspiration from the projects below. Thanks to everyone who made them:
 - [Asri](https://github.com/mustakshif/Asri)

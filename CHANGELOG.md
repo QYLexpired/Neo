@@ -1,3 +1,12 @@
+### v1.8.10 / 2026-12-26
+- 提升与挂件的兼容性
+- 重构为使用思源原生平台标识
+- 重做闪卡复习界面样式
+- 重做各类型闪卡样式
+- Improved compatibility with widgets
+- Switched to SiYuan’s native platform identifiers
+- Redesigned the flashcard review interface
+- Updated the styling across flashcard types
 ### v1.8.9 / 2026-12-25
 - 适配思源3.9.1
 - 为移动端增加侧栏动态模糊效果

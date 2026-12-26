@@ -4,6 +4,11 @@
 > 重要提醒：必須安裝並啟用主題的配套外掛 [Neo+](siyuan://bazaar/plugins/Neo-Plus/readme)
 ## 更新日誌
 完整更新紀錄可於 [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) 查看
+### <span style="font-family: neo;">1.8.10</span>
+- 提升與小工具的相容性
+- 改用思源原生的平台識別資訊
+- 重新設計閃卡複習介面
+- 重新設計各類型閃卡的樣式
 ### <span style="font-family: neo;">1.8.9</span>
 - 適配思源 3.9.1
 - 為行動版側欄新增動態模糊效果
@@ -65,10 +70,6 @@ Neo 主題完全免費，如果喜歡這個主題，歡迎在 [GitHub](https://g
     - 導致渲染壓力增加，若感知卡頓需關閉或調整至輕量等級
 - 流體游標
     - 游標拖尾動畫會導致效能顯著降低，需謹慎開啟
-## 寫在最後
-- Neo 的效能：全域樣式改造比預設主題需要更多資源，雖然已盡力最佳化，流暢度仍取決於裝置、外掛和程式碼片段等多種因素。若以預設主題的流暢度為 1，Neo 可能為 0.9；疊加複雜外掛或低效程式碼片段後，還可能降至 0.9 × 0.9 = 0.81，因此卡頓未必只由主題造成
-- Neo 的彩蛋：Neo 主題有許多隱藏的小細節，期待你的探索（比如試試在區塊選單-外觀處改變引述區塊的整體文字顏色，看看會發生什麼）
-- 再次感謝 [Asri 主題](https://github.com/mustakshif/Asri) 和其作者 [mustakshif](https://github.com/mustakshif)
 ## 致謝
 製作 Neo 主題時，從以下專案獲得大量靈感，感謝這些專案的製作者
 - [Asri](https://github.com/mustakshif/Asri)

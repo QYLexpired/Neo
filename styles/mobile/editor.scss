@@ -3,7 +3,8 @@
 [data-frontend$="mobile"] .protyle-breadcrumb__icon {
     padding: 2px 6px;
 }
-[data-frontend$="mobile"] button.protyle-breadcrumb__toggle[data-type="mobile-menu"] > .protyle-breadcrumb__icon {
+[data-frontend$="mobile"] button.protyle-breadcrumb__toggle[data-type="mobile-menu"] > .protyle-breadcrumb__icon,
+[data-frontend$="mobile"] button.protyle-breadcrumb__toggle[data-type="review-info"] > .protyle-breadcrumb__icon {
     @include button-translucent;
     padding: 2px 6px;
     line-height: 16px;

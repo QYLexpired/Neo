@@ -146,7 +146,7 @@
             }
         }
         .mobile-bottom-sheet-dialog[data-key="dialog-opencard"] > .b3-dialog > .b3-dialog__scrim {
-            background-color: oklch(from var(--b3-theme-background) l c h / 0.8) !important;
+            background-color: oklch(from var(--b3-theme-background) l c h / 0.9) !important;
         }
     }
     .mobile-sheet-layout--standalone > .sync-checkout__scrim {
