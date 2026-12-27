@@ -100,16 +100,30 @@
 .config-about__motto {
     color: oklch(from var(--b3-theme-surface) l c h / 0.7);
 }
+@mixin back-button-motion {
+    transition: color var(--b3-transition), scale 250ms var(--neo-ease-out-3);
+    &:hover {
+        color: var(--b3-theme-on-background);
+        scale: 1.06;
+    }
+    &:active {
+        scale: 0.96;
+        transition-duration: var(--b3-transition), 100ms;
+    }
+}
 .config__view {
+    $slide-distance: 64px;
     @include dialog-container-common;
     box-shadow: var(--b3-dialog-shadow-inset) !important;
     padding: unset;
     opacity: 0;
-    transform: scale(1.2);
-    filter: blur(12px);
+    display: none;
+    transform: translateX(-$slide-distance);
     inset: 0;
     pointer-events: none;
-    transition: 0.45s ease;
+    $slide-duration: 250ms;
+    $slide: transform $slide-duration cubic-bezier(0.35, 0, 0.45, 1);
+    transition: $slide, opacity 220ms linear, display $slide-duration allow-discrete;
     .b3-dialog--window & {
         box-shadow: none !important;
         &::before {
@@ -117,11 +131,15 @@
         }
     }
     &.config__view--show {
+        display: flex;
         opacity: 1;
-        transform: scale(1);
-        filter: none;
+        transform: none;
         pointer-events: all;
-        transition: 0.2s var(--neo-ease-out-3);
+        transition: $slide, opacity 190ms ease-in-out;
+        @starting-style {
+            transform: translateX($slide-distance);
+            opacity: 0;
+        }
     }
     .b3-dialog__header {
         padding: 0;
@@ -147,15 +165,7 @@
             .neo-frostedglass-luminous-on & {
                 @include frostedglass-luminous(tooltip);
             }
-            transition: color var(--b3-transition), 0.65s var(--neo-ease-spring-3);
-            &:hover {
-                color: var(--b3-theme-on-background);
-                scale: 1.12;
-            }
-            &:active {
-                transform: scale(0.95);
-                transition: color var(--b3-transition), transform 0.15s var(--neo-ease-out-3);
-            }
+            @include back-button-motion;
             .block__logoicon {
                 margin: 0;
                 padding: 0;

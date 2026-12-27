@@ -4,6 +4,11 @@
 > 重要提醒：必須安裝並啟用主題的配套外掛 [Neo+](siyuan://bazaar/plugins/Neo-Plus/readme)
 ## 更新日誌
 完整更新紀錄可於 [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) 查看
+### <span style="font-family: neo;">1.8.11</span>
+- 優化 SCSS 編譯流程，移除重複規則
+- 新增流體游標效果「琉璃」
+- 新增平滑游標外觀「極光」
+- 微調部分動畫參數
 ### <span style="font-family: neo;">1.8.10</span>
 - 提升與小工具的相容性
 - 改用思源原生的平台識別資訊

@@ -243,13 +243,6 @@
     border: unset;
 }
 // 块标
-@mixin gutters-ani-common {
-    transition: var(--b3-transition);
-    animation: neo-gutters-entrance 0.5s var(--neo-ease-spring-3);
-    animation-delay: calc((sibling-count() - sibling-index()) * 0.02s);
-    transform-origin: right;
-    animation-fill-mode: both;
-}
 @mixin gutters-svg-common {
     transition: var(--b3-transition);
     svg {
@@ -263,78 +256,55 @@
     }
 }
 .protyle-title__icon {
-    svg {
-        transition: var(--b3-transition);
-    }
+    @include gutters-svg-common;
+    transform: scale(0.8);
+    transform-origin: right center;
+    transition-duration: 800ms;
+    transition-timing-function: var(--neo-ease-spring-5);
 }
 .protyle-title:hover .protyle-title__icon {
-    @include gutters-ani-common;
-    @include gutters-svg-common;
+    transform: none;
 }
-.protyle-gutters button {
-    @include gutters-ani-common;
+.protyle-gutters > button {
     @include gutters-svg-common;
+    transform-origin: right center;
     &::before {
         opacity: 0 !important;
     }
-    &[data-type="NodeAttributeViewRow"],
-    &[data-type="NodeAttributeViewRowMenu"] {
-        animation: none;
+    &:not(.protyle-gutters__line) {
+        animation: neo-gutters-entrance 500ms var(--neo-ease-spring-3) forwards;
     }
-    &[data-type="fold"] {
-        svg {
-            transition: color var(--b3-transition), transform var(--_rotate-transition);
-        }
+    &[data-type="NodeAttributeViewRow"],
+    &[data-type="NodeAttributeViewRowMenu"],
+    &:only-child {
+        animation: neo-gutters-simple 500ms var(--neo-ease-spring-3);
+    }
+    &[data-type="fold"] svg {
+        transition: color var(--b3-transition), transform 800ms var(--neo-ease-spring-5);
     }
     &.protyle-gutters__line {
         background-color: oklch(from var(--b3-theme-on-surface) l c h / 0.5);
-        animation-name: neo-gutters-top-entrance;
-        transform-origin: top;
-        & ~ .protyle-gutters__line {
-            animation-name: neo-gutters-bottom-entrance;
-            transform-origin: bottom;
-        }
-    }
-    &.protyle-gutters__plus {
-        @include gutters-svg-common;
-        animation-name: neo-gutters-center-entrance;
-        transform-origin: center;
+        animation: none !important;
     }
 }
 @keyframes neo-gutters-entrance {
     from {
-        transform: scale(0.75) translateX(2px);
         opacity: 0;
+        transform: scale(0.5) translateX(4px);
     }
     to {
-        transform: scale(1) translateX(0);
+        opacity: 1;
+        transform: none;
     }
 }
-@keyframes neo-gutters-top-entrance {
+@keyframes neo-gutters-simple {
     from {
-        transform: scale(0.75) translateY(5px);
         opacity: 0;
+        transform: scale(0.5);
     }
     to {
-        transform: scale(1) translateY(0);
-    }
-}
-@keyframes neo-gutters-bottom-entrance {
-    from {
-        transform: scale(0.75) translateY(-5px);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1) translateY(0);
-    }
-}
-@keyframes neo-gutters-center-entrance {
-    from {
-        transform: scale(0.2);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1);
+        opacity: 1;
+        transform: none;
     }
 }
 .protyle-scroll {

@@ -1,3 +1,12 @@
+### v1.8.11 / 2026-12-27
+- 优化SCSS编译流程以消除重复规则
+- 新增流体光标效果：琉璃
+- 新增平滑光标外观：极光
+- 优化部分动画参数
+- Updated the SCSS build process to remove duplicate rules
+- Added the Glass effect for Fluid Cursor
+- Added the Aurora style for Smooth Caret
+- Fine-tuned several interface animations
 ### v1.8.10 / 2026-12-26
 - 提升与挂件的兼容性
 - 重构为使用思源原生平台标识

@@ -80,6 +80,20 @@
         box-shadow: var(--b3-menu-shadow-inset);
     }
 }
+@keyframes neo-menu-entrance {
+    0% {
+        opacity: 0;
+        transform: none;
+    }
+    5% {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
 @mixin menu-container-common-simple($luminous-type: menu-simple) {
     @include superellipse-use($radius-card);
     background-color: var(--b3-menu-background);

@@ -54,19 +54,31 @@
 .sy__file:not(.sy__file--disablehover) > .b3-list .b3-list-item:hover:not(.b3-list-item--focus, .dragover, .dragover__current, .dragover__top, .dragover__bottom) {
     background-color: var(--b3-list-hover);
 }
+$dock-duration: 250ms;
+$dock-motion: $dock-duration var(--neo-ease-in-out-4);
 .layout__dockl,
 .layout__dockr {
-    transition: width 0.2s var(--neo-ease-out-5);
-    & > .fn__flex {
-        transition: display 0.2s;
-        transition-behavior: allow-discrete;
+    transition: width $dock-motion, max-width $dock-motion, margin-left $dock-motion, margin-right $dock-motion;
+    &:not(.layout--float) {
+        max-width: 100vw;
+        &[style^="width: 0px;"],
+        &[style*="; width: 0px;"] {
+            max-width: 0 !important;
+        }
     }
 }
 .layout__dockb {
-    transition: height 0.2s var(--neo-ease-out-5);
+    transition: height $dock-motion, margin-top $dock-motion;
+}
+.layout__dockl,
+.layout__dockr,
+.layout__dockb {
     & > .fn__flex {
-        transition: display 0.2s;
+        transition: display $dock-duration;
         transition-behavior: allow-discrete;
+    }
+    &.layout--float {
+        transition: transform $dock-motion;
     }
 }
 .file-tree:not(.fullscreen) > .block__icons,

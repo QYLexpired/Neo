@@ -3,7 +3,7 @@
 .protyle-util {
     @include menu-container-common-simple;
     padding: var(--_menu-padding) 0;
-    animation: neo-util-menu-entrance 0.45s var(--neo-ease-spring-2);
+    animation: neo-menu-entrance 0.5s var(--neo-ease-spring-3);
     transform-origin: center;
     .block__icons--menu {
         background-color: transparent;
@@ -26,19 +26,6 @@
         &:hover {
             border-color: var(--_resize-hl);
         }
-    }
-}
-@keyframes neo-util-menu-entrance {
-    0% {
-        opacity: 0;
-        transform: none;
-    }
-    10% {
-        transform: scale(0.95);
-    }
-    90%,
-    100% {
-        opacity: 1;
     }
 }
 .color__square,

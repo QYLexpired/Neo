@@ -1,0 +1,34 @@
+$panel-motion: 150ms var(--neo-ease-in-out-4);
+[data-frontend$="mobile"] {
+    #sidebar,
+    #sidebarRight,
+    #menu,
+    #model {
+        transition: transform $panel-motion;
+        &.side-panel--swiping {
+            transition: none;
+        }
+    }
+    .side-mask:not(.side-mask--swiping) {
+        transition: opacity 200ms linear;
+    }
+    .b3-menu.b3-menu--sheet {
+        transition: transform $panel-motion, height $panel-motion;
+    }
+    .mobile-bottom-sheet-dialog .mobile-bottom-sheet {
+        transition: transform $panel-motion;
+    }
+    .b3-menu__scrim,
+    .mobile-bottom-sheet-dialog > .b3-dialog > .b3-dialog__scrim,
+    .av__panel > .b3-dialog__scrim[data-type="close"],
+    .mobile-sheet-layout--standalone > .sync-checkout__scrim {
+        transition: opacity 180ms linear;
+        &[style*="opacity:"] {
+            transition: none;
+        }
+    }
+    .b3-menu__scrim--open,
+    .mobile-bottom-sheet-dialog.b3-dialog--open > .b3-dialog > .b3-dialog__scrim {
+        transition-duration: 200ms;
+    }
+}

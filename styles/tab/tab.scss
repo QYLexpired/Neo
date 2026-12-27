@@ -26,8 +26,9 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
             }
             .item__icon,
             .item__graphic,
-            .item__text {
-                transition: var(--b3-transition), transform 200ms var(--neo-ease-out-3);
+            .item__text,
+            .item__close svg {
+                transition: var(--b3-transition), transform $close-reveal-motion;
                 transform: translateX(11px);
             }
             .item__close {
@@ -37,8 +38,6 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
                 overflow: clip;
                 svg {
                     color: var(--b3-theme-on-surface);
-                    transition: var(--b3-transition), transform 200ms var(--neo-ease-out-3);
-                    transform: translateX(11px);
                 }
                 &:hover {
                     svg {
@@ -183,13 +182,13 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
     mask-image: none !important;
 }
 @keyframes neo-tab-focus {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(0.96);
-    }
+    0%,
     100% {
         transform: scale(1);
-    } 
+        opacity: 1;
+    }
+    45% {
+        transform: scale(var(--_selection-scale, 0.9625));
+        opacity: 0.85;
+    }
 }

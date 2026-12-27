@@ -6,9 +6,9 @@
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
 ### <span style="font-family: neo;">1.8.11</span>
 - 优化SCSS编译流程以消除重复规则
-- 多列斜杠菜单改为自适应布局
 - 新增流体光标效果：琉璃
 - 新增平滑光标外观：极光
+- 优化部分动画参数
 ### <span style="font-family: neo;">1.8.10</span>
 - 提升与挂件的兼容性
 - 重构为使用思源原生平台标识

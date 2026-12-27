@@ -2,21 +2,14 @@
 @use "../component/progress" as *;
 .b3-dialog__scrim {
     background-color: transparent !important;
-    backdrop-filter: none;
-    transition: 0.25s;
-    opacity: 1;
-    .b3-dialog--open & {
-        backdrop-filter: brightness(0.75);
-        .neo-mode-dark & {
-            backdrop-filter: brightness(0.5);
-        }
-        .neo-frostedglass-scope-global & {
-            z-index: -2;
-            backdrop-filter: blur(2px);
-        }
+    backdrop-filter: brightness(0.75);
+    transition: opacity 250ms, backdrop-filter 300ms;
+    .neo-mode-dark & {
+        backdrop-filter: brightness(0.5);
     }
     .neo-frostedglass-scope-global & {
-        transition: 0.25s;
+        z-index: -2;
+        backdrop-filter: blur(2px);
     }
 }
 @mixin dialog-transparent {
@@ -57,13 +50,8 @@
 }
 .b3-dialog__container {
     @include dialog-container-common;
-    transform: translateY(min(-3%, -20px));
-    opacity: 0;
-    transition: transform 0.3s var(--neo-ease-spring-1), opacity 0.25s;
-    .b3-dialog--open & {
-        transform: none;
-        opacity: 1;
-    }
+    transform: translateY(-30px);
+    transition: opacity 100ms linear, transform 400ms var(--neo-ease-spring-1);
     @include dialog-transparent {
         background-color: transparent !important;
     }

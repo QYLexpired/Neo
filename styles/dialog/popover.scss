@@ -2,15 +2,15 @@
 @use "dialog" as *;
 .block__popover {
     font-size: 14px; // 对齐思源的body > .fn__flex-1 { font-size: 14px; }
-    transform: translateY(min(-1.5%, -10px));
+    transform: translateY(-10px);
     opacity: 0;
-    transition: transform 0.3s var(--neo-ease-spring-1), opacity 0.25s;
+    transition: transform 400ms var(--neo-ease-spring-1), opacity 100ms linear;
     &.block__popover--open {
         @include dialog-container-common;
         transform: none;
         opacity: 1;
         pointer-events: none;
-        animation: neo-popover-enable-click 0.01s 0.45s forwards; // 防止抽搐
+        animation: neo-popover-enable-click 0.01s 250ms forwards; // 防止抽搐
         .block__icons {
             background-color: transparent;
         }

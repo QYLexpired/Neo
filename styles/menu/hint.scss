@@ -3,20 +3,7 @@
 .protyle-hint {
     @include menu-container-common-simple;
     padding: var(--_menu-padding) 0;
-    animation: neo-hint-menu-entrance 0.45s var(--neo-ease-spring-2);
-    transform-origin: center;
+    animation: neo-menu-entrance 0.5s var(--neo-ease-spring-3);
+    transform-origin: top left;
     transition: none;
-}
-@keyframes neo-hint-menu-entrance {
-    0% {
-        opacity: 0;
-        transform: none;
-    }
-    10% {
-        transform: scale(0.95);
-    }
-    90%,
-    100% {
-        opacity: 1;
-    }
 }
