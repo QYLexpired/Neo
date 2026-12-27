@@ -203,7 +203,7 @@ body.body--linux .b3-select { // body用来覆盖思源样式
 }
 html[data-frontend*="desktop"] {
     .window-workspace__search,
-    .av__panel > .b3-menu > .b3-menu__items.fn__flex-column > .b3-menu__item.fn__flex-shrink[data-type="nobg"]:first-child {
+    .av__panel > .b3-menu > .b3-menu__items.fn__flex-column > .fn__flex-shrink.b3-menu__item[data-type="nobg"]:first-child {
         margin: 0;
         padding: 0;
         > .b3-text-field {

@@ -46,7 +46,7 @@ body > .tag-tree__list,
             --file-toggle-width: calc(var(--_indent-offset) + var(--file-tree-toggle-size));
         }
     }
-    .b3-list-item__toggle.fn__hidden {
+    .fn__hidden.b3-list-item__toggle {
         position: relative;
         &::after {
             content: "";

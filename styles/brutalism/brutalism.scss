@@ -26,10 +26,10 @@ $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoas
     --neo-layout-shadow-inset: 0 0 0 1.5px var(--_brutalism-ink) inset;
 }
 @include brutalism-palette {
-    &.neo-mode-light {
+    @at-root .neo-mode-light#{&} {
         @include brutalism-shadow;
     }
-    &.neo-mode-dark {
+    @at-root .neo-mode-dark#{&} {
         @include brutalism-shadow;
     }
     .b3-switch {

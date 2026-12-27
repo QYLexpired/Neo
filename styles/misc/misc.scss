@@ -12,7 +12,7 @@
         background-color: var(--b3-list-hover);
     }
 }
-.b3-label__text.fn__pointer {
+.fn__pointer.b3-label__text {
     color: var(--b3-theme-on-surface);
     transition: var(--b3-transition);
     &:hover {

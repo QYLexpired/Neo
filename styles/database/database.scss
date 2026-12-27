@@ -332,7 +332,7 @@ span.av__celltext--url:not(:empty) {
     flex-wrap: wrap;
     min-width: 0;
 }
-.av__automation-template-editor.b3-text-field {
+.b3-text-field.av__automation-template-editor {
     height: auto;
     min-height: 68px;
     resize: vertical;
@@ -431,10 +431,10 @@ span.av__celltext--url:not(:empty) {
     background-color: var(--b3-theme-accent);
     mask-image: $input-checkbox-checked-mask;
 }
-.av__calendar-field.av__cell-check,
-.av__calendar-field.av__cell-uncheck,
-.custom-attr__avvalue.av__cell-check,
-.custom-attr__avvalue.av__cell-uncheck {
+.av__cell-check.av__calendar-field,
+.av__cell-uncheck.av__calendar-field,
+.av__cell-check.custom-attr__avvalue,
+.av__cell-uncheck.custom-attr__avvalue {
     position: relative;
     &::before {
         top: 50%;
@@ -492,7 +492,7 @@ span.av__celltext--url:not(:empty) {
         color: var(#{$color}) !important;
     }
 }
-.av__relation .b3-menu__item .b3-form__icona ~ .popover__block.fn__ellipsis {
+.av__relation .b3-menu__item .b3-form__icona ~ .fn__ellipsis.popover__block {
     display: flex;
     align-items: center;
     white-space: nowrap;
@@ -501,7 +501,7 @@ span.av__celltext--url:not(:empty) {
     word-break: break-all;
     transition: var(--b3-transition);
 }
-.av__relation .b3-menu__item .b3-form__icona ~ .popover__block.fn__ellipsis,
+.av__relation .b3-menu__item .b3-form__icona ~ .fn__ellipsis.popover__block,
 .av__relation-panel .av__relation-table-footer .popover__block {
     position: relative;
     padding-inline-start: 1.6em;
@@ -591,7 +591,7 @@ span.av__celltext--url:not(:empty) {
         left: 32px;
     }
     // 覆盖原生 .av__panel .b3-menu__item:not([data-type=nobg]):hover，避免整行底色与固定列高亮分离
-    .av__relation-table-row.b3-menu__item {
+    .b3-menu__item.av__relation-table-row {
         @include superellipse-use($radius-item);
         border: unset;
         margin: 2px 0;
@@ -639,11 +639,11 @@ span.av__celltext--url:not(:empty) {
             }
         }
     }
-    .av__relation-table-row.b3-menu__item .av__relation-row-open {
+    .b3-menu__item.av__relation-table-row .av__relation-row-open {
         @include icon;
         opacity: 1;
     }
-    .av__relation-table-footer.b3-menu__item {
+    .b3-menu__item.av__relation-table-footer {
         @include superellipse-use($radius-item);
         margin: 2px 0;
         padding: 4px 8px;

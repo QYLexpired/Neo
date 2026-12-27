@@ -4,6 +4,8 @@
 > 重要提醒：必须安装并启用主题的配套插件[Neo+](siyuan://bazaar/plugins/Neo-Plus/readme)
 ## 更新日志
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
+### <span style="font-family: neo;">1.8.11</span>
+- 优化SCSS编译流程以消除重复规则
 ### <span style="font-family: neo;">1.8.10</span>
 - 提升与挂件的兼容性
 - 重构为使用思源原生平台标识

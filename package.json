@@ -9,6 +9,9 @@
   },
   "devDependencies": {
     "archiver": "^7.0.1",
+    "postcss": "8.5.35",
+    "postcss-discard-duplicates": "8.0.4",
+    "postcss-merge-rules": "9.1.5",
     "sass": "^1.99.0"
   }
 }

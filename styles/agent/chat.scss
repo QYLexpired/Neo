@@ -53,12 +53,10 @@
     background-color: var(--b3-list-hover);
     @include superellipse-use($radius-card);
     padding: 0;
-    &.protyle-wysiwyg {
-        padding: 4px 12px !important;
-    }
-    .protyle-wysiwyg {
-        padding: 4px 12px !important;
-    }
+}
+.agent-chat__msg--user .protyle-wysiwyg.agent-chat__body,
+.agent-chat__msg--user .agent-chat__body .protyle-wysiwyg {
+    padding: 4px 12px !important;
 }
 // 行内引用
 .sy__agentChat [custom-agent-quote] {

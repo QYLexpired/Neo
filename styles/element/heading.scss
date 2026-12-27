@@ -21,7 +21,7 @@
     --_element-heading-colored-l: l;
     --_element-heading-colored-c: 0.08;
     --_element-heading-colored-outline-l: calc(var(--_element-heading-colored-l) - 0.05);
-    &.neo-mode-dark {
+    @at-root .neo-mode-dark#{&} {
         --_element-heading-colored-base: oklch(from var(--b3-theme-base) max(l, 0.7) max(c, 0.18) h);
         --_element-heading-colored-outline-l: calc(var(--_element-heading-colored-l) + 0.05);
     }

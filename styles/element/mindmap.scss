@@ -113,8 +113,8 @@
         background-color: var(--b3-theme-background);
     }
 }
-.mindmap-view__fold.block__icon,
-.mindmap-view__add-child.block__icon {
+.block__icon.mindmap-view__fold,
+.block__icon.mindmap-view__add-child {
     @include superellipse-use($circle, $important: true);
     background-color: var(--b3-menu-background) !important;
     box-shadow: var(--neo-main-shadow);
