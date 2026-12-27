@@ -58,7 +58,7 @@ $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoas
             }
         }
     }
-    &.neo-mode-dark .b3-switch {
+    @at-root .neo-mode-dark#{&} .b3-switch {
         &:not(:checked) {
             background-color: oklch(from var(--b3-theme-on-background) l c h / 0.12);
         }
@@ -107,7 +107,7 @@ $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoas
     .protyle-background__icon {
         filter: url(#neo-brutalism-emoji-light);
     }
-    &.neo-mode-dark .protyle-background__icon {
+    @at-root .neo-mode-dark#{&} .protyle-background__icon {
         filter: url(#neo-brutalism-emoji-dark);
     }
     .config-bazaar__readme .item__img {

@@ -90,7 +90,7 @@ $link-local-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg
         }
         @content;
     }
-    .neo-element-link-style-icon.neo-mode-dark & {
+    .neo-mode-dark.neo-element-link-style-icon & {
         background-color: oklch(from currentColor l c h / 0.1);
         border-color: oklch(from currentColor l c h / 0.185);
         &:hover {

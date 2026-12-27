@@ -40,9 +40,14 @@ $neo-custom-task-codes: neo-list-exclude($neo-task-codes, $neo-standard-task-cod
             $selectors: list.append($selectors, "#{$item}[data-subtype=t] > .protyle-action--task#{$state}#{$body}", comma);
         }
     }
-    $selectors: list.append($selectors, ".tabs-task#{$state}#{$label}", comma);
+    $prefix: "";
+    @if string.index($state, ".") == 1 {
+        $prefix: $state;
+        $state: "";
+    }
+    $selectors: list.append($selectors, "#{$prefix}.tabs-task#{$state}#{$label}", comma);
     @if not $text {
-        $selectors: list.append($selectors, ".mindmap-view .mindmap-view__task#{$state}", comma);
+        $selectors: list.append($selectors, ".mindmap-view #{$prefix}.mindmap-view__task#{$state}", comma);
     }
     @return $selectors;
 }
