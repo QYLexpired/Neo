@@ -1,6 +1,11 @@
 @use "../utils" as *;
 @use "../component" as *;
 @use "../tab/appearance" as *;
+@mixin tab-item-surface {
+    @include superellipse-use($radius-block);
+    background-color: oklch(from var(--b3-theme-on-background) l c h / 0.05);
+    padding: var(--_card-block-padding);
+}
 .protyle-wysiwyg .tabs[data-node-id][data-tabs-ready=true],
 .b3-typography .tabs[data-node-id][data-tabs-ready=true],
 .mindmap-view__content .tabs[data-tabs-ready=true] {
@@ -135,9 +140,7 @@
         display: none !important;
     }
     & > .tab-item {
-        @include superellipse-use($radius-block);
-        background-color: oklch(from var(--b3-theme-on-background) l c h / 0.05);
-        padding: var(--_card-block-padding);
+        @include tab-item-surface;
     }
     .tabs-title-editor {
         @include input-common;
@@ -162,7 +165,7 @@
         box-shadow: var(--neo-main-shadow);
     }
 }
-// pdf导出
+// 未初始化的页签块
 .protyle-wysiwyg .tabs[data-node-id]:not([data-tabs-ready=true]),
 .b3-typography .tabs[data-node-id]:not([data-tabs-ready=true]) {
     @include superellipse-use($radius-block);
@@ -170,5 +173,25 @@
     padding: var(--_card-block-padding);
     & > .tab-item {
         padding: 0;
+    }
+}
+// PDF 展开全部页签，每组标题与正文共用编辑器的背景。
+body[data-export-pdf="true"] #preview .tabs[data-node-id]:not([data-tabs-ready=true]) {
+    border: 0;
+    padding: 0;
+    & > .tab-item {
+        @include tab-item-surface;
+        break-inside: avoid;
+        & + .tab-item {
+            margin-top: 8px;
+        }
+        & > .tab-item-info {
+            break-after: avoid;
+            .tab-item-title {
+                font-size: 1em;
+                font-weight: 600;
+                opacity: 1;
+            }
+        }
     }
 }

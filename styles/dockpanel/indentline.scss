@@ -4,6 +4,9 @@
 .file-tree__pins [data-pin-list] {
     --_file-tree-depth-offset: 1;
 }
+.file-tree:not(.sy__backlink--bottom):not(.b3-list--mobile .file-tree) {
+    --_sidebar-toggle-padding: 4px;
+}
 .b3-list--mobile {
     --_indent-arrow-half-width: 8px;
 }
@@ -11,21 +14,32 @@
 #sidebarRight .b3-list--mobile {
     // 移动端侧栏的箭头为 14px。
     --_indent-arrow-half-width: 7px;
+    --_sidebar-toggle-padding: 8px;
+    .sy__backlink .backlinkList__item > .b3-list-item {
+        margin-inline: 6px;
+    }
 }
 .file-tree,
 body > .tag-tree__list,
 .fn__flex-column[data-type="sidebar-file"],
 .fn__flex-column[data-type="sidebar-outline"],
 .fn__flex-column[data-type="sidebar-tag"],
+.fn__flex-column[data-type="sidebar-backlink"],
 .fn__flex-column[data-type="sidebar-bookmark"] {
-    --_indentline-step-number: 16;
-    --_indentline-step: calc(var(--_indentline-step-number) * 1px);
+    --_indentline-step: 18px;
     .b3-list-item {
         --_indent-offset: 0px;
-        --_indent-toggle-center: var(--_indent-arrow-half-width, 7px);
+        --_indent-toggle-center: calc(var(--file-tree-toggle-padding, 0px) + var(--_indent-arrow-half-width, 7px));
         margin-inline: 6px;
-        &:not(.file-tree__row) > .b3-list-item__toggle {
-            padding-left: var(--_indent-offset) !important;
+        &[data-treetype][style*="--file-toggle-width"]:not(.file-tree__row) {
+            --_indent-offset: calc(round(down, var(--file-toggle-width), var(--_indentline-step)) - var(--_indentline-step));
+            --file-tree-toggle-padding: var(--_sidebar-toggle-padding);
+            > .b3-list-item__toggle {
+                padding-left: calc(var(--_indent-offset) + var(--_sidebar-toggle-padding, 0px)) !important;
+                &:not(.sy__backlink--bottom .b3-list-item__toggle) {
+                    margin-right: 0 !important;
+                }
+            }
         }
         &::before {
             content: "";
@@ -38,10 +52,8 @@ body > .tag-tree__list,
             background: repeating-linear-gradient(to right, var(--_indentline-color) 0 1px, transparent 1px var(--_indentline-step));
         }
         &.file-tree__row {
-            --file-tree-indent: calc(var(--_indentline-step-number) * 1px);
-            --_indentline-step: var(--file-tree-indent);
+            --file-tree-indent: var(--_indentline-step);
             --_indent-offset: calc((var(--file-tree-depth) + var(--_file-tree-depth-offset, 0)) * var(--file-tree-indent));
-            --_indent-toggle-center: calc(var(--file-tree-toggle-padding) + var(--_indent-arrow-half-width, 7px));
             --file-tree-toggle-left: calc(var(--_indent-offset) + var(--file-tree-toggle-padding));
             --file-toggle-width: calc(var(--_indent-offset) + var(--file-tree-toggle-size));
         }
@@ -62,54 +74,22 @@ body > .tag-tree__list,
             visibility: visible;
         }
     }
-    & > .b3-list > ul > .b3-list-item:not(.file-tree__row) {
-        --_indent-offset: var(--_indentline-step);
-    }
-}
-.file-tree:not(.sy__file, [data-type="sidebar-file"]),
-.fn__flex-column[data-type="sidebar-outline"],
-.fn__flex-column[data-type="sidebar-tag"],
-.fn__flex-column[data-type="sidebar-bookmark"] {
-    --_indentline-source-step: 18;
-    .b3-list-item {
-        --_indent-offset: max(0px, calc((var(--file-toggle-width, 0px) - var(--_indentline-source-step) * 1px) * var(--_indentline-step-number) / var(--_indentline-source-step)));
-    }
-    & > .fn__flex-1 > .b3-list > .b3-list-item:not([role=treeitem]),
-    & > .b3-list > .b3-list-item,
-    [role=tree] .b3-list-item[aria-level="1"] {
-        --_indent-offset: 0px;
-    }
 }
 .sy__file,
 .fn__flex-column[data-type="sidebar-file"] {
-    --_file-tree-heading-toggle-padding: 4px;
     .file-tree__pins > .b3-list > .b3-list-item[data-pin-heading] > .b3-list-item__toggle,
     & > .b3-list > .b3-list-item[data-type="toggle"] > .b3-list-item__toggle {
-        padding-inline: var(--_file-tree-heading-toggle-padding) !important;
+        padding-inline: var(--_sidebar-toggle-padding) !important;
     }
     & > .b3-list > ul > .file-tree__row[data-type="navigation-closed"] {
         // 关闭的笔记本在分组标题下显示为一级子项。
         --_file-tree-depth-offset: 1;
     }
 }
-.fn__flex-column[data-type="sidebar-file"] {
-    --_file-tree-heading-toggle-padding: 8px;
-    --_indentline-step-number: 22;
-}
-.fn__flex-column[data-type="sidebar-outline"],
-.fn__flex-column[data-type="sidebar-tag"],
-.fn__flex-column[data-type="sidebar-bookmark"] {
-    --_indentline-step-number: 24;
-    --_indentline-source-step: 20;
-    .b3-list-item[data-treetype] {
-        --_indentline-source-step: 18;
-    }
-}
 body > .tag-tree__list > .b3-list-item {
     margin-inline: 0;
 }
 html[data-frontend="mobile"] body > .tag-tree__list {
-    --_indentline-step-number: 24;
     > .file-tree__row {
         --file-tree-toggle-padding: 8px;
         font-size: 16px;

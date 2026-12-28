@@ -12,13 +12,6 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
     --b3-table-even-background: oklch(from currentColor l c h / 0.05);
     overflow: clip;
     @include table-frame;
-    caption {
-        border-bottom: 1px solid $table-border-color;
-        &[style*="caption-side: bottom"] {
-            border-bottom: unset;
-            border-top: 1px solid $table-border-color;
-        }
-    }
     td,
     th {
         border: none;

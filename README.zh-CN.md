@@ -4,25 +4,10 @@
 > 重要提醒：必须安装并启用主题的配套插件[Neo+](siyuan://bazaar/plugins/Neo-Plus/readme)
 ## 更新日志
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
-### <span style="font-family: neo;">1.8.11</span>
-- 优化SCSS编译流程以消除重复规则
-- 新增流体光标效果：琉璃
-- 新增平滑光标外观：极光
-- 优化部分动画参数
-### <span style="font-family: neo;">1.8.10</span>
-- 提升与挂件的兼容性
-- 重构为使用思源原生平台标识
-- 重做闪卡复习界面样式
-- 重做各类型闪卡样式
-### <span style="font-family: neo;">1.8.9</span>
-- 适配思源3.9.1
-- 为移动端增加侧栏动态模糊效果
-- 自由配色支持配置CSS代码片段
-- 支持快速开关紧凑模式、支持单独配置编辑器紧凑模式
-- 导出PDF时支持开启打印模式
-- 适配数据库图表视图
-- 重做、移除并新增部分纹理
-- 优化大量细节
+### <span style="font-family: neo;">1.8.12</span>
+- 修复侧栏标签页缩进异常的问题
+- 优化部分纹理效果
+- 超级融合支持配置题头图效果
 ## 说明
 - 主题的部分样式和功能无法仅通过CSS实现，因此必须安装并启用主题的配套插件：[Neo+](https://github.com/QYLexpired/Neo-Plus)（点击[此处](siyuan://bazaar/plugins/Neo-Plus/readme)跳转至Neo+集市页）
 - Neo主题和Neo+插件均不会对文档数据进行任何修改，可随时启用或停用，不存在迁移负担

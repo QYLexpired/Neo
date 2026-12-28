@@ -20,6 +20,9 @@ body[data-export-pdf="true"] {
 @media print {
     body[data-export-pdf="true"] {
         page: neo-pdf;
+        &.exporting {
+            background-color: transparent !important;
+        }
         #previewContainer {
             background-color: var(--b3-theme-background);
         }
