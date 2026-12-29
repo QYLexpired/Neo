@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 :root::selection {
     background-color: oklch(from var(--b3-theme-accent) l c h / 0.25);
 }
@@ -6,7 +6,7 @@
     color: var(--b3-theme-accent);
 }
 .counter {
-    @include superellipse-use($radius-chip);
+    @include utils.superellipse-use(utils.$radius-chip);
     &--bg,
     .block__icons & {
         background-color: var(--b3-list-hover);
@@ -23,7 +23,7 @@
     box-shadow: unset;
     background-color: transparent;
     transition: var(--b3-transition);
-    @include superellipse-use($radius-card);
+    @include utils.superellipse-use(utils.$radius-card);
     &:hover {
         background-color: var(--b3-list-hover);
     }

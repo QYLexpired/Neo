@@ -1,15 +1,15 @@
-@use "../utils" as *;
+@use "../utils";
 $tooltip-delay: 100ms;
 @mixin tooltip-common($luminous: true) {
     color: var(--b3-theme-on-background);
     background-color: var(--b3-menu-background);
-    @include superellipse-use($radius-item);
-    @include frostedglass-tooltip;
+    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.frostedglass-tooltip;
     box-shadow: var(--neo-main-shadow);
     line-height: 16px;
     @if $luminous {
         .neo-frostedglass-luminous-on & {
-            @include frostedglass-luminous(tooltip);
+            @include utils.frostedglass-luminous(tooltip);
         }
     }
 }

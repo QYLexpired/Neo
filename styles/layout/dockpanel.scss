@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 .layout__dockl,
 .layout__dockr,
 .layout__dockb {
@@ -9,7 +9,7 @@
         min-height: 0;
         min-width: 0;
         & > [data-type="wnd"] {
-            @include superellipse($radius-layout);
+            @include utils.superellipse(utils.$radius-layout);
             background-color: var(--b3-theme-background);
             box-shadow: var(--neo-layout-shadow-blur);
             position: relative;

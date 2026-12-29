@@ -1,8 +1,8 @@
-@use "../utils" as *;
-@use "../component" as *;
-@use "../menu/menu" as menu;
-@use "../tab/appearance" as *;
-@use "dialog" as dialog;
+@use "../utils";
+@use "../component";
+@use "../menu/menu";
+@use "../tab/appearance";
+@use "dialog";
 @function flashcard-mask-outline($width) {
     $filter: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="edge" color-interpolation-filters="sRGB">'
         + '<feMorphology in="SourceAlpha" operator="erode" radius="#{$width}" result="interior"/>'
@@ -67,7 +67,7 @@
         flex: 0 1 auto;
         padding: 0 10px 10px;
         > button.b3-list-item {
-            @include superellipse-use($radius-item);
+            @include utils.superellipse-use(utils.$radius-item);
             color: var(--b3-theme-on-surface);
             &:hover {
                 background-color: var(--b3-list-hover);
@@ -96,7 +96,7 @@
 }
 .card__v2-session.fullscreen {
     background-color: var(--b3-theme-background);
-    @include frostedglass($blur: l, $color: background, $scope: global);
+    @include utils.frostedglass($blur: l, $color: background, $scope: global);
 }
 .card__v2-session-header,
 .mobile-bottom-sheet-dialog .card__v2-session-info,
@@ -143,7 +143,7 @@
 .card__v2-completion-actions > .b3-button[data-type],
 .card__v2-session-actions > .b3-button[data-type],
 .card__v2-session-actions > .b3-button[data-rating] {
-    @include superellipse-use($capsule);
+    @include utils.superellipse-use(utils.$capsule);
     outline: none;
     box-shadow: none;
     background-color: oklch(from var(--b3-theme-on-background) l c h / 0.05);
@@ -252,7 +252,7 @@
                 min-block-size: 44px;
             }
             padding-inline: 12px;
-            @include superellipse-use($capsule);
+            @include utils.superellipse-use(utils.$capsule);
             &::after {
                 content: attr(aria-label);
                 font-size: 13px;
@@ -273,14 +273,14 @@
     outline: 1px solid var(--b3-border-color-trans);
     outline-offset: -1px;
     background: transparent;
-    @include superellipse-use($radius-card);
+    @include utils.superellipse-use(utils.$radius-card);
 }
 .card__v2-picker-row,
 .card__v2-conflict-revision,
 .card__v2-image-mask-label,
 .card__manage-thumbnail,
 .card__v2-management[data-card-layout="gallery"] .card__manage-thumbnail {
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
 }
 .card__v2-conflict-revision {
     background-color: var(--b3-list-hover);
@@ -305,7 +305,7 @@
     align-items: center;
     padding: 4px;
     > .b3-button--overlay {
-        @include button-transparent;
+        @include component.button-transparent;
         max-inline-size: 100%;
         padding-inline: 8px;
         background-image: none;
@@ -323,7 +323,7 @@
     }
 }
 .card__v2-image-mask-badge {
-    @include superellipse-use($capsule);
+    @include utils.superellipse-use(utils.$capsule);
     display: grid;
     place-items: center;
     block-size: 18px;
@@ -420,7 +420,7 @@ div.card__v2-occlusion[data-flashcard-occlusion-id] {
     --_cloze-stops: var(--_cloze-dot) 0.105em, transparent 0.135em;
     --_cloze-spacing: 0.48em;
     --_cloze-alpha: 0.145;
-    @include superellipse-use($radius-block);
+    @include utils.superellipse-use(utils.$radius-block);
     block-size: $placeholder-height;
 }
 %block-placeholder {
@@ -482,7 +482,7 @@ span.card__v2-occlusion[data-occlusion-id],
     --_cloze-stops: var(--_cloze-dot) 0.085em, transparent 0.115em;
     --_cloze-spacing: 0.408em;
     --_cloze-alpha: 0.35;
-    @include superellipse-use($capsule);
+    @include utils.superellipse-use(utils.$capsule);
     inline-size: 1.8em;
     block-size: 0.85em;
     display: inline-block;
@@ -533,7 +533,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
 }
 .card__v2-choice-source,
 .card__v2-choice-option {
-    @include superellipse-use($radius-block);
+    @include utils.superellipse-use(utils.$radius-block);
     padding: 8px;
     border: none;
     transition: var(--b3-transition);
@@ -580,11 +580,11 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
 .card__v2-session .b3-text-field.card__v2-answer-input--correct,
 .card__v2-session .b3-text-field.card__v2-answer-input--incorrect {
     box-shadow: none;
-    @include input-outline-active;
+    @include component.input-outline-active;
     transition-delay: 0s;
 }
 .card__v2-answer-result {
-    @include superellipse-use($radius-block);
+    @include utils.superellipse-use(utils.$radius-block);
     outline: none;
     padding-inline: 12px;
     > svg {
@@ -621,7 +621,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
     }
 }
 .card__v2-management[data-details="true"] .card__v2-management-source-preview {
-    @include superellipse-use($radius-card);
+    @include utils.superellipse-use(utils.$radius-card);
     box-sizing: border-box;
     padding: 12px;
     background-color: oklch(from var(--b3-theme-surface) l c h / 0.7);
@@ -629,14 +629,14 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
         font-weight: 600;
     }
     .card__manage-drawer-face {
-        @include superellipse-use($radius-block);
+        @include utils.superellipse-use(utils.$radius-block);
     }
 }
 @container flashcard-management (min-width: 721px) {
     .card__v2-management[data-card-layout="table"] {
         .card__v2-managed-card {
             border-block-end: 0;
-            @include superellipse-use($radius-item);
+            @include utils.superellipse-use(utils.$radius-item);
         }
         .card__v2-managed-header {
             background-color: var(--flashcard-management-surface);
@@ -649,11 +649,11 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
     }
 }
 .card__manage-sidebar {
-    @include superellipse-use($radius-card);
+    @include utils.superellipse-use(utils.$radius-card);
     border: unset;
     background-color: oklch(from var(--b3-theme-surface) l c h / 0.7);
     [data-type="stateShortcut"]::before {
-        border-radius: $circle;
+        border-radius: utils.$circle;
     }
     > .card__manage-section-header > .card__manage-section {
         color: var(--b3-theme-on-background);
@@ -709,16 +709,16 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
 .card__manage-layout-toggle > .block__icon[aria-pressed="true"],
 .card__v2-image-review-controls > .block__icon[aria-pressed="true"],
 .card__v2-image-zoom > .block__icon[aria-pressed="true"] {
-    @include icon-accent($important: true);
+    @include utils.icon-accent($important: true);
 }
 .card__manage-toolbar-secondary > .b3-button[data-type="managementAnswers"],
 .card__v2-picker-actions > .b3-button[data-type="multiple"] {
-    @include button-toggle;
+    @include component.button-toggle;
 }
 .card__manage-row-status .card__v2-managed-badge,
 .card__manage-row-tags > span,
 .card__v2-managed-metrics [data-management-cell="due"] time {
-    @include superellipse-use($radius-chip);
+    @include utils.superellipse-use(utils.$radius-chip);
     background-color: oklch(from currentColor l c h / 0.08);
 }
 .card__manage-row-status .card__v2-managed-badge:first-child,
@@ -732,9 +732,9 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
     border-block-end: unset;
     scrollbar-width: none;
     gap: 0;
-    @include overflow-fade-mask($fade-mask-m, "left right");
+    @include utils.overflow-fade-mask(utils.$fade-mask-m, "left right");
     > .b3-button {
-        @include superellipse-use($radius-item);
+        @include utils.superellipse-use(utils.$radius-item);
         position: relative;
         margin: 6px 3px;
         padding: 5px 16px;
@@ -747,7 +747,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
             color: var(--b3-theme-on-background);
         }
         &::before {
-            @include tab-divider;
+            @include appearance.tab-divider;
         }
         &:first-child {
             margin-inline-start: 6px;
@@ -756,7 +756,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
             margin-inline-end: 6px;
         }
         &[aria-pressed="true"] {
-            @include tab-selected;
+            @include appearance.tab-selected;
         }
         &:first-child::before,
         &[aria-pressed="true"]::before,

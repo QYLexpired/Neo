@@ -1,6 +1,6 @@
-@use "../utils" as *;
+@use "../utils";
 .toolbar__icon {
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
     color: var(--b3-theme-on-surface);
     transition: var(--b3-transition);
     &:not(.toolbar__icon--active) {
@@ -21,7 +21,7 @@
     }
 }
 #toolbarTabs {
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
     color: var(--b3-theme-on-surface);
     transition: var(--b3-transition);
     &:hover,
@@ -31,18 +31,18 @@
     }
 }
 #model .mobile-tabs__close {
-    @include icon;
+    @include utils.icon;
 }
 @mixin mobile-panel-icon {
     box-shadow: var(--neo-main-shadow);
     background-color: var(--b3-theme-background);
-    @include superellipse-use($circle);
+    @include utils.superellipse-use(utils.$circle);
     padding: 8px;
     margin: 2px;
     height: 16px;
     width: 16px;
     transition: var(--b3-transition), 0.65s var(--neo-ease-spring-4);
-    @include frostedglass-tooltip;
+    @include utils.frostedglass-tooltip;
     &:hover {
         color: var(--b3-theme-on-background);
         scale: 1;

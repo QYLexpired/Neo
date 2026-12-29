@@ -1,4 +1,4 @@
-@use "../component/input" as *;
+@use "../component/input";
 @use "../element/table";
 .av__chart-settings {
     gap: 6px;
@@ -6,8 +6,8 @@
         grid-template-columns: auto minmax(0, 1fr) auto;
         gap: 6px;
         padding: 4px 10px;
-        min-block-size: $input-height;
-        font-size: $input-font-size;
+        min-block-size: input.$input-height;
+        font-size: input.$input-font-size;
         line-height: 20px;
         .av__chart-caption {
             grid-column: auto;
@@ -45,7 +45,7 @@
 .av__chart-pages {
     gap: 4px;
     color: var(--b3-theme-on-surface);
-    font-size: $input-font-size;
+    font-size: input.$input-font-size;
     font-variant-numeric: tabular-nums;
     > span {
         min-inline-size: 12ch;
@@ -54,8 +54,8 @@
     // 保留原生按钮文字作为无障碍名称
     button[data-page] {
         justify-content: center;
-        inline-size: $input-height;
-        block-size: $input-height;
+        inline-size: input.$input-height;
+        block-size: input.$input-height;
         padding: 0;
         font-size: 0;
         line-height: 0;

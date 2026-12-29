@@ -1,5 +1,4 @@
-@use "../utils" as *;
-@use "menu" as *;
+@use "menu";
 .onboarding {
-    @include menu-container-common;
+    @include menu.menu-container-common;
 }

@@ -1,5 +1,5 @@
-@use "../utils" as *;
-@use "../component/button" as *;
+@use "../utils";
+@use "../component/button";
 .av[data-av-type="calendar"] {
     --b3-av-calendar-weekend-background: oklch(from var(--b3-theme-on-background) l c h / 0.05);
     .av__calendar-grid,
@@ -7,7 +7,7 @@
         border-radius: 0 !important;
     }
     .av__calendar-grid--empty {
-        @include superellipse-use($radius-card, $important: true);
+        @include utils.superellipse-use(utils.$radius-card, $important: true);
         border-color: var(--b3-border-color-trans);
     }
     .av__calendar-controls {
@@ -17,7 +17,7 @@
     }
     .av__calendar-today,
     .av__calendar-more {
-        @include button-transparent-hover-translucent;
+        @include button.button-transparent-hover-translucent;
         padding: 2px 6px;
         font-size: 12px;
     }
@@ -40,7 +40,7 @@
         padding-top: 16px;
         border-top-color: var(--b3-border-color-trans);
         .b3-button {
-            @include button-outline;
+            @include button.button-outline;
             padding-inline: 8px;
             overflow-wrap: anywhere;
         }
@@ -52,11 +52,11 @@
         border-right: 1px solid var(--b3-border-color);
     }
     .av__calendar-day > span {
-        @include superellipse-use($radius-chip);
+        @include utils.superellipse-use(utils.$radius-chip);
     }
     .av__calendar-day--today > span {
         background-color: var(--b3-base-fill);
-        @include contrast-color(--b3-base-fill);
+        @include utils.contrast-color(--b3-base-fill);
     }
     .av__calendar-item {
         --_av__calendar-item-default-bg: oklch(from var(--b3-theme-accent) l c h / 0.15);
@@ -78,13 +78,13 @@
             --_av__calendar-item-hover-outline: oklch(from var(--b3-av-calendar-background) calc(l + 0.3) c h);
         }
         &.av__calendar-item--start {
-            @include superellipse-use($radius-chip 0 0 $radius-chip);
+            @include utils.superellipse-use(utils.$radius-chip 0 0 utils.$radius-chip);
         }
         &.av__calendar-item--end {
-            @include superellipse-use(0 $radius-chip $radius-chip 0);
+            @include utils.superellipse-use(0 utils.$radius-chip utils.$radius-chip 0);
         }
         &.av__calendar-item--start.av__calendar-item--end {
-            @include superellipse-use($radius-chip);
+            @include utils.superellipse-use(utils.$radius-chip);
         }
         border: unset;
         transition: var(--b3-transition);
@@ -136,12 +136,12 @@
     }
     .av__calendar-undated-more,
     .av__calendar-undated-retry {
-        @include button-transparent-hover-translucent;
+        @include button.button-transparent-hover-translucent;
         margin: 0 var(--_menu-padding);
     }
 }
 .av__calendar-undated-ghost {
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
     box-shadow: var(--neo-main-shadow);
 }
 .av__calendar-jump-week label {

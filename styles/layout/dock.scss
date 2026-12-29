@@ -1,6 +1,6 @@
-@use "../utils" as *;
+@use "../utils";
 .dock__backdrop {
-    --b3-border-radius-b: #{$radius-layout};
+    --b3-border-radius-b: #{utils.$radius-layout};
     top: var(--neo-topbar-height) !important;
     bottom: var(--_layout-gap) !important;
     background-color: var(--b3-theme-surface);

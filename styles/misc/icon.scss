@@ -1,20 +1,20 @@
-@use "../utils" as *;
+@use "../utils";
 .block__icon {
-    @include icon($important: true);
+    @include utils.icon($important: true);
 }
 .b3-menu__checked,
 .b3-menu__action {
     --b3-transition: none;
-    @include icon;
+    @include utils.icon;
 }
 .b3-list-item__icon,
 .b3-menu__avemoji,
 .b3-list-item__switch {
-    @include icon;
+    @include utils.icon;
 }
 .b3-form__icona-icon,
 .b3-form__icon-icon {
     top: 50% !important; // 覆盖内联
     transform: translateY(-50%);
-    @include icon;
+    @include utils.icon;
 }

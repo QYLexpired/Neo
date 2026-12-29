@@ -1,5 +1,4 @@
-@use "../utils" as *;
-@use "../tooltip" as *;
+@use "../tooltip";
 .protyle-wysiwyg [data-node-id].sb {
     &[data-sb-layout=col] {
         & > .sb__resize {
@@ -24,7 +23,7 @@
         }
         & > [data-node-id] {
             .sb__resize-tip {
-                @include tooltip-common;
+                @include tooltip.tooltip-common;
                 animation: neo-tooltip-entrance 0.6s var(--neo-ease-spring-3);
             }
         }

@@ -1,5 +1,5 @@
-@use "../utils" as *;
-@use "../component" as *;
+@use "../utils";
+@use "../component";
 @use "setting";
 .config-bazaar__panel {
     html[data-ui-density="compact"] & {
@@ -87,16 +87,17 @@
                     content: "";
                     position: absolute;
                     inset-inline: 0;
-                    height: 4px;
+                    height: utils.$drag-line-height;
+                    border-radius: 0;
                     background-color: var(--b3-theme-secondary);
                     pointer-events: none;
                 }
             }
             &.dragover__top::after {
-                top: calc(var(--_bazaar-inset, 16px) / -2 - 2px);
+                top: calc((var(--_bazaar-inset, 16px) + utils.$drag-line-height) / -2);
             }
             &.dragover__bottom::after {
-                bottom: calc(var(--_bazaar-inset, 16px) / -2 - 2px);
+                bottom: calc((var(--_bazaar-inset, 16px) + utils.$drag-line-height) / -2);
             }
             & > .b3-card__img {
                 grid-area: img !important;
@@ -154,7 +155,7 @@
         outline: 1px solid var(--b3-border-color-trans);
         outline-offset: -1px;
         background-color: transparent;
-        @include superellipse-use($radius-card);
+        @include utils.superellipse-use(utils.$radius-card);
         transition: var(--b3-transition);
         &:hover {
             box-shadow: unset;
@@ -172,7 +173,7 @@
             margin-left: unset;
             margin-inline-start: 16px;
             img {
-                @include superellipse-use($radius-card);
+                @include utils.superellipse-use(utils.$radius-card);
             }
         }
         .b3-card__actions > .b3-chip--warning {
@@ -200,7 +201,7 @@
     }
 }
 .config-bazaar__readme {
-    @include superellipse-use($radius-box);
+    @include utils.superellipse-use(utils.$radius-box);
     overflow: hidden;
     .item__header {
         top: 12px;
@@ -210,16 +211,16 @@
         font-size: 16px;
         position: absolute;
         box-shadow: var(--neo-main-shadow);
-        @include superellipse-use($circle);
+        @include utils.superellipse-use(utils.$circle);
         width: 32px;
         height: 32px;
         justify-content: center;
         z-index: 1;
         color: var(--b3-theme-on-surface);
         background-color: var(--b3-theme-background);
-        @include frostedglass-tooltip;
+        @include utils.frostedglass-tooltip;
         .neo-frostedglass-luminous-on & {
-            @include frostedglass-luminous(tooltip);
+            @include utils.frostedglass-luminous(tooltip);
         }
         @include setting.back-button-motion;
         .b3-list-item__text {
@@ -231,7 +232,7 @@
         }
     }
     .item__side {
-        @include superellipse-use($radius-box 0 0 $radius-box);
+        @include utils.superellipse-use(utils.$radius-box 0 0 utils.$radius-box);
         padding: 0;
         margin: 1px 0 1px 1px;
         background-color: oklch(from var(--b3-theme-surface) l c h / 0.7);
@@ -244,7 +245,7 @@
         }
         .item__img {
             margin: 8px auto;
-            @include superellipse-use($radius-card);
+            @include utils.superellipse-use(utils.$radius-card);
         }
         .item__meta-title {
             color: var(--b3-theme-on-background);
@@ -301,7 +302,7 @@
     font-weight: normal;
 }
 .config-bazaar__rating-action {
-    @include button-transparent-hover-translucent;
+    @include component.button-transparent-hover-translucent;
     border: unset;
 }
 .config-bazaar__rating-star {
@@ -325,12 +326,12 @@
 .config-bazaar__title,
 #modelMain .config-bazaar__title {
     .b3-button {
-        @include button-transparent;
+        @include component.button-transparent;
         font-weight: bold;
         padding: 0 4px;
         box-shadow: none !important; // 覆盖粗野主义
         &:not(.b3-button--outline) {
-            @include button-transparent;
+            @include component.button-transparent;
             padding: 0 4px;
             color: var(--b3-theme-accent);
             &:hover,
@@ -340,13 +341,13 @@
             }
         }
         &[data-type="install-all"] {
-            @include button-outline-hover-solid(primary);
+            @include component.button-outline-hover-solid(primary);
         }
     }
 }
 .config-bazaar__update-count {
     background-color: var(--b3-base-fill);
-    @include contrast-color(--b3-base-fill);
+    @include utils.contrast-color(--b3-base-fill);
     left: -15px;
     right: unset;
     top: 50%;
@@ -355,13 +356,13 @@
 .config-bazaar__readme .item__side,
 #modelMain .config-bazaar__readme {
     .b3-button {
-        @include button-outline-hover-solid(primary);
+        @include component.button-outline-hover-solid(primary);
         &[data-type="uninstall"],
         &[data-type="package-disable"] {
-            @include button-outline-hover-solid(error);
+            @include component.button-outline-hover-solid(error);
         }
         &[data-type="package-enable"] {
-            @include button-outline-hover-solid(success);
+            @include component.button-outline-hover-solid(success);
         }
     }
 }

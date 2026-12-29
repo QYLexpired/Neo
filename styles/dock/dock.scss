@@ -1,9 +1,9 @@
-@use "../utils" as *;
-@use "../tab/appearance" as tab;
+@use "../utils";
+@use "../tab/appearance";
 .dock__item {
-    @include icon;
+    @include utils.icon;
     transition-property: box-shadow, background-color;
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
 }
 .dock__item--active,
 .dock__item--activefocus {
@@ -25,7 +25,7 @@
 }
 .dock__item--active {
     --_selection-scale: 0.92;
-    animation: tab.$selection-animation;
+    animation: appearance.$selection-animation;
 }
 .dock__split::after {
     background-color: var(--b3-border-color-trans);

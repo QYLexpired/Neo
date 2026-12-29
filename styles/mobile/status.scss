@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 [data-frontend$="mobile"] {
     .status {
         bottom: -32px;
@@ -8,12 +8,12 @@
         margin: 0 12px 3px 12px;
         width: calc(100% - 24px);
         justify-self: center;
-        @include superellipse-use($capsule);
+        @include utils.superellipse-use(utils.$capsule);
         box-shadow: var(--neo-main-shadow);
         background-color: var(--b3-menu-background);
-        @include frostedglass-menu;
-        @include root-state(".neo-frostedglass-luminous-on") {
-            @include frostedglass-luminous(status);
+        @include utils.frostedglass-menu;
+        @include utils.root-state(".neo-frostedglass-luminous-on") {
+            @include utils.frostedglass-luminous(status);
         }
     }
 }

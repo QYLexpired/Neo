@@ -1,6 +1,6 @@
-@use "../utils" as *;
+@use "../utils";
 .toolbar__item {
-    @include icon;
+    @include utils.icon;
 }
 .toolbar__window .toolbar__item:not(.toolbar__item--disabled):not(.toolbar__item--close):not(.toolbar__item--kde):hover {
     background-color: transparent;

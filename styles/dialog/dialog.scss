@@ -1,5 +1,5 @@
-@use "../utils" as *;
-@use "../component/progress" as *;
+@use "../utils";
+@use "../component/progress";
 .b3-dialog__scrim {
     background-color: transparent !important;
     backdrop-filter: brightness(0.75);
@@ -34,17 +34,17 @@
     border: unset;
     box-shadow: var(--b3-dialog-shadow);
     background-color: var(--b3-theme-background);
-    @include superellipse-use($radius-box);
-    @include root-state(".neo-frostedglass-scope-global") {
+    @include utils.superellipse-use(utils.$radius-box);
+    @include utils.root-state(".neo-frostedglass-scope-global") {
         background-color: transparent;
         box-shadow: var(--b3-dialog-shadow-blur);
     }
-    @include root-state(".neo-frostedglass-scope-global.neo-frostedglass-luminous-on") {
-        @include frostedglass-luminous(dialog);
+    @include utils.root-state(".neo-frostedglass-scope-global.neo-frostedglass-luminous-on") {
+        @include utils.frostedglass-luminous(dialog);
     }
     &::before {
-        @include frostedglass-before($scope: global);
-        @include frostedglass-dialog($scope: global);
+        @include utils.frostedglass-before($scope: global);
+        @include utils.frostedglass-dialog($scope: global);
         box-shadow: var(--b3-dialog-shadow-inset);
     }
 }
@@ -58,13 +58,13 @@
 }
 .b3-dialog__loading {
     @include dialog-container-common;
-    @include superellipse-use($radius-card);
+    @include utils.superellipse-use(utils.$radius-card);
 }
 .b3-dialog__progress {
-    @include progress-track;
+    @include progress.progress-track;
 }
 .b3-dialog__progressbar {
-    @include progress-fill;
+    @include progress.progress-fill;
     &::before {
         color: var(--b3-theme-accent);
     }

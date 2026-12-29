@@ -1,7 +1,7 @@
-@use "../utils" as *;
-@use "menu" as *;
+@use "../utils";
+@use "menu";
 .protyle-util {
-    @include menu-container-common-simple;
+    @include menu.menu-container-common-simple;
     padding: var(--_menu-padding) 0;
     animation: neo-menu-entrance 0.5s var(--neo-ease-spring-3);
     transform-origin: center;
@@ -34,7 +34,7 @@
     box-shadow: unset;
     outline: 0.5px solid oklch(from currentColor l c h / 0.18);
     outline-offset: -0.5px;
-    @include superellipse-use($circle);
+    @include utils.superellipse-use(utils.$circle);
     transition: var(--_emoji-transiton);
     &:hover {
         box-shadow: unset !important;
@@ -43,6 +43,9 @@
 }
 .color__square--compact {
     margin: 4px;
+    &.color__square--current {
+        box-shadow: none;
+    }
 }
 .protyle-util .protyle-linenumber__rows {
     line-height: 18px;

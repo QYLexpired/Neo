@@ -1,5 +1,5 @@
-@use "../utils" as *;
-@use "appearance" as *;
+@use "../utils";
+@use "appearance";
 // center tab
 body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
     // 修正渐隐颜色
@@ -9,11 +9,11 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
     border-bottom: unset;
     scrollbar-width: none;
     &:not(.layout-tab-bar--readonly) {
-        @include overflow-fade-mask($fade-mask-m, "left right");
+        @include utils.overflow-fade-mask(utils.$fade-mask-m, "left right");
         padding: 0;
         min-height: var(--_tab-bar-min-height);
         .item {
-            @include superellipse-use($radius-item);
+            @include utils.superellipse-use(utils.$radius-item);
             margin: var(--_tab-item-margin) !important;
             background-color: transparent;
             min-height: var(--_tab-item-height);
@@ -28,7 +28,7 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
             .item__graphic,
             .item__text,
             .item__close svg {
-                transition: var(--b3-transition), transform $close-reveal-motion;
+                transition: var(--b3-transition), transform utils.$close-reveal-motion;
                 transform: translateX(11px);
             }
             .item__close {
@@ -71,7 +71,7 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
                 }
             }
             &.item--focus {
-                @include tab-selected(!important);
+                @include appearance.tab-selected(!important);
                 body.body--blur & {
                     background-color: oklch(from var(--b3-theme-background) l c h / 0.7) !important;
                     box-shadow: var(--neo-main-shadow) !important;
@@ -123,7 +123,7 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
             }
             overflow: visible;
             &::before {
-                @include tab-divider;
+                @include appearance.tab-divider;
             }
         }
         &:empty {

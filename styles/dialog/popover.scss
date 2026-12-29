@@ -1,12 +1,11 @@
-@use "../utils" as *;
-@use "dialog" as *;
+@use "dialog";
 .block__popover {
     font-size: 14px; // 对齐思源的body > .fn__flex-1 { font-size: 14px; }
     transform: translateY(-10px);
     opacity: 0;
     transition: transform 400ms var(--neo-ease-spring-1), opacity 100ms linear;
     &.block__popover--open {
-        @include dialog-container-common;
+        @include dialog.dialog-container-common;
         transform: none;
         opacity: 1;
         pointer-events: none;

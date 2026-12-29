@@ -1,8 +1,8 @@
 @use "sass:string";
-@use "../utils" as *;
+@use "../utils";
 .protyle-wysiwyg[data-readonly] .callout-icon,
 .mindmap-view__content .callout-icon {
-    @include icon;
+    @include utils.icon;
 }
 :root {
     $callout-subtypes: (
@@ -24,7 +24,7 @@
     outline-offset: -0.5px;
     padding: var(--_card-block-padding);
     margin: 0.4em 0;
-    @include superellipse-use($radius-block);
+    @include utils.superellipse-use(utils.$radius-block);
     @at-root {
         .b3-typography .callout-title,
         .protyle-wysiwyg .callout-title,

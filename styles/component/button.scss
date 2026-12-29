@@ -1,11 +1,11 @@
-@use "../utils" as *;
-@use "../brutalism" as *;
+@use "../utils";
+@use "../brutalism";
 @use "sass:map";
 @mixin button-common {
     min-height: unset !important;
     padding: 4px 16px;
     line-height: 20px;
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
     box-shadow: none;
     outline: none;
     transition: var(--b3-transition), transform 0.45s var(--neo-ease-spring-3);
@@ -21,6 +21,9 @@
         transition: color var(--b3-transition), transform 0.15s var(--neo-ease-out-3);
     }
 }
+@mixin solid-hover-color($var, $hover-var) {
+    #{$hover-var}: oklch(from var(#{$var}) calc(l + 0.0225 + 0.0575 * sign(0.680000001 - l)) c h);
+}
 @mixin button-solid($color: primary) {
     $colors: (
         primary: "--neo-button-primary",
@@ -31,16 +34,16 @@
     $hover-var: #{$var}-hover;
     @include button-common;
     background-color: var(#{$var});
-    @include contrast-color($var);
-    #{$hover-var}: oklch(from var(#{$var}) calc(l + 0.0225 + 0.0575 * sign(0.680000001 - l)) c h);
-    @include brutalism-palette-x {
+    @include utils.contrast-color($var);
+    @include solid-hover-color($var, $hover-var);
+    @include brutalism.brutalism-palette-x {
         box-shadow: var(--neo-main-shadow);
     }
     &:hover,
     &:active,
     &:focus {
         background-color: var(#{$hover-var});
-        @include contrast-color($hover-var);
+        @include utils.contrast-color($hover-var);
     }
 }
 @function -button-text-color($color) {
@@ -62,7 +65,7 @@
     @include button-common;
     background-color: oklch(from currentColor l c h / 0.08);
     color: $color;
-    @include brutalism-palette-x {
+    @include brutalism.brutalism-palette-x {
         box-shadow: var(--neo-main-shadow);
     }
     &:hover,
@@ -120,7 +123,7 @@
     color: var(--b3-theme-on-surface);
     outline: 1px solid var(--b3-border-color-trans);
     outline-offset: -1px;
-    @include brutalism-palette-x {
+    @include brutalism.brutalism-palette-x {
         box-shadow: var(--neo-main-shadow);
         outline: none;
     }
@@ -129,7 +132,7 @@
     &:focus {
         background-color: var(#{$var});
         outline-color: var(#{$var});
-        @include contrast-color($var);
+        @include utils.contrast-color($var);
     }
 }
 @mixin button-toggle {
@@ -139,7 +142,7 @@
     }
 }
 @mixin chip-removable {
-    transition: var(--b3-transition), padding $close-reveal-motion;
+    transition: var(--b3-transition), padding utils.$close-reveal-motion;
     $offset: 16px;
     padding: 4px 14px;
     .b3-chip__close {
@@ -147,7 +150,7 @@
         margin-right: -$offset;
         margin-left: 0;
         padding-right: 0;
-        transition: var(--b3-transition), margin-right $close-reveal-motion;
+        transition: var(--b3-transition), margin-right utils.$close-reveal-motion;
         &:hover {
             background-color: transparent;
             color: var(--b3-theme-error);
@@ -162,13 +165,13 @@
     }
 }
 @mixin chip-tag {
-    @include superellipse-use($capsule);
+    @include utils.superellipse-use(utils.$capsule);
     background-color: oklch(from currentColor l c h / 0.12);
     color: var(--b3-theme-accent);
     outline: 0.5px solid oklch(from currentColor l c h / 0.25);
     outline-offset: -0.5px;
     &::before {
-        @include tag-icon;
+        @include utils.tag-icon;
     }
     &:hover {
         background-color: oklch(from currentColor l c h / 0.18);
@@ -177,7 +180,7 @@
 }
 // chip
 .b3-chip {
-    @include superellipse-use($radius-chip);
+    @include utils.superellipse-use(utils.$radius-chip);
     color: var(--b3-theme-on-surface);
     background-color: oklch(from currentColor l c h / 0.08);
     transition: var(--b3-transition);
@@ -201,14 +204,14 @@
     &.b3-chip--primary,
     &.b3-chip--current {
         background-color: var(--neo-button-primary);
-        @include contrast-color(--neo-button-primary);
+        @include utils.contrast-color(--neo-button-primary);
         .b3-chip__close {
-            @include contrast-color(--neo-button-primary);
+            @include utils.contrast-color(--neo-button-primary);
         }
         /*&.history__compare-filter {
             & > span {
                 outline: 1px solid;
-                @include contrast-color(--neo-button-primary, outline-color, 0.8);
+                @include utils.contrast-color(--neo-button-primary, outline-color, 0.8);
             }
         } 低效选择器导致性能降低*/
     }
@@ -225,14 +228,14 @@
         }
     }
     .b3-chip__close {
-        @include icon;
+        @include utils.icon;
         &:hover {
             color: var(--b3-theme-error);
         }
     }
 }
 .startup-error__button:not(.startup-error__button--outline) {
-    @include contrast-color(--b3-button-background);
+    @include utils.contrast-color(--b3-button-background);
 }
 // 通用
 .b3-button {
@@ -263,7 +266,7 @@
     outline: 1px solid var(--b3-border-color-trans) !important;
     & > span {
         height: inherit;
-        @include superellipse-use($radius-item 0 0 $radius-item);
+        @include utils.superellipse-use(utils.$radius-item 0 0 utils.$radius-item);
         background-color: var(--b3-theme-accent);
     }
 }

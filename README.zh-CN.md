@@ -5,6 +5,7 @@
 ## 更新日志
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
 ### <span style="font-family: neo;">1.8.12</span>
+- 全面适配思维导图样式
 - 修复侧栏标签页缩进异常的问题
 - 优化部分纹理效果
 - 超级融合支持配置题头图效果

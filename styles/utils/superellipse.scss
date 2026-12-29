@@ -1,6 +1,6 @@
 // reference: https://github.com/mustakshif/Asri
 @use "sass:list";
-@use "variables/radius" as *;
+@use "variables/radius";
 $k: 1.4;
 @mixin _border-radius($value, $important: false) {
     @if $important {
@@ -10,7 +10,7 @@ $k: 1.4;
     }
 }
 @mixin superellipse($r: (), $important: false) {
-    @if $r == $capsule or $r == $circle {
+    @if $r == radius.$capsule or $r == radius.$circle {
         @include _border-radius($r, $important);
         @if $important {
             corner-shape: unset !important;
@@ -31,7 +31,7 @@ $k: 1.4;
     }
 }
 @mixin superellipse-use($r: (), $important: false) {
-    @if $r == $capsule or $r == $circle {
+    @if $r == radius.$capsule or $r == radius.$circle {
         @include superellipse($r, $important);
     } @else {
         $out-mul: ();

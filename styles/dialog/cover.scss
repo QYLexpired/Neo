@@ -1,12 +1,12 @@
-@use "../utils" as *;
-@use "../component" as *;
+@use "../utils";
+@use "../component";
 .b3-cover {
     gap: 8px;
 }
 .b3-cover__cards {
     padding-top: 0; 
     .b3-card {
-        @include superellipse-use($radius-card);
+        @include utils.superellipse-use(utils.$radius-card);
         img {
             transition: 0.3s;
         }
@@ -22,7 +22,7 @@
 .b3-cover__tabs {
     padding: 0 16px;
     .b3-chip {
-        @include button-transparent;
+        @include component.button-transparent;
         padding: 0 8px;
         font-weight: bold;
         &.b3-chip--current {

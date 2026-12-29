@@ -1,12 +1,12 @@
-@use "../utils" as *;
+@use "../utils";
 .sy__backlink {
     .backlinkTypeFold,
     .backlinkList__source {
-        @include icon;
+        @include utils.icon;
     }
     > .backlinkList > .b3-list > .backlinkList__item > .b3-list-item > .counter,
     > .backlinkMList > .b3-list > .backlinkList__item > .b3-list-item > .counter {
-        @include icon;
+        @include utils.icon;
         font-weight: normal;
     }
     .protyle-wysiwyg {

@@ -1,9 +1,9 @@
-@use "../utils" as *;
-@use "menu" as *;
+@use "../utils";
+@use "menu";
 .protyle-toolbar {
-    @include menu-container-common-simple(toolbar);
+    @include menu.menu-container-common-simple(toolbar);
     box-shadow: var(--neo-main-shadow);
-    @include superellipse-use($capsule);
+    @include utils.superellipse-use(utils.$capsule);
     padding: 6px;
     animation: neo-toolbar-entrance 0.45s var(--neo-ease-spring-2);
     transform-origin: 50% 150%;
@@ -27,13 +27,13 @@
     }
 }
 .protyle-toolbar__item {
-    @include icon;
+    @include utils.icon;
     padding: 4px;
     margin: 0 2px;
     font-size: 14px;
     height: 24px;
     &--current {
-        @include icon-accent;
+        @include utils.icon-accent;
     }
     &:hover,
     &:hover:not(:disabled) {

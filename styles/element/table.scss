@@ -1,9 +1,9 @@
-@use "../utils" as *;
-@use "../tooltip" as *;
+@use "../utils";
+@use "../tooltip";
 $table-border-color: oklch(from currentColor l c h / 0.2);
 @mixin table-frame {
     border: 1px solid $table-border-color;
-    @include superellipse-use($radius-block);
+    @include utils.superellipse-use(utils.$radius-block);
 }
 %neo-table,
 .b3-typography table,
@@ -81,7 +81,7 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
 .protyle-table-control__add--both {
     border: unset;
     box-shadow: none;
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
     background-color: transparent;
     background-image: unset;
     &:hover {
@@ -96,19 +96,19 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
     }
 }
 .protyle-table-control__size {
-    @include tooltip-common;
+    @include tooltip.tooltip-common;
     animation: neo-tooltip-entrance 0.6s var(--neo-ease-spring-3);
 }
 // 控制
 .protyle-table-control__handle {
     &::before {
         background-color: var(--b3-theme-on-surface);
-        @include superellipse-use($radius-item);
+        @include utils.superellipse-use(utils.$radius-item);
     }
     svg {
         background-color: var(--b3-menu-background);
-        @include frostedglass-tooltip;
-        @include superellipse-use($radius-item);
+        @include utils.frostedglass-tooltip;
+        @include utils.superellipse-use(utils.$radius-item);
         box-shadow: none;
         color: var(--b3-theme-on-surface);
         outline: 0.5px solid oklch(from currentColor l c h / 0.25);

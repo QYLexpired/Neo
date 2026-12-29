@@ -1,3 +1,9 @@
+@use "../utils/variables";
+@mixin drag-line {
+    height: variables.$drag-line-height;
+    border-radius: 0;
+    background-color: var(--b3-theme-secondary);
+}
 // 拖拽选区
 .protyle-select,
 .protyle-table-control__selection,
@@ -56,7 +62,14 @@
         }
     }
     &.dragover__left,
-    &.dragover__right,
+    &.dragover__right {
+        &::before {
+            display: none;
+        }
+        &::after {
+            background-color: var(--b3-theme-secondary);
+        }
+    }
     &.dragover__top,
     &.dragover__bottom,
     &.dragover__top--sibling,
@@ -67,8 +80,19 @@
             display: none;
         }
         &::after {
-            background-color: var(--b3-theme-secondary);
+            @include drag-line;
         }
+    }
+}
+.table__cell-rich [data-node-id],
+.table__cell-rich [data-table-cell-node] {
+    &.dragover__top::after,
+    &.dragover__bottom::after,
+    &.dragover__top--sibling::after,
+    &.dragover__bottom--sibling::after,
+    &.dragover__top--child::after,
+    &.dragover__bottom--child::after {
+        @include drag-line;
     }
 }
 .b3-list--background .file-tree__row.dragover__top::before,
@@ -91,15 +115,20 @@
     position: absolute;
 }
 .av__panel .b3-menu__item,
+.av__panel .b3-menu .av__conditional-rule,
 .b3-menu[data-name="av-new-item-template"] [data-template-id],
 .av__relation-panel .av__relation-table-row {
     &.dragover__top::after,
     &.dragover__bottom::after {
-        background-color: var(--b3-theme-secondary);
+        @include drag-line;
     }
 }
 .protyle-table-control__drop {
     background-color: var(--b3-theme-secondary);
+}
+.protyle-table-control__drop--row {
+    height: variables.$drag-line-height !important;
+    border-radius: 0;
 }
 // 富文本跨单元格拖拽
 .protyle-wysiwyg [data-type="NodeTable"] {
@@ -107,26 +136,29 @@
     td.dragover__bottom::before,
     th.dragover__top::before,
     th.dragover__bottom::before {
-        background-color: var(--b3-theme-secondary);
+        @include drag-line;
     }
 }
 .config-ai-provider__model--drop-before,
 .config-entry-visibility__row--drop-before {
-    box-shadow: inset 0 3px 0 var(--b3-theme-secondary);
+    box-shadow: inset 0 variables.$drag-line-height 0 var(--b3-theme-secondary);
 }
 .config-ai-provider__model--drop-after,
 .config-entry-visibility__row--drop-after {
-    box-shadow: inset 0 -3px 0 var(--b3-theme-secondary);
+    box-shadow: inset 0 (-(variables.$drag-line-height)) 0 var(--b3-theme-secondary);
+}
+.mindmap-view__node[data-mindmap-drop] {
+    box-shadow: none !important;
 }
 .mindmap-view__node[data-mindmap-drop=before]::before,
 .mindmap-view__node[data-mindmap-drop=after]::after {
-    background-color: var(--b3-theme-secondary);
+    @include drag-line;
 }
 .mindmap-view__node[data-mindmap-drop=child] {
+    --mindmap-node-text-color: var(--b3-theme-on-background) !important;
+    color: var(--mindmap-node-text-color) !important;
     outline: 2px solid var(--b3-theme-secondary);
-    outline-offset: -2px;
     background-color: transparent !important;
-    box-shadow: none !important;
 }
 // Dock 与顶栏排序预览
 #dockMoveItem,

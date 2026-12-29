@@ -1,12 +1,12 @@
-@use "../utils" as *;
+@use "../utils";
 @mixin floating-title {
     color: var(--b3-theme-on-surface);
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
     background-color: var(--b3-menu-background);
-    @include frostedglass($blur: t, $color: menu);
+    @include utils.frostedglass($blur: t, $color: menu);
     outline: 0.5px solid var(--b3-border-color-trans);
     outline-offset: -0.5px;
-    @include root-state(".neo-frostedglass-luminous-on") {
-        @include frostedglass-luminous(tooltip);
+    @include utils.root-state(".neo-frostedglass-luminous-on") {
+        @include utils.frostedglass-luminous(tooltip);
     }
 }

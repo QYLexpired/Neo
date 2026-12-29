@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 #menu {
     .mobile-main-menu__search {
         background-color: transparent;
@@ -11,12 +11,12 @@
     corner-shape: unset;
     box-shadow: unset;
     [data-frontend$="mobile"] &:not(.b3-menu--sheet) {
-        @include root-state(".neo-frostedglass-scope-global") {
+        @include utils.root-state(".neo-frostedglass-scope-global") {
             background-color: transparent;
         }
         &::before {
-            @include frostedglass-menu($scope: global);
-            @include root-state(".neo-frostedglass-scope-global") {
+            @include utils.frostedglass-menu($scope: global);
+            @include utils.root-state(".neo-frostedglass-scope-global") {
                 border-radius: 0;
                 corner-shape: unset;
                 box-shadow: unset;
@@ -33,7 +33,7 @@
         margin: 0;
     }
     .b3-menu__item {
-        @include superellipse-use($radius-item, $important: true);
+        @include utils.superellipse-use(utils.$radius-item, $important: true);
         background-color: transparent;
         border: unset;
     }
@@ -51,7 +51,7 @@
 .b3-menu__group-items {
     background-color: oklch(from var(--b3-theme-surface) l c h / 0.7);
     padding: 10px 0;
-    @include superellipse-use($radius-card);
+    @include utils.superellipse-use(utils.$radius-card);
     & .b3-menu__item {
         background-color: transparent;
         border: none !important;

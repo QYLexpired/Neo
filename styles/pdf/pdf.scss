@@ -1,15 +1,15 @@
-@use "../utils" as *;
-@use "../component" as *;
-@use "../dialog" as *;
+@use "../utils";
+@use "../component";
+@use "../dialog";
 .pdf__outer .findbar {
     .b3-button--outline {
-        @include button-outline;
+        @include component.button-outline;
     }
     .b3-button:not(.b3-button--outline) {
-        @include button-solid(primary);
+        @include component.button-solid(primary);
     }
     #findResultsCount, #findMsg {
-        @include button-transparent;
+        @include component.button-transparent;
     }
 }
 #sidebarContainer { 
@@ -17,13 +17,13 @@
 }
 #outlineView .treeItem {
     .treeItemToggler {
-        @include icon;
+        @include utils.icon;
         &:hover ~ .treeItems {
             background-color: transparent;
         }
     }
     > a {
-        @include superellipse-use($radius-item);
+        @include utils.superellipse-use(utils.$radius-item);
         transition: var(--b3-transition);
     }
     > .treeItemToggler:hover + a,
@@ -37,7 +37,7 @@
     }
 }
 #thumbnailView .thumbnail {
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
     transition: var(--b3-transition);
     &:hover {
         border-color: transparent;
@@ -70,7 +70,7 @@
     .toolbarButton {
         transition: var(--b3-transition);
         background-color: transparent !important;
-        @include icon;
+        @include utils.icon;
         &.toggled {
             color: var(--b3-theme-accent);
             svg {
@@ -86,7 +86,7 @@
     }
 }
 #dialogContainer > .dialog {
-    @include dialog-container-common;
+    @include dialog.dialog-container-common;
     padding: 12px 24px;
     .separator {
         background-color: var(--b3-border-color-trans);
@@ -131,7 +131,7 @@
     border: none;
     box-shadow: inset 0 0 0 1px var(--_pdf-resize-light),
         0 0 0 1px var(--_pdf-resize-dark);
-    @include superellipse-use($circle);
+    @include utils.superellipse-use(utils.$circle);
     transform: none;
     transition: scale 0.6s var(--neo-ease-spring-3);
     &:hover {

@@ -1,5 +1,5 @@
-@use "../utils" as *;
-@use "../component" as *;
+@use "../utils";
+@use "../component";
 .protyle-breadcrumb {
     background-color: transparent;
     & > .protyle-breadcrumb__actions {
@@ -7,7 +7,7 @@
     }
 }
 .protyle-breadcrumb__bar {
-    @include overflow-fade-mask($fade-mask-m, "left right");
+    @include utils.overflow-fade-mask(utils.$fade-mask-m, "left right");
     scrollbar-width: none;
     flex: unset !important;
     & + .protyle-breadcrumb__space {
@@ -73,7 +73,7 @@ svg.protyle-breadcrumb__arrow {
     margin: 2px;
     height: auto;
     color: var(--b3-theme-on-surface);
-    @include icon;
+    @include utils.icon;
     &:hover:not(.protyle-breadcrumb__item--active) {
         background-color: transparent;
     }
@@ -81,23 +81,23 @@ svg.protyle-breadcrumb__arrow {
         height: 15.5px;
         width: 15.5px;
         padding: 2px;
-        @include superellipse-use($radius-item);
+        @include utils.superellipse-use(utils.$radius-item);
     }
     &--active {
         background-color: transparent;
         svg {
-            @include icon-accent;
+            @include utils.icon-accent;
             color: var(--b3-theme-accent);
         }
         &:hover {
             svg {
-                @include icon-accent;
+                @include utils.icon-accent;
                 color: var(--b3-theme-accent);
             }            
         }
         &:first-child {
             svg {
-                @include icon;
+                @include utils.icon;
             }
             &:hover {
                 svg {
@@ -110,7 +110,7 @@ svg.protyle-breadcrumb__arrow {
 .protyle-breadcrumb__icon {
     transition: var(--b3-transition);
     width: max-content;
-    @include button-translucent(accent);
+    @include component.button-translucent(accent);
     font-size: 12px;
     padding: 4px 8px;
     line-height: 16px;
@@ -122,5 +122,5 @@ svg.protyle-breadcrumb__arrow {
     background-color: oklch(from currentColor l c h / 0.12);
 }
 .block__icon[data-subtype="unlock"] {
-    @include icon-accent($important: true);
+    @include utils.icon-accent($important: true);
 }

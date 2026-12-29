@@ -1,8 +1,8 @@
-@use "../utils" as *;
+@use "../utils";
 .b3-list-item__action,
 .b3-list-item .counter,
 .b3-list-item__toggle {
-    @include icon;
+    @include utils.icon;
 }
 .dockPanel {
     & > .block__icons ~ .fn__flex-1 {
@@ -11,7 +11,7 @@
     .block__logo {
         color: var(--b3-theme-on-surface);
         scrollbar-width: none;
-        @include overflow-fade-mask($fade-mask-m, "left right");
+        @include utils.overflow-fade-mask(utils.$fade-mask-m, "left right");
     }
 }
 .dockPanel.fullscreen > .block__icons {
@@ -49,7 +49,7 @@
 }
 .file-tree__pins .b3-list-item,
 .sy__file > .b3-list .b3-list-item {
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
 }
 .sy__file:not(.sy__file--disablehover) > .b3-list .b3-list-item:hover:not(.b3-list-item--focus, .dragover, .dragover__current, .dragover__top, .dragover__bottom) {
     background-color: var(--b3-list-hover);

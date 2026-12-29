@@ -1,8 +1,8 @@
-@use "../utils" as *;
+@use "../utils";
 #sidebar,
 #sidebarRight {
     background-color: var(--b3-theme-background);
-    @include frostedglass-menu($scope: global);
+    @include utils.frostedglass-menu($scope: global);
     .toolbar--dark {
         background-color: transparent;
     }

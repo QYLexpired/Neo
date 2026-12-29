@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 .b3-snackbar__content span[data-type~=code],
 .b3-snackbar__content code:not(.hljs, pre code),
 .tooltip span[data-type~=code],
@@ -18,5 +18,5 @@
     outline: .5px solid oklch(from currentColor l c h / 0.12);
     outline-offset: -0.5px;
     padding: 2px 4px;
-    @include superellipse-use($radius-chip);
+    @include utils.superellipse-use(utils.$radius-chip);
 }

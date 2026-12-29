@@ -1,5 +1,5 @@
-@use "../utils" as *;
-@use "../component" as *;
+@use "../utils";
+@use "../component";
 :root {
     --_emoji-transiton: 0.65s var(--neo-ease-spring-4);
 }
@@ -13,8 +13,8 @@
         border-bottom: unset;
     }
     .emojis__type {
-        @include icon;
-        @include superellipse-use($radius-item);
+        @include utils.icon;
+        @include utils.superellipse-use(utils.$radius-item);
         transition: var(--_emoji-transiton);
         &:hover,
         &.emojis__type--current {
@@ -25,8 +25,8 @@
         }
     }
     .emojis__item {
-        @include icon;
-        @include superellipse-use($radius-item);
+        @include utils.icon;
+        @include utils.superellipse-use(utils.$radius-item);
         color: unset;
         transition: var(--_emoji-transiton);
         &:hover {
@@ -50,7 +50,7 @@
 .emojis__title {
     max-width: fit-content;
     padding: 4px 12px !important;
-    @include floating-title;
+    @include component.floating-title;
 }
 .emojis__types {
     padding: 8px 8px 0 8px;
@@ -60,7 +60,7 @@
     justify-content: center;
 }
 .emojis__link-upload {
-    @include button-transparent-hover-translucent;
+    @include component.button-transparent-hover-translucent;
     height: auto;
     display: inline-flex;
     margin: 0 auto;
@@ -75,7 +75,7 @@
 }
 .emojis__link-sample {
     border: unset;
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
 }
 .emojis .emoji__dynamic-item {
     &:hover {

@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 .agent-chat__messages {
     padding: 24px;
     // 导致闪退 @include overflow-fade-mask($fade-mask-m, "top bottom");
@@ -8,7 +8,7 @@
     background-color: var(--b3-list-hover);
     border: unset;
     transition: var(--b3-transition);
-    @include superellipse-use($radius-item);
+    @include utils.superellipse-use(utils.$radius-item);
     &:hover {
         background-color: var(--b3-list-active);
         border: unset;        

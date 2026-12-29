@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 $link-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>');
 $link-asset-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="6" height="18.5" rx="1.5"/><path d="M8 4.5A1.5 1.5 0 0 1 9.5 3h3A1.5 1.5 0 0 1 14 4.5V20a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 8 20"/><rect x="14" y="3.5" width="5" height="18.5" rx="1.5" transform="rotate(-10 14 3.5)"/></svg>');
 $link-siyuan-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.75 3.4 12 7.65v11.5l-4.25-4.25ZM16.25 3.4 22 9.15v11.5l-5.75-5.75Z" fill="black" stroke="none"/><path d="M2 9.15 7.75 3.4 12 7.65 16.25 3.4 22 9.15v11.5l-5.75-5.75L12 19.15l-4.25-4.25L2 20.65Z"/><path d="M7.75 3.4v11.5M12 7.65v11.5M16.25 3.4v11.5"/></svg>');
@@ -42,14 +42,14 @@ $link-local-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg
     background-image: unset;
     padding: 0 0.2em;
     margin: 0 0.1em;
-    @include superellipse-use($radius-chip);
+    @include utils.superellipse-use(utils.$radius-chip);
     background-color: oklch(from currentColor l c h / 0.075);
     -webkit-box-decoration-break: slice;
     box-decoration-break: slice;
     &:hover {
         color: inherit;
         text-decoration: none;
-        @include superellipse-use($radius-chip);
+        @include utils.superellipse-use(utils.$radius-chip);
         background-color: oklch(from currentColor l c h / 0.125);
     }
     @if $mask != null {

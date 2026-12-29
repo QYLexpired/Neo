@@ -1,6 +1,6 @@
-@use "../utils" as *;
-@use "../component" as *;
-@use "../tooltip/tooltip" as tooltip;
+@use "../utils";
+@use "../component";
+@use "../tooltip/tooltip";
 .protyle {
     background-color: transparent;
 }
@@ -90,7 +90,7 @@
 }
 .fullscreen {
     background-color: var(--b3-theme-background);
-    @include frostedglass($blur: l, $color: background, $scope: global);
+    @include utils.frostedglass($blur: l, $color: background, $scope: global);
 }
 .protyle-icons,
 .av__gallery-actions,
@@ -98,13 +98,15 @@
     padding: 0 4px;
     max-width: max-content;
     transition: var(--b3-transition);
-    @include superellipse-use($capsule);
+    @include utils.superellipse-use(utils.$capsule);
     box-shadow: var(--neo-main-shadow);
-    mix-blend-mode: luminosity;
+    .neo-frostedglass & {
+        mix-blend-mode: luminosity;
+    }
     background-color: var(--b3-theme-background);
-    @include frostedglass-tooltip;
+    @include utils.frostedglass-tooltip;
     .neo-frostedglass-luminous-on & {
-        @include frostedglass-luminous(toolbar);
+        @include utils.frostedglass-luminous(toolbar);
     }
     & > .protyle-icon:only-child:not(.protyle-icon--text) {
         margin: 0 -4px;
@@ -166,14 +168,14 @@
         opacity: 0;
         transition: var(--b3-transition);
         pointer-events: none;
-        @include superellipse-use($capsule);
+        @include utils.superellipse-use(utils.$capsule);
     }
     &::before {
         content: "";
         z-index: -1;
         background-color: var(--b3-theme-background);
         box-shadow: var(--neo-main-shadow);
-        @include frostedglass-tooltip;
+        @include utils.frostedglass-tooltip;
     }
     .neo-frostedglass-luminous-on & {
         --neo-main-shadow: var(--_frostedglass-luminous-tooltip-shadow);
@@ -231,7 +233,7 @@
 .protyle-preview__action {
     background-color: transparent;
     button {
-        @include button-transparent;
+        @include component.button-transparent;
         &.protyle-preview__action--current {
             background-color: transparent;
             color: var(--b3-theme-accent);
@@ -332,7 +334,7 @@
 }
 .protyle-scroll__up,
 .protyle-scroll__down {
-    @include icon;
+    @include utils.icon;
 }
 .protyle-wysiwyg--select::after,
 .protyle-wysiwyg--select-mode::after,

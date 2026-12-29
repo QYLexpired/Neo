@@ -1,8 +1,8 @@
-@use "../utils" as *;
-@use "../component/input" as *;
+@use "../utils";
+@use "../component/input";
 $focus-gap: 2px;
 :focus-visible {
-    outline-width: $input-outline-width !important;
+    outline-width: utils.$input-outline-width !important;
     outline-color: var(--neo-focus-color) !important;
 }
 button:focus-visible,
@@ -12,12 +12,39 @@ input[type="reset"]:focus-visible,
 input[type="image"]:focus-visible,
 [role="button"]:focus-visible,
 .b3-switch:focus-visible,
-.b3-slider:focus-visible,
-.mindmap-view__node:focus-visible {
-    outline: $input-outline-width solid var(--neo-focus-color) !important;
+.b3-slider:focus-visible {
+    outline: utils.$input-outline-width solid var(--neo-focus-color) !important;
     outline-offset: $focus-gap !important;
 }
+.mindmap-view__node:focus-visible:not(.mindmap-view__node--editing) {
+    outline: 2px solid var(--_mindmap-border-color-selected) !important;
+    outline-offset: -1px !important;
+    box-shadow: none;
+}
+.mindmap-view__node--virtual:focus-visible:not(.mindmap-view__node--relation):not(.mindmap-view__node--drag-ready):not([data-mindmap-drop]) {
+    outline: none !important;
+}
+.mindmap-view__node--relation:focus-visible:not([data-mindmap-drop]),
+.mindmap-view__node--drag-ready:focus-visible:not([data-mindmap-drop]) {
+    outline-color: var(--b3-theme-accent) !important;
+}
+.mindmap-view__node[data-mindmap-drop=child]:focus-visible {
+    outline: 2px solid var(--b3-theme-secondary) !important;
+    outline-offset: -1px !important;
+}
+button.mindmap-view__relation:focus-visible {
+    outline: none !important;
+    text-decoration: underline;
+}
+button.mindmap-view__route-handle:focus-visible {
+    outline: none !important;
+    &[data-endpoint=to]::before {
+        outline: 1.5px solid var(--_mindmap-handle-color);
+        outline-offset: $focus-gap;
+    }
+}
 .block__icon:focus-visible,
+.mindmap-view__zoom:focus-visible,
 .toolbar__item:focus-visible,
 .toolbar__button:focus-visible,
 .protyle-toolbar__item:focus-visible,
@@ -27,14 +54,14 @@ input[type="image"]:focus-visible,
 .b3-chip__close:focus-visible,
 .config-bazaar__rating-action:focus-visible,
 .neo-menu-item-second-icon:focus-visible {
-    outline: $input-outline-width solid var(--neo-focus-color) !important;
+    outline: utils.$input-outline-width solid var(--neo-focus-color) !important;
     outline-offset: 0 !important;
 }
 .b3-button:focus-visible,
 .config-account__profile-avatar:focus-visible,
 .av__chart-settings .av__chart-setting:focus-visible,
 .card__stats-range-row > [data-type="statisticsApply"]:focus-visible {
-    outline: $input-outline-width solid var(--neo-focus-color) !important;
+    outline: utils.$input-outline-width solid var(--neo-focus-color) !important;
     outline-offset: $focus-gap !important;
 }
 button.protyle-breadcrumb__toggle:focus-visible {
@@ -44,12 +71,12 @@ button.protyle-breadcrumb__toggle:focus-visible {
     outline: none;
 }
 .mindmap-view__level-control:focus-within {
-    outline: $input-outline-width solid var(--neo-focus-color);
+    outline: utils.$input-outline-width solid var(--neo-focus-color);
 }
 .b3-list-item:focus-visible,
 .b3-menu__item:focus-visible,
 .card__v2-review-picker button.b3-list-item:focus-visible {
-    outline-offset: -$input-outline-width !important;
+    outline-offset: -(utils.$input-outline-width) !important;
 }
 .card__v2-review-picker button.b3-list-item:focus-visible {
     box-shadow: none;
@@ -61,12 +88,12 @@ body.body--windows .b3-select option:focus-visible,
 body.body--linux .b3-select option:focus-visible,
 .av[data-av-type="calendar"] .av__calendar-undated-item:focus-visible,
 #commonMenu .av__calendar-undated-item:focus-visible {
-    @include input-outline-active(-2px);
+    @include input.input-outline-active(-2px);
 }
 .search__list:focus-visible {
     box-shadow: none;
     .b3-list-item--focus:not(.b3-list-item--split),
     .b3-list-item--split.b3-list-item--focus > .b3-list-item__summary {
-        @include input-outline-active;
+        @include input.input-outline-active;
     }
 }

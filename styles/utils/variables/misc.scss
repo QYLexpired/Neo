@@ -1,4 +1,5 @@
 $input-outline-width: 2px;
+$drag-line-height: 3px;
 :root {
     --neo-topbar-fusion-height: var(--b3-window-controls-top-height, var(--b3-ui-panel-height, 42px));
     --neo-topbar-height: max(var(--b3-ui-toolbar-height, 32px), var(--b3-window-controls-height, 0px));

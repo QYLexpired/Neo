@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 .protyle-wysiwyg [data-node-id].render-node[data-type=NodeBlockQueryEmbed],
 .protyle-wysiwyg [data-table-cell-node].render-node[data-type=NodeBlockQueryEmbed],
 .table__cell-rich [data-node-id].render-node[data-type=NodeBlockQueryEmbed],
@@ -9,7 +9,7 @@
     background-color: transparent;
     padding: var(--_card-block-padding);
     box-shadow: var(--neo-main-shadow);
-    @include superellipse-use($radius-block);
+    @include utils.superellipse-use(utils.$radius-block);
     .protyle-wysiwyg__embed {
         border-color: var(--b3-border-color-trans);
     }

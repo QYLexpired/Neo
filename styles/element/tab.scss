@@ -1,8 +1,8 @@
-@use "../utils" as *;
-@use "../component" as *;
-@use "../tab/appearance" as *;
+@use "../utils";
+@use "../component";
+@use "../tab/appearance";
 @mixin tab-item-surface {
-    @include superellipse-use($radius-block);
+    @include utils.superellipse-use(utils.$radius-block);
     background-color: oklch(from var(--b3-theme-on-background) l c h / 0.05);
     padding: var(--_card-block-padding);
 }
@@ -16,7 +16,7 @@
     & > .tabs-header {
         border-radius: 0;
         scrollbar-width: none;
-        @include overflow-fade-mask($fade-mask-m, "left right");
+        @include utils.overflow-fade-mask(utils.$fade-mask-m, "left right");
         padding: 0;
         min-height: var(--_tab-bar-min-height);
         border: unset;
@@ -33,7 +33,7 @@
                         margin-bottom: 6px;
                         .tabs-list {
                             scrollbar-width: none;
-                            @include overflow-fade-mask($fade-mask-m, "left right");
+                            @include utils.overflow-fade-mask(utils.$fade-mask-m, "left right");
                         }
                     }
                 }
@@ -59,7 +59,7 @@
         }
     }
     .tabs-tab {
-        @include superellipse-use($radius-item);
+        @include utils.superellipse-use(utils.$radius-item);
         margin: var(--_tab-item-margin);
         background-color: transparent;
         min-height: var(--_tab-item-height);
@@ -104,7 +104,7 @@
             margin-right: 6px;
         }
         &[aria-selected=true] {
-            @include tab-selected;
+            @include appearance.tab-selected;
             &::before {
                 opacity: 0;
             }
@@ -113,12 +113,12 @@
             }
         }
         &::before {
-            @include tab-divider;
+            @include appearance.tab-divider;
         }
     }
     .tabs-attributes,
     .tabs-control {
-        @include icon;
+        @include utils.icon;
     }
     .tabs-control {
         margin: var(--_tab-item-margin);
@@ -143,8 +143,8 @@
         @include tab-item-surface;
     }
     .tabs-title-editor {
-        @include input-common;
-        min-height: min($input-height, var(--_tab-item-height));
+        @include component.input-common;
+        min-height: min(component.$input-height, var(--_tab-item-height));
         background-color: var(--b3-theme-background) !important;
         clip-path: unset !important; //覆盖内联
         [neo-focusblock]::before {
@@ -159,7 +159,7 @@
 .protyle-wysiwyg > .tab-item > .tab-item-info {
     border-bottom: unset;
     .tab-item-title {
-        @include superellipse-use($radius-item);
+        @include utils.superellipse-use(utils.$radius-item);
         font-size: 1em;
         padding: 2px 12px;
         box-shadow: var(--neo-main-shadow);
@@ -168,7 +168,7 @@
 // 未初始化的页签块
 .protyle-wysiwyg .tabs[data-node-id]:not([data-tabs-ready=true]),
 .b3-typography .tabs[data-node-id]:not([data-tabs-ready=true]) {
-    @include superellipse-use($radius-block);
+    @include utils.superellipse-use(utils.$radius-block);
     border: 1px solid var(--b3-border-color-trans);
     padding: var(--_card-block-padding);
     & > .tab-item {

@@ -1,13 +1,12 @@
-@use "../utils" as *;
-@use "../menu/menu" as *;
-@use "../component" as *;
+@use "../menu/menu";
+@use "../component";
 .ai-editor-panel {
-    @include menu-container-common;
+    @include menu.menu-container-common;
 }
 .ai-editor-panel__header {
     border-bottom: unset;
     .b3-button {
-        @include button-transparent;
+        @include component.button-transparent;
     }
 }
 .ai-editor-panel__actions {

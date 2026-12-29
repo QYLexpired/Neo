@@ -1,4 +1,4 @@
-@use "../component" as *;
+@use "../component";
 .custom-attr__avheader .block__logo {
     color: var(--b3-theme-on-background);
     opacity: 1;
@@ -7,7 +7,7 @@
     }
 }
 .custom-attr .b3-button[data-type=addColumn] {
-    @include button-transparent-hover-translucent;
+    @include component.button-transparent-hover-translucent;
     margin-left: 32px;
 }
 .custom-attr__avvalue,

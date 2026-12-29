@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 [data-frontend$="mobile"] body {
     --mobile-bottom-bar-offset: 0;
 }
@@ -7,16 +7,16 @@ html[data-frontend="mobile"] body.body--android::after {
     z-index: 2;
 }
 #mobileBottomBar {
-    @include superellipse-use($capsule);
+    @include utils.superellipse-use(utils.$capsule);
     justify-self: center;
     border: unset;
     box-shadow: var(--neo-main-shadow);
     background-color: var(--b3-menu-background);
-    @include frostedglass-menu;
+    @include utils.frostedglass-menu;
     .neo-frostedglass-luminous-on & {
-        @include frostedglass-luminous(toolbar);
+        @include utils.frostedglass-luminous(toolbar);
     }
 }
 .mobile-bottom-bar__item {
-    @include icon($important: true);
+    @include utils.icon($important: true);
 }

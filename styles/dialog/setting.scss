@@ -1,5 +1,5 @@
-@use "../utils" as *;
-@use "dialog" as *;
+@use "../utils";
+@use "dialog";
 .config__panel {
     background-color: transparent;
 }
@@ -27,7 +27,7 @@
 }
 .config__panel .config__side,
 .config__panel .b3-tab-bar {
-    @include superellipse-use($radius-card);
+    @include utils.superellipse-use(utils.$radius-card);
     margin: var(--_sidebar-gap);
     margin-right: 0;
     padding: var(--_sidebar-gap) 0;
@@ -40,7 +40,7 @@
         padding-block: 4px;
     }
     .b3-list-item {
-        @include superellipse-use($radius-item);
+        @include utils.superellipse-use(utils.$radius-item);
         line-height: var(--_config-nav-line-height, 26px);
         padding: 0 4px; // default
         margin: var(--_config-nav-margin-block, 4px) 8px;
@@ -85,7 +85,7 @@
     }
 }
 .config-group {
-    @include superellipse-use($radius-card);
+    @include utils.superellipse-use(utils.$radius-card);
     margin: var(--b3-ui-config-padding, 24px);
 }
 .config-items {
@@ -113,7 +113,7 @@
 }
 .config__view {
     $slide-distance: 64px;
-    @include dialog-container-common;
+    @include dialog.dialog-container-common;
     box-shadow: var(--b3-dialog-shadow-inset) !important;
     padding: unset;
     opacity: 0;
@@ -154,16 +154,16 @@
             left: 12px;
             top: 12px;
             box-shadow: var(--neo-main-shadow);
-            @include superellipse-use($circle);
+            @include utils.superellipse-use(utils.$circle);
             width: 32px;
             height: 32px;
             justify-content: center;
             z-index: 1;
             color: var(--b3-theme-on-surface);
             background-color: var(--b3-theme-background);
-            @include frostedglass-tooltip;
+            @include utils.frostedglass-tooltip;
             .neo-frostedglass-luminous-on & {
-                @include frostedglass-luminous(tooltip);
+                @include utils.frostedglass-luminous(tooltip);
             }
             @include back-button-motion;
             .block__logoicon {

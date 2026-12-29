@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 .layout__dockl,
 .layout__dockr,
 .layout__dockb {
@@ -12,7 +12,7 @@
             [data-type="wnd"] {
                 box-shadow: var(--neo-main-shadow);
                 background-color: var(--b3-theme-background);
-                @include frostedglass-dialog($scope: global);
+                @include utils.frostedglass-dialog($scope: global);
             }
         }
         & > .layout__resize.layout__resize--lr {

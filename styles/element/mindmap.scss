@@ -1,6 +1,25 @@
-@use "../utils" as *;
+@use "../utils";
+@use "../component/button";
+@use "../component/input";
 .mindmap-view {
-    @include superellipse-use($radius-block);
+    anchor-scope: --_mindmap-inspector;
+    @include utils.superellipse-use(utils.$radius-block);
+    --_mindmap-border-color: oklch(from var(--b3-theme-on-background) l c h / 0.2);
+    --_mindmap-border-color-hover: oklch(from var(--b3-theme-on-background) l c h / 0.4);
+    --_mindmap-border-color-selected: oklch(from var(--b3-theme-on-background) l c h / 0.6);
+    --b3-mindmap-relation-color: var(--b3-theme-accent);
+    --b3-mindmap-relation-hover-color: var(--b3-theme-accent);
+    --b3-mindmap-relation-selected-color: var(--b3-theme-accent);
+    @each $type in line, relation, summary {
+        --b3-mindmap-#{$type}-width: 1.5px;
+        --b3-mindmap-#{$type}-hover-width: 1.5px;
+        --b3-mindmap-#{$type}-selected-width: 1.5px;
+    }
+    @each $type in line, summary {
+        --b3-mindmap-#{$type}-color: var(--_mindmap-border-color);
+        --b3-mindmap-#{$type}-hover-color: var(--_mindmap-border-color-hover);
+        --b3-mindmap-#{$type}-selected-color: var(--_mindmap-border-color-selected);
+    }
     border: unset;
     box-shadow: var(--neo-main-shadow);
     background-color: transparent;
@@ -36,12 +55,152 @@
         }
     }
 }
+.mindmap-view__node {
+    --_mindmap-node-outline-color: var(--_mindmap-border-color-hover);
+    outline-offset: -1px;
+}
+.mindmap-view__node:not([data-mindmap-shape]),
+button.mindmap-view__relation {
+    @include utils.superellipse-use(utils.$radius-item);
+}
+button.mindmap-view__relation {
+    z-index: 2;
+    color: var(--b3-theme-accent);
+    background-color: var(--b3-menu-background);
+    box-shadow: var(--neo-main-shadow);
+    line-height: 16px;
+}
+.mindmap-view__node[data-mindmap-shape=rectangle],
+.mindmap-view__node[data-mindmap-shape=capsule] {
+    border: unset;
+    outline: 1.5px solid var(--mindmap-node-line-color, var(--_mindmap-border-color));
+    .export-img .mindmap-view & {
+        outline: 1.5px solid var(--mindmap-node-line-color, var(--_mindmap-border-color)) !important;
+    }
+}
+.mindmap-view__node[data-mindmap-shape=underline] {
+    border-bottom-color: transparent;
+    --_underline-offset: 4px;
+    &.mindmap-view__node--root {
+        --_underline-offset: 2px;
+    }
+    &:not([data-mindmap-drop=before])::before,
+    &[data-mindmap-drop=before]::after {
+        content: "";
+        position: absolute;
+        top: calc(100% + var(--_underline-offset));
+        left: 4px;
+        right: 0;
+        height: 1.5px;
+        translate: 0 -50%;
+        border-radius: utils.$capsule;
+        background-color: var(--mindmap-node-line-color, var(--_mindmap-border-color));
+        pointer-events: none;
+    }
+}
+.mindmap-view__node:hover:not(.mindmap-view__node--virtual):not(.mindmap-view__node--dragging):not(.mindmap-view__node--relation):not(.mindmap-view__node--drag-ready):not([data-mindmap-drop]),
+.mindmap-view__node--relation:not([data-mindmap-drop]),
+.mindmap-view__node--selected:not(.mindmap-view__node--virtual):not([data-mindmap-drop]),
+.mindmap-view__node--editing:not([data-mindmap-drop]) {
+    box-shadow: none;
+    outline: 2px solid var(--_mindmap-node-outline-color);
+}
+.mindmap-view__node--relation:not([data-mindmap-drop]),
+.mindmap-view__node--selected:not([data-mindmap-drop]),
+.mindmap-view__node--editing:not([data-mindmap-drop]) {
+    --_mindmap-node-outline-color: var(--_mindmap-border-color-selected);
+    transition: outline-color utils.$input-outline-duration var(--neo-ease-out-3);
+}
+.mindmap-view__node--relation:not([data-mindmap-drop]) {
+    --_mindmap-node-outline-color: var(--b3-theme-accent);
+    &:hover {
+        box-shadow: none !important;
+    }
+}
+.mindmap-view__node.mindmap-view__node--drag-ready:not([data-mindmap-drop]) {
+    outline: 2px solid var(--b3-theme-accent);
+    box-shadow: none !important;
+}
+.mindmap-view__node--selected:not([data-mindmap-drop]),
+.mindmap-view__node--editing:not([data-mindmap-drop]) {
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        corner-shape: inherit;
+        background-color: transparent;
+        @include input.input-focus;
+        opacity: 0;
+        transition: opacity utils.$input-outline-duration var(--neo-ease-out-3);
+    }
+}
+.mindmap-view__node--editing:not([data-mindmap-drop]) {
+    --_mindmap-node-outline-color: transparent;
+    &::after {
+        opacity: 1;
+        @starting-style {
+            opacity: 0;
+        }
+    }
+}
+.mindmap-view__node--root.mindmap-view__node--virtual {
+    @include button.solid-hover-color(--b3-base-fill, --_mindmap-root-hover);
+    --_mindmap-root-fill: var(--b3-base-fill);
+    @include utils.contrast-color(--_mindmap-root-fill);
+    background-color: var(--_mindmap-root-fill);
+    box-shadow: none;
+    transition: background-color var(--b3-transition), color var(--b3-transition), scale 0.65s var(--neo-ease-spring-4);
+    &:hover:not(.mindmap-view__node--editing):not(.mindmap-view__node--relation):not([data-mindmap-drop]),
+    &.mindmap-view__node--selected,
+    &:focus-visible {
+        --_mindmap-root-fill: var(--_mindmap-root-hover);
+        background-color: var(--_mindmap-root-fill);
+        box-shadow: none;
+    }
+    &.mindmap-view__node--selected:not(.mindmap-view__node--editing):not([data-mindmap-drop]),
+    &:focus-visible:not(.mindmap-view__node--editing):not([data-mindmap-drop]) {
+        scale: 1.12;
+    }
+    &.mindmap-view__node--editing {
+        background-color: transparent !important;
+        color: var(--b3-theme-on-background) !important;
+    }
+    &[data-mindmap-drop=child] {
+        transition: scale 0.65s var(--neo-ease-spring-4);
+    }
+    &.mindmap-view__node--untitled:not(.mindmap-view__node--editing) > .mindmap-view__content::before {
+        opacity: 1;
+    }
+}
+.mindmap-view__route-handle {
+    --_mindmap-handle-color: var(--b3-theme-accent);
+    &[data-endpoint=to] {
+        --_mindmap-handle-color: var(--b3-theme-secondary);
+    }
+    &::before {
+        width: 10px;
+        height: 10px;
+        border-radius: utils.$circle;
+        border: 2px solid var(--_mindmap-handle-color);
+        background-color: var(--b3-theme-background);
+    }
+    &[data-endpoint=to]::before,
+    &:hover::before,
+    &:focus-visible::before {
+        background-color: var(--_mindmap-handle-color);
+    }
+}
+.mindmap-view__viewport--route-invalid .mindmap-view__route-handle {
+    --_mindmap-handle-color: var(--b3-theme-error);
+}
 .mindmap-view__viewport {
     border-radius: inherit;
     corner-shape: inherit;
 }
 .mindmap-view__document-viewport-surface {
-    @include superellipse-use($radius-block);
+    @include utils.superellipse-use(utils.$radius-block);
     color: var(--b3-theme-on-background);
     border: unset;
     box-shadow: none;
@@ -54,14 +213,24 @@
     }
 }
 .mindmap-view__toolbar-group {
-    @include superellipse-use($radius-card);
-    background-color: oklch(from var(--b3-theme-background) l c h / 0.8);
+    @include utils.superellipse-use(utils.$radius-card);
+    background-color: var(--b3-theme-background);
+    .neo-frostedglass & {
+        background-color: oklch(from var(--b3-theme-background) l c h / 0.8);
+    }
+}
+.mindmap-view__zoom {
+    @include utils.icon;
+    min-width: 40px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 24px;
 }
 .mindmap-view__toolbar .block__icon[aria-pressed=true],
 .mindmap-view__toolbar .block__icon--active {
-    @include icon-accent($important: true);
+    @include utils.icon-accent($important: true);
     &[data-subtype="lock"] {
-        @include icon($important: true);
+        @include utils.icon($important: true);
     }
 }
 .mindmap-view__inspector,
@@ -70,26 +239,61 @@
 .mindmap-view__zoom-actions {
     scrollbar-width: none;
     background-color: var(--b3-menu-background);
-    @include frostedglass($blur: t, $color: menu);
+    @include utils.frostedglass($blur: t, $color: menu);
     border: unset;
     box-shadow: var(--neo-main-shadow);
-    @include superellipse-use($radius-card);
+    @include utils.superellipse-use(utils.$radius-card);
 }
+$inspector-slot: 34px;
+$inspector-padding: 12px;
 .mindmap-view__inspector {
-    @include superellipse-use($capsule);
-    width: calc(8 * 34px + 24px);
+    anchor-name: --_mindmap-inspector;
+    bottom: 12px;
+    @include utils.superellipse-use(utils.$capsule);
+    width: 8 * $inspector-slot + 2 * $inspector-padding;
+    &--node {
+        grid-template-columns: repeat(8, $inspector-slot);
+        scroll-padding-inline: $inspector-padding;
+        > .color__square[aria-expanded=true] svg,
+        > .color__square.block__icon--active svg {
+            color: var(--b3-theme-accent);
+        }
+    }
     &--relation {
         width: max-content;
         .mindmap-view__palette-row {
-            width: calc(6 * 34px);
+            width: 6 * $inspector-slot;
         }
+    }
+}
+.mindmap-view__inspector .color__square:disabled,
+.mindmap-view__inspector-popover .color__square:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    scale: none;
+}
+.mindmap-view__inspector-popover {
+    padding-inline: $inspector-padding;
+    .mindmap-view__palette-row {
+        grid-template-columns: repeat(var(--mindmap-palette-columns), minmax(0, 1fr));
+        grid-auto-flow: column;
+        grid-auto-columns: $inspector-slot;
+        .mindmap-view__palette {
+            grid-auto-columns: $inspector-slot;
+        }
+    }
+    .mindmap-view__node-width {
+        grid-template-columns: repeat(2, $inspector-slot) repeat(4, minmax(10px, 1fr)) repeat(2, $inspector-slot);
+        min-width: 4 * $inspector-slot + 40px;
     }
 }
 .mindmap-view__palette .color__square-mark {
     inset: 0;
+    box-sizing: border-box;
     width: 100%;
     height: 100%;
     padding: 0;
+    border: 4px solid var(--b3-menu-background);
     border-radius: inherit;
     corner-shape: inherit;
     background-color: transparent;
@@ -101,8 +305,13 @@
 }
 .mindmap-view__inspector,
 .mindmap-view__route-status {
-    padding: 4px 12px;
-    bottom: 12px;
+    padding: 4px $inspector-padding;
+}
+.mindmap-view__route-status {
+    bottom: 72px;
+    @supports (anchor-scope: --_mindmap-inspector) {
+        bottom: calc(anchor(--_mindmap-inspector top, 4px) + 8px);
+    }
 }
 .b3-text-field.mindmap-view__relation-editor,
 .b3-text-field.mindmap-view__summary-editor {
@@ -115,15 +324,15 @@
 }
 .block__icon.mindmap-view__fold,
 .block__icon.mindmap-view__add-child {
-    @include superellipse-use($circle, $important: true);
+    @include utils.superellipse-use(utils.$circle, $important: true);
     background-color: var(--b3-menu-background) !important;
     box-shadow: var(--neo-main-shadow);
     border: unset;
-    transition: none;
+    &,
+    svg {
+        transition: var(--b3-color-transition);
+    }
     &:hover {
         background-color: var(--b3-menu-background) !important;
-    }
-    svg {
-        transition: none;
     }
 }

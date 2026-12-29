@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 .mindmap-view__content {
     --b3-protyle-inline-tag-color: var(--b3-theme-accent);
 }
@@ -12,7 +12,7 @@
 .b3-typography.outline-document-title span[data-type~=tag],
 .agent-chat__body.b3-typography span[data-type~=tag],
 .b3-list-item[data-treetype=outline] > .b3-list-item__text span[data-type~=tag] {
-    @include superellipse-use($capsule);
+    @include utils.superellipse-use(utils.$capsule);
     background-color: oklch(from currentColor l c h / 0.12);
     color: var(--b3-theme-accent);
     outline: 0.5px solid oklch(from currentColor l c h / 0.25);
@@ -23,7 +23,7 @@
     margin: 0 0.35em;
     transition: var(--b3-transition);
     &::before {
-        @include tag-icon;
+        @include utils.tag-icon;
     }
     &:hover {
         background-color: oklch(from currentColor l c h / 0.18);

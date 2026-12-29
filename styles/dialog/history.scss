@@ -1,5 +1,5 @@
-@use "../utils" as *;
-@use "../component" as *;
+@use "../utils";
+@use "../component";
 .history__resize {
     transition: var(--b3-transition);
     box-shadow: 1px 0 0 0 var(--b3-border-color-trans) inset;
@@ -33,13 +33,13 @@
 }
 .history__file-modes > .b3-button,
 .history__snapshot-diff-nav .b3-button[data-type="snapshotVersion"] {
-    @include button-toggle;
+    @include component.button-toggle;
 }
 .history__snapshot-toolbar {
     .b3-button--text {
-        @include button-translucent;
+        @include component.button-translucent;
         &[aria-pressed="true"] {
-            @include button-solid;
+            @include component.button-solid;
         }
     }
 }
@@ -65,7 +65,7 @@
     100% { opacity: 1; }
 }
 .history__compare-panel [data-history-diff~=modified] {
-    @include superellipse-use($radius-block, $important: true);
+    @include utils.superellipse-use(utils.$radius-block, $important: true);
     box-shadow: none;
     background-color: oklch(from var(--b3-theme-accent) l c h / 0.2) !important;
     animation: neo-diff-focus 0.7s ease-in-out 3;

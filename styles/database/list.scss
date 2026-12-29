@@ -1,7 +1,7 @@
-@use "../utils" as *;
+@use "../utils";
 .av[data-av-type="list"] {
     .av__row[data-id] {
-        @include superellipse-use($radius-item);
+        @include utils.superellipse-use(utils.$radius-item);
         &:hover {
             background-color: var(--b3-av-item-background, var(--b3-list-hover));
         }
@@ -19,6 +19,6 @@
         }
     }
     .av__row > .av__cell {
-        @include overflow-fade-mask($fade-mask-m, "left right");
+        @include utils.overflow-fade-mask(utils.$fade-mask-m, "left right");
     }
 }

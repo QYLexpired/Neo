@@ -1,4 +1,4 @@
-@use "../utils" as *;
+@use "../utils";
 @use "sass:list";
 @mixin heading-colored($level, $lightness: var(--_element-heading-colored-l)) {
     --_heading-color: var(--_element-heading-colored-fixed-color, oklch(from var(--_element-heading-colored-base) #{$lightness} var(--_element-heading-colored-c) calc(var(--_element-heading-colored-initial-hue) + #{($level - 1) * 50})));
@@ -41,7 +41,7 @@
     @for $i from 1 through 6 {
         h#{$i},
         .h#{$i} {
-            @include superellipse-use($radius-block);
+            @include utils.superellipse-use(utils.$radius-block);
             color: var(--_heading-color);
             margin-top: var(--_heading-margin-top, 1.2em);
             line-height: 1.5;
