@@ -9,6 +9,7 @@
 - 修复侧栏标签页缩进异常的问题
 - 优化部分纹理效果
 - 超级融合支持配置题头图效果
+- 优化Linux端窗口控制按钮
 ## 说明
 - 主题的部分样式和功能无法仅通过CSS实现，因此必须安装并启用主题的配套插件：[Neo+](https://github.com/QYLexpired/Neo-Plus)（点击[此处](siyuan://bazaar/plugins/Neo-Plus/readme)跳转至Neo+集市页）
 - Neo主题和Neo+插件均不会对文档数据进行任何修改，可随时启用或停用，不存在迁移负担

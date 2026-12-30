@@ -81,3 +81,49 @@ $task-cancelled-mask: $input-checkbox-indeterminate-mask;
         }
     }
 }
+:root {
+    --_traffic-light-red: oklch(0.711459 0.175377 26.2063);
+    --_traffic-light-red-highlight: oklch(0.76158 0.127839 25.4118);
+    --_traffic-light-red-edge: oklch(0.502444 0.227073 28.401);
+    --_traffic-light-on-red: oklch(0.4591 0.212 28.96);
+    --_traffic-light-yellow: oklch(0.834477 0.159129 81.2283);
+    --_traffic-light-yellow-highlight: oklch(0.883194 0.156391 91.8434);
+    --_traffic-light-yellow-edge: oklch(0.438563 0.182849 30.5585);
+    --_traffic-light-on-yellow: oklch(0.5763 0.1909 43.71);
+    --_traffic-light-green: oklch(0.762819 0.213482 137.9315);
+    --_traffic-light-green-highlight: oklch(0.831325 0.142428 136.1937);
+    --_traffic-light-green-edge: oklch(0.377593 0.152924 146.0658);
+    --_traffic-light-on-green: oklch(0.5165 0.2147 143.97);
+    --_traffic-light-gray: oklch(0.947 0.005 285);
+    --_traffic-light-gray-highlight: oklch(0.966 0.003 255);
+    --_traffic-light-gray-edge: oklch(0.72 0.006 275);
+    --_traffic-light-on-gray: oklch(0.37 0 0);
+}
+[data-theme-mode="dark"] {
+    --_traffic-light-gray: oklch(0.49 0 0);
+    --_traffic-light-gray-highlight: oklch(0.58 0 0);
+    --_traffic-light-gray-edge: oklch(0.29 0 0);
+    --_traffic-light-on-gray: oklch(0.94 0 0);
+}
+@mixin traffic-light-color($color) {
+    --_traffic-light-dot: var(--_traffic-light-#{$color});
+    --_traffic-light-highlight: var(--_traffic-light-#{$color}-highlight);
+    --_traffic-light-edge: var(--_traffic-light-#{$color}-edge);
+    --_traffic-light-ink: var(--_traffic-light-on-#{$color});
+}
+@mixin traffic-light-icon($color: null) {
+    @if $color {
+        @include traffic-light-color($color);
+    }
+    filter: drop-shadow(0 1px 1.2px color-mix(in srgb, var(--_traffic-light-edge) 13%, transparent));
+    & > svg {
+        background:
+            radial-gradient(ellipse 6.8px 7.9px, transparent 89%, var(--_traffic-light-edge)),
+            radial-gradient(circle 7px, transparent 87%, color-mix(in srgb, var(--_traffic-light-edge) 14%, transparent)),
+            radial-gradient(ellipse 11px 9px at 50% 73%, var(--_traffic-light-highlight) 10%, var(--_traffic-light-dot) 88%);
+        mask-image: radial-gradient(circle 7px, black 96.5%, transparent 103.5%);
+    }
+    &:active > svg {
+        filter: brightness(0.85);
+    }
+}

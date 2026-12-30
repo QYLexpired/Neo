@@ -81,7 +81,20 @@ $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoas
         }
         &:focus {
             background-color: var(--_brutalism-highlight);
+            outline: none !important;
         }
+    }
+    .protyle-util textarea.b3-text-field,
+    .block__icons + .b3-text-field,
+    .protyle-hint > .b3-text-field,
+    .b3-menu > .b3-text-field,
+    .b3-menu__filter > .b3-text-field,
+    .b3-menu__filter > .fn__flex > .b3-text-field,
+    .search__header .b3-text-field,
+    .b3-text-field[type="search"],
+    .b3-text-field[data-search],
+    .b3-text-field[data-type-search] {
+        box-shadow: none !important;
     }
     .config__panel .config__side .b3-list-item,
     .config__panel .b3-tab-bar .b3-list-item {

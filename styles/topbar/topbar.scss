@@ -102,6 +102,98 @@
 .toolbar__window-gap {
     display: none !important;
 }
+#toolbar {
+    --_dock-icon-inset: calc(var(--b3-ui-dock-margin, 7px) + var(--b3-ui-dock-padding, 5px));
+    --_dock-left-center: calc(var(--_dock-icon-inset) + 8.75px);
+    --_dock-right-center: calc(var(--b3-ui-dock-width, 42px) - var(--_dock-left-center));
+    .body--windows &,
+    .body--linux &,
+    .body--mac.body--fullscreen &,
+    &.toolbar--browser {
+        #barMainMenu:first-child {
+            margin-left: calc(var(--_dock-icon-inset) - 9px);
+        }
+    }
+    .body--mac & {
+        padding-right: calc(var(--_dock-right-center) - 15.75px);
+    }
+    &.toolbar--browser {
+        padding-right: calc(100% - env(titlebar-area-width, 100%) - env(titlebar-area-x, 0px) + var(--_dock-right-center) - 15.75px);
+    }
+    .body--linux & {
+        #windowControlsLeft > .toolbar__item--kde-start {
+            padding-left: calc(var(--_dock-left-center) - 9px);
+        }
+        #windowControlsLeft ~ #windowControls:empty {
+            margin-left: calc(var(--_dock-right-center) - 13.75px);
+        }
+        .toolbar__item--kde-end {
+            padding-right: calc(var(--_dock-right-center) - 9px);
+        }
+    }
+    #windowControls > .toolbar__item--close {
+        padding-right: calc(var(--_dock-right-center) - 7.75px);
+    }
+}
+.toolbar__item--kde {
+    --b3-transition: none;
+    @include utils.traffic-light-icon;
+    &#closeWindow {
+        @include utils.traffic-light-color("red");
+        .toolbar__kde-glyph {
+            d: path("M6.5 6.5L11.5 11.5M11.5 6.5L6.5 11.5");
+            stroke-width: 2.2;
+        }
+    }
+    &#minWindow {
+        @include utils.traffic-light-color("yellow");
+        .toolbar__kde-glyph {
+            d: path("M6 9H12");
+            stroke-width: 2;
+        }
+    }
+    &#maxWindow,
+    &#restoreWindow {
+        @include utils.traffic-light-color("green");
+        .toolbar__kde-glyph {
+            fill: var(--_traffic-light-ink);
+            stroke: none;
+        }
+    }
+    &#maxWindow .toolbar__kde-glyph {
+        d: path("M6 6.6Q6 6 6.6 6H10.5L6 10.5Z M12 11.4Q12 12 11.4 12H7.5L12 7.5Z");
+    }
+    &#restoreWindow .toolbar__kde-glyph {
+        d: path("M4.5 9L9 4.5V8Q9 9 8 9Z M13.5 9L9 13.5V10Q9 9 10 9Z");
+    }
+    .toolbar__kde-bg {
+        display: none;
+    }
+    .toolbar__kde-glyph {
+        visibility: hidden;
+    }
+    &:hover .toolbar__kde-glyph,
+    #windowControls:hover > & .toolbar__kde-glyph,
+    #windowControlsLeft:hover > & .toolbar__kde-glyph,
+    .toolbar__window--kde:hover > & .toolbar__kde-glyph {
+        visibility: visible;
+        opacity: 1;
+    }
+    &#closeWindow .toolbar__kde-glyph,
+    &#minWindow .toolbar__kde-glyph {
+        stroke: var(--_traffic-light-ink);
+    }
+}
+.body--blur {
+    #windowControls:not(:hover) > .toolbar__item--kde,
+    #windowControlsLeft:not(:hover) > .toolbar__item--kde,
+    .toolbar__window--kde:not(:hover) > .toolbar__item--kde {
+        filter: none;
+        & > svg {
+            @include utils.traffic-light-color("gray");
+        }
+    }
+}
 #windowControls {
     z-index: 5 !important;
 }
