@@ -9,7 +9,6 @@ const files = [
   'theme.json',
   'README.md',
   'README.zh-CN.md',
-  'README.zh-TW.md',
   'icon.png',
   'preview.png',
   'assets/neo-fonts.ttf'

@@ -1,3 +1,16 @@
+### v1.8.12 / 2026-12-30
+- 全面适配思维导图样式
+- 修复侧栏标签列表缩进异常的问题
+- 优化部分纹理效果
+- 超级融合支持配置题头图效果
+- 优化Linux端窗口控制按钮
+- 移除繁体中文支持
+- Added full styling support for mind maps
+- Fixed incorrect indentation in the sidebar’s tag list
+- Refined several textures
+- Added options to customize banner effects in Super Fusion
+- Improved the window controls on Linux
+- Removed support for Traditional Chinese
 ### v1.8.11 / 2026-12-27
 - 优化SCSS编译流程以消除重复规则
 - 新增流体光标效果：琉璃
