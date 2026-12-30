@@ -41,7 +41,7 @@ $task-cancelled-mask: $input-checkbox-indeterminate-mask;
     }
 }
 @mixin icon-common($important: false) {
-    @include superellipse.superellipse-use(radius.$radius-item);
+    @include superellipse.superellipse(radius.$radius-item);
     --b3-toolbar-hover: transparent;
     transition: var(--b3-transition);
     svg {

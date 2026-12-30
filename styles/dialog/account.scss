@@ -3,7 +3,7 @@
     overflow: visible
 }
 .config-account__profile-avatar {
-    @include utils.superellipse-use(utils.$radius-item, true);
+    @include utils.superellipse(utils.$radius-item, true);
     border: none;
     background-color: transparent !important;
     padding: 0 !important;

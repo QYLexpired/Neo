@@ -5,7 +5,7 @@
     min-height: unset !important;
     padding: 4px 16px;
     line-height: 20px;
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
     box-shadow: none;
     outline: none;
     transition: var(--b3-transition), transform 0.45s var(--neo-ease-spring-3);
@@ -165,7 +165,7 @@
     }
 }
 @mixin chip-tag {
-    @include utils.superellipse-use(utils.$capsule);
+    @include utils.superellipse(utils.$capsule);
     background-color: oklch(from currentColor l c h / 0.12);
     color: var(--b3-theme-accent);
     outline: 0.5px solid oklch(from currentColor l c h / 0.25);
@@ -180,7 +180,7 @@
 }
 // chip
 .b3-chip {
-    @include utils.superellipse-use(utils.$radius-chip);
+    @include utils.superellipse(utils.$radius-chip);
     color: var(--b3-theme-on-surface);
     background-color: oklch(from currentColor l c h / 0.08);
     transition: var(--b3-transition);
@@ -208,12 +208,6 @@
         .b3-chip__close {
             @include utils.contrast-color(--neo-button-primary);
         }
-        /*&.history__compare-filter {
-            & > span {
-                outline: 1px solid;
-                @include utils.contrast-color(--neo-button-primary, outline-color, 0.8);
-            }
-        } 低效选择器导致性能降低*/
     }
     &.b3-chip--warning {
         color: var(--b3-theme-warning);
@@ -266,7 +260,7 @@
     outline: 1px solid var(--b3-border-color-trans) !important;
     & > span {
         height: inherit;
-        @include utils.superellipse-use(utils.$radius-item 0 0 utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item 0 0 utils.$radius-item);
         background-color: var(--b3-theme-accent);
     }
 }

@@ -14,7 +14,10 @@
 .custom-attr .block__logo:not(.popover__block) {
     transition: var(--b3-transition);
 }
-.custom-attr .block__logo:not(.popover__block):hover,
+body .custom-attr .block__logo:not(.popover__block):hover:not(.av-related-view__title) {
+    background-color: transparent;
+    color: var(--b3-theme-on-background);
+}
 .custom-attr__avvalue:not(.custom-attr__avvalue--readonly):hover {
     background-color: var(--b3-list-hover);
 }

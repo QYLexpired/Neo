@@ -41,7 +41,7 @@
     @for $i from 1 through 6 {
         h#{$i},
         .h#{$i} {
-            @include utils.superellipse-use(utils.$radius-block);
+            @include utils.superellipse(utils.$radius-block);
             color: var(--_heading-color);
             margin-top: var(--_heading-margin-top, 1.2em);
             line-height: 1.5;

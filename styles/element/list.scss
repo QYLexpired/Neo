@@ -87,7 +87,7 @@ $neo-custom-task-codes: neo-list-exclude($neo-task-codes, $neo-standard-task-cod
             height: 1.5em;
             transform: translate(-50%, -50%);
             margin: unset;
-            @include superellipse.superellipse-use(radius.$circle);
+            @include superellipse.superellipse(radius.$circle);
             background-color: var(--_list-fold-marker-bg);
         }
         &:hover {

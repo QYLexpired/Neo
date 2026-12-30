@@ -3,7 +3,7 @@
     background-color: oklch(from #{$color} l c h / #{$fill});
     outline: 0.5px solid oklch(from #{$color} l c h / #{$edge});
     outline-offset: -0.5px;
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
 }
 .b3-typography blockquote,
 .b3-typography .bq,

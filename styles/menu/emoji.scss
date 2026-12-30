@@ -14,7 +14,7 @@
     }
     .emojis__type {
         @include utils.icon;
-        @include utils.superellipse-use(utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item);
         transition: var(--_emoji-transiton);
         &:hover,
         &.emojis__type--current {
@@ -26,7 +26,7 @@
     }
     .emojis__item {
         @include utils.icon;
-        @include utils.superellipse-use(utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item);
         color: unset;
         transition: var(--_emoji-transiton);
         &:hover {
@@ -77,7 +77,7 @@
 }
 .emojis__link-sample {
     border: unset;
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
 }
 .emojis .emoji__dynamic-item {
     &:hover {

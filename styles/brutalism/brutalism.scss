@@ -21,7 +21,6 @@ $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoas
     --b3-menu-shadow-inset: 0 0 0 2px var(--_brutalism-ink) inset;
     --b3-dialog-shadow-blur: var(--b3-menu-shadow-blur);
     --b3-dialog-shadow-inset: var(--b3-menu-shadow-inset);
-    --b3-message-shadow: 0 0 0 2px var(--_brutalism-ink) inset, 3.5px 3.5px 0 var(--_brutalism-ink);
     @include shadow.main-shadow(
         0 0 0 1.5px var(--_brutalism-ink) inset,
         2px 2px 0 var(--_brutalism-ink)

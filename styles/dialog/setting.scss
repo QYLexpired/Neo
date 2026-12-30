@@ -28,7 +28,7 @@
 }
 .config__panel .config__side,
 .config__panel .b3-tab-bar {
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
     margin: var(--_sidebar-gap);
     margin-right: 0;
     padding: var(--_sidebar-gap) 0;
@@ -41,7 +41,7 @@
         padding-block: 4px;
     }
     .b3-list-item {
-        @include utils.superellipse-use(utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item);
         line-height: var(--_config-nav-line-height, 26px);
         padding: 0 4px; // default
         margin: var(--_config-nav-margin-block, 4px) 8px;
@@ -86,7 +86,7 @@
     }
 }
 .config-group {
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
     margin: var(--b3-ui-config-padding, 24px);
 }
 .config-items {
@@ -103,7 +103,7 @@
 }
 .config__view {
     $slide-distance: 64px;
-    @include dialog.dialog-container-common;
+    @include dialog.dialog-container-layered;
     box-shadow: var(--b3-dialog-shadow-inset) !important;
     padding: unset;
     opacity: 0;

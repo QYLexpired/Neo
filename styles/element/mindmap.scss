@@ -4,7 +4,7 @@
 @use "../component/input";
 .mindmap-view {
     anchor-scope: --_mindmap-inspector;
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
     --_mindmap-border-color: oklch(from var(--b3-theme-on-background) l c h / 0.2);
     --_mindmap-border-color-hover: oklch(from var(--b3-theme-on-background) l c h / 0.4);
     --_mindmap-border-color-selected: oklch(from var(--b3-theme-on-background) l c h / 0.6);
@@ -61,7 +61,7 @@
     outline-offset: -1px;
 }
 .mindmap-view__node:not([data-mindmap-shape]) {
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
 }
 button.mindmap-view__relation {
     @include component.floating-element($radius: utils.$capsule, $glass: false);
@@ -199,7 +199,7 @@ button.mindmap-view__relation {
     corner-shape: inherit;
 }
 .mindmap-view__document-viewport-surface {
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
     color: var(--b3-theme-on-background);
     border: unset;
     box-shadow: none;
@@ -212,7 +212,7 @@ button.mindmap-view__relation {
     }
 }
 .mindmap-view__toolbar-group {
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
     background-color: var(--b3-theme-background);
     .neo-frostedglass & {
         background-color: oklch(from var(--b3-theme-background) l c h / 0.8);
@@ -243,14 +243,14 @@ button.mindmap-view__relation {
 .mindmap-view__route-status,
 .mindmap-view__inspector-popover,
 .mindmap-view__zoom-actions {
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
 }
 $inspector-slot: 34px;
 $inspector-padding: 12px;
 .mindmap-view__inspector {
     anchor-name: --_mindmap-inspector;
     bottom: 12px;
-    @include utils.superellipse-use(utils.$capsule);
+    @include utils.superellipse(utils.$capsule);
     width: 8 * $inspector-slot + 2 * $inspector-padding;
     &--node {
         grid-template-columns: repeat(8, $inspector-slot);

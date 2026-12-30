@@ -1,5 +1,6 @@
 @use "../utils";
 @use "../component/button";
+@use "../component/floating";
 .status .b3-button.status__location {
     @include button.button-transparent;
     padding: 2px 4px;
@@ -11,8 +12,10 @@
 }
 @supports (bottom: anchor(--a bottom)) {
     html:not([data-frontend$="mobile"]) .status {
-        @include utils.frostedglass-floating($glass-selector: "&:not(.status--floating), &.status--floating-open");
-        box-shadow: var(--neo-main-shadow);
+        @include floating.floating-element(
+            $glass-selector: "&:not(.status--floating), &.status--floating-open",
+            $pseudo: after
+        );
         height: 28px;
         line-height: 28px;
         border: unset;
@@ -21,7 +24,7 @@
         z-index: 5;
         &.status--floating {
             --_floating-status-motion: 500ms var(--neo-ease-spring-3);
-            @include utils.superellipse-use(utils.$radius-item 0 0 0);
+            @include utils.superellipse(utils.$radius-item 0 0 0);
             clip-path: inset(42% 0 0 60% round utils.$radius-item 0 0 0);
             opacity: 0;
             transition: clip-path var(--_floating-status-motion), opacity 150ms ease, visibility 0s 150ms;
@@ -33,7 +36,7 @@
             }
         }
         &:not(.status--floating) {
-            @include utils.superellipse-use(utils.$capsule);
+            @include utils.superellipse(utils.$capsule);
             position: absolute;
             bottom: calc(anchor(--anchor-layout-center bottom) + calc(var(--_layout-gap) * var(--_status-position-factor, 1.5)));
             right: calc(anchor(--anchor-layout-center right) + calc(var(--_layout-gap) * var(--_status-position-factor, 1.5)));
@@ -41,7 +44,6 @@
         }
         @include utils.root-state(".neo-frostedglass-luminous-on") {
             --_status-position-factor: 3;
-            @include utils.frostedglass-luminous(floating, $pseudo: after);
         }
         .toolbar__item {
             &:hover {

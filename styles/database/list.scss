@@ -1,7 +1,7 @@
 @use "../utils";
 .av[data-av-type="list"] {
     .av__row[data-id] {
-        @include utils.superellipse-use(utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item);
         &:hover {
             background-color: var(--b3-av-item-background, var(--b3-list-hover));
         }

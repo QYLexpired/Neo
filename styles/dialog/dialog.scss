@@ -30,26 +30,26 @@
         @content;
     }
 }
-@mixin dialog-container-common {
+@mixin dialog-container-layered($radius: utils.$radius-box) {
     border: unset;
     box-shadow: var(--b3-dialog-shadow);
     background-color: var(--b3-theme-background);
-    @include utils.superellipse-use(utils.$radius-box);
+    @include utils.superellipse($radius);
     @include utils.root-state(".neo-frostedglass-scope-global") {
         background-color: transparent;
         box-shadow: var(--b3-dialog-shadow-blur);
     }
     @include utils.root-state(".neo-frostedglass-scope-global.neo-frostedglass-luminous-on") {
-        @include utils.frostedglass-luminous(dialog);
+        @include utils.frostedglass-luminous(dialog-container-layered);
     }
     &::before {
-        @include utils.frostedglass-before($scope: global);
+        @include utils.frostedglass-layer($scope: global);
         @include utils.frostedglass-dialog($scope: global);
         box-shadow: var(--b3-dialog-shadow-inset);
     }
 }
 .b3-dialog__container {
-    @include dialog-container-common;
+    @include dialog-container-layered;
     transform: translateY(-30px);
     transition: opacity 100ms linear, transform 400ms var(--neo-ease-spring-1);
     @include dialog-transparent {
@@ -57,8 +57,7 @@
     }
 }
 .b3-dialog__loading {
-    @include dialog-container-common;
-    @include utils.superellipse-use(utils.$radius-card);
+    @include dialog-container-layered(utils.$radius-card);
 }
 .b3-dialog__progress {
     @include progress.progress-track;

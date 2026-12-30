@@ -5,7 +5,7 @@
     opacity: 0;
     transition: transform 400ms var(--neo-ease-spring-1), opacity 100ms linear;
     &.block__popover--open {
-        @include dialog.dialog-container-common;
+        @include dialog.dialog-container-layered;
         transform: none;
         opacity: 1;
         pointer-events: none;

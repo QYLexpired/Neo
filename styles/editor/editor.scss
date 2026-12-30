@@ -161,13 +161,12 @@
         opacity: 0;
         transition: var(--b3-transition);
         pointer-events: none;
-        @include utils.superellipse-use(utils.$capsule);
+        @include utils.superellipse(utils.$capsule);
     }
     &::before {
         content: "";
         z-index: -1;
-        box-shadow: var(--neo-main-shadow);
-        @include utils.frostedglass-floating;
+        @include component.floating-element($luminous: false);
     }
     .neo-frostedglass-luminous-on & {
         --neo-main-shadow: var(--_frostedglass-luminous-floating-shadow);

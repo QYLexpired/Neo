@@ -65,7 +65,7 @@
     100% { opacity: 1; }
 }
 .history__compare-panel [data-history-diff~=modified] {
-    @include utils.superellipse-use(utils.$radius-block, $important: true);
+    @include utils.superellipse(utils.$radius-block, $important: true);
     box-shadow: none;
     background-color: oklch(from var(--b3-theme-accent) l c h / 0.2) !important;
     animation: neo-diff-focus 0.7s ease-in-out 3;

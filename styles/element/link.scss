@@ -42,14 +42,14 @@ $link-local-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg
     background-image: unset;
     padding: 0 0.2em;
     margin: 0 0.1em;
-    @include utils.superellipse-use(utils.$radius-chip);
+    @include utils.superellipse(utils.$radius-chip);
     background-color: oklch(from currentColor l c h / 0.075);
     -webkit-box-decoration-break: slice;
     box-decoration-break: slice;
     &:hover {
         color: inherit;
         text-decoration: none;
-        @include utils.superellipse-use(utils.$radius-chip);
+        @include utils.superellipse(utils.$radius-chip);
         background-color: oklch(from currentColor l c h / 0.125);
     }
     @if $mask != null {

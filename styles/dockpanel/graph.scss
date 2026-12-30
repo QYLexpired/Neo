@@ -1,6 +1,6 @@
 @use "../menu";
 .graph__panel {
-    @include menu.menu-container-common-simple;
+    @include menu.menu-container-direct;
     top: 50px;
     bottom: 8px;
     right: -200%;

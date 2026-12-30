@@ -6,7 +6,7 @@
 }
 .dockPanel {
     & > .block__icons ~ .fn__flex-1 {
-        // 导致闪退 @include overflow-fade-mask($fade-mask-m, "top bottom");
+        // 导致闪退 @include utils.overflow-fade-mask(utils.$fade-mask-m, "top bottom");
     }
     .block__logo {
         color: var(--b3-theme-on-surface);
@@ -49,7 +49,7 @@
 }
 .file-tree__pins .b3-list-item,
 .sy__file > .b3-list .b3-list-item {
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
 }
 .sy__file:not(.sy__file--disablehover) > .b3-list .b3-list-item:hover:not(.b3-list-item--focus, .dragover, .dragover__current, .dragover__top, .dragover__bottom) {
     background-color: var(--b3-list-hover);

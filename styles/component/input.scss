@@ -1,4 +1,5 @@
 @use "../utils";
+@use "../menu/menu";
 @use "button";
 $input-height: 28px;
 $input-font-size: 13px;
@@ -20,7 +21,7 @@ $menu-offset: calc(-1 * $menu-padding);
     transition-delay: 0s;
 }
 @mixin input-common {
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
     height: $input-height;
     min-height: $input-height;
     line-height: 20px;
@@ -62,7 +63,7 @@ $menu-offset: calc(-1 * $menu-padding);
     outline: none !important;
     box-shadow: none !important;
     background-color: transparent;
-    @include utils.superellipse-use(utils.$radius-card utils.$radius-card 0 0);
+    @include utils.superellipse(utils.$radius-card utils.$radius-card 0 0);
 }
 .b3-select,
 body.body--windows .b3-select,
@@ -75,20 +76,19 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         display: none;
     }
     &::picker(select) {
+        @include menu.menu-container-direct($luminous: false);
         appearance: base-select;
         color: var(--b3-theme-on-background);
-        border: none;
         padding: $menu-padding;
-        background-color: var(--b3-theme-background);
-        @include utils.superellipse-use(utils.$radius-card);
-        @include utils.frostedglass-menu;
-        box-shadow: var(--b3-menu-shadow);
         .neo-frostedglass-luminous-on & {
-            @include utils.frostedglass-luminous(select-picker);
+            @include utils.frostedglass-luminous(menu-container-direct, $preserve-overflow: true) using ($offset) {
+                // 收回与位移相同的距离，避免光晕盒子撑大 picker 的滚动区域
+                bottom: $offset;
+            }
         }
     }
     option {
-        @include utils.superellipse-use(utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item);
         display: flex;
         align-items: center;
         padding: 0 $menu-padding;
@@ -120,7 +120,7 @@ body.body--linux .b3-select { // body用来覆盖思源样式
     background-color: var(--b3-list-hover);
     box-shadow: unset;
     border: unset;
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
     @include input-outline;
     &:hover {
         background-color: var(--b3-list-hover);
@@ -190,7 +190,7 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         background-color: var(--b3-theme-background) !important;
     }
     .av__mask & {
-        @include utils.superellipse-use(utils.$radius-chip);
+        @include utils.superellipse(utils.$radius-chip);
         background-color: var(--b3-theme-background) !important;
     }
     [data-frontend$="mobile"] .toolbar--dark & {
@@ -237,7 +237,7 @@ $slider-track-height: 6px;
     -webkit-appearance: none;
     &::-webkit-slider-runnable-track {
         height: $slider-track-height;
-        @include utils.superellipse-use(utils.$capsule);
+        @include utils.superellipse(utils.$capsule);
         background-color: var(--b3-list-hover);
         -webkit-appearance: none;
     }
@@ -246,7 +246,7 @@ $slider-track-height: 6px;
         height: $slider-thumb-height;
         width: $slider-thumb-width;
         margin-top: calc(($slider-track-height - $slider-thumb-height) / 2);
-        @include utils.superellipse-use(utils.$capsule);
+        @include utils.superellipse(utils.$capsule);
         background: #ffffff;
         box-shadow: var(--neo-main-shadow) !important;
         transition: 0.8s var(--neo-ease-spring-4);
@@ -402,7 +402,7 @@ input[type="color"] {
     min-height: unset !important;
     min-width: unset !important;
     flex: unset !important;
-    @include utils.superellipse-use(utils.$circle);
+    @include utils.superellipse(utils.$circle);
     corner-shape: unset !important;
     overflow: hidden;
     cursor: pointer;
@@ -411,7 +411,7 @@ input[type="color"] {
     }
     &::-webkit-color-swatch {
         border: none;
-        @include utils.superellipse-use(utils.$circle);
+        @include utils.superellipse(utils.$circle);
     }
     &.b3-text-field {
         &:hover,
@@ -427,7 +427,7 @@ input[type="color"] {
     outline-offset: -0.5px;
     width: 20px !important;
     height: 20px !important;
-    @include utils.superellipse-use(3px);
+    @include utils.superellipse(3px);
 }
 // 日期输入框
 input[type="datetime-local"],

@@ -21,7 +21,7 @@
         backdrop-filter: blur(#{$blur-value}) saturate(1.5) brightness(0.9);
     }
 }
-@mixin frostedglass-before($scope: null) {
+@mixin frostedglass-layer($scope: null) {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -54,7 +54,7 @@
     --_frostedglass-luminous-dialog-shadow-blur: 1px 0 0 0 oklch(from var(--b3-theme-background) calc(l - 0.05) c h / 0.8), -1px 0 0 0 oklch(from var(--b3-theme-background) calc(l - 0.05) c h / 0.8);
 }
 $_luminous-presets: (
-    menu: (
+    menu-container-layered: (
         shadow-property: --b3-menu-shadow-blur,
         shadow-source: --_frostedglass-luminous-menu-shadow-blur,
         extra-vars: (--b3-menu-shadow-inset: var(--_frostedglass-luminous-menu-shadow-inset)),
@@ -64,7 +64,7 @@ $_luminous-presets: (
         offset: 16px,
         overflow: visible
     ),
-    menu-simple: (
+    menu-container-direct: (
         shadow-property: --b3-menu-shadow,
         shadow-source: --_frostedglass-luminous-menu-shadow,
         glow-source: --_frostedglass-luminous-menu-glow,
@@ -73,17 +73,7 @@ $_luminous-presets: (
         offset: 16px,
         overflow: visible
     ),
-    select-picker: (
-        shadow-property: --b3-menu-shadow,
-        shadow-source: --_frostedglass-luminous-menu-shadow,
-        glow-source: --_frostedglass-luminous-menu-glow,
-        pseudo: before,
-        blur: 7px,
-        offset: 16px,
-        // 收回与位移相同的距离，避免光晕盒子撑大 picker 的滚动区域
-        glow-layout: (bottom: 16px)
-    ),
-    dialog: (
+    dialog-container-layered: (
         shadow-property: --b3-dialog-shadow-blur,
         shadow-source: --_frostedglass-luminous-dialog-shadow-blur,
         glow-source: --_frostedglass-luminous-dialog-glow,
@@ -99,18 +89,9 @@ $_luminous-presets: (
         blur: 5px,
         offset: 10px,
         overflow: visible
-    ),
-    snackbar: (
-        shadow-property: --b3-message-shadow,
-        shadow-source: --_frostedglass-luminous-menu-shadow,
-        glow-source: --_frostedglass-luminous-menu-glow,
-        pseudo: before,
-        blur: 7px,
-        offset: 16px,
-        overflow: visible
     )
 );
-@mixin frostedglass-luminous($type, $pseudo: null) {
+@mixin frostedglass-luminous($type, $pseudo: null, $preserve-overflow: false) {
     $config: map.get($_luminous-presets, $type);
     @if $config == null {
         @error "Unknown frostedglass-luminous type: #{$type}";
@@ -119,7 +100,7 @@ $_luminous-presets: (
     @each $property, $value in map.get($config, extra-vars) {
         #{$property}: $value;
     }
-    @if map.has-key($config, overflow) {
+    @if not $preserve-overflow and map.has-key($config, overflow) {
         overflow: map.get($config, overflow);
     }
     @if $pseudo == null {
@@ -134,9 +115,7 @@ $_luminous-presets: (
         corner-shape: inherit;
         pointer-events: none;
         @include frostedglass-glow($type);
-        @each $property, $value in map.get($config, glow-layout) {
-            #{$property}: $value;
-        }
+        @content(map.get($config, offset));
     }
 }
 @mixin frostedglass-glow($type) {

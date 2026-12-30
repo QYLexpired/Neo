@@ -2,7 +2,7 @@
 @use "../component";
 .av__gallery-item {
     box-shadow: var(--neo-main-shadow);
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
     &::before {
         border-radius: inherit;
         corner-shape: inherit;
@@ -23,12 +23,12 @@
 }
 .av__gallery-add {
     @include component.button-transparent-hover-translucent;
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
 }
 .av__gallery-cover,
 .av__kanban--bg .av__gallery-cover {
     border-bottom: 0.75px solid var(--b3-border-color-trans);
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
 }
@@ -87,7 +87,7 @@
     @include utils.overflow-fade-mask(utils.$fade-mask-m, "left right");
 }
 .av__kanban-group {
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
     &::before {
         border-radius: inherit;
         corner-shape: inherit;
@@ -132,7 +132,7 @@
     }
     .av__gallery-add {
         @include component.button-transparent-hover-translucent;
-        @include utils.superellipse-use(utils.$radius-card);
+        @include utils.superellipse(utils.$radius-card);
         color: var(--_av-kanban-add-color);
         outline: 1px solid oklch(from var(--_av-kanban-add-color) l c h / 0.12);
         outline-offset: -1px;

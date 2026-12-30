@@ -13,7 +13,7 @@ body:not(.body--toolbar-hide) [data-type="wnd"] > .fn__flex:first-child {
         padding: 0;
         min-height: var(--_tab-bar-min-height);
         .item {
-            @include utils.superellipse-use(utils.$radius-item);
+            @include utils.superellipse(utils.$radius-item);
             margin: var(--_tab-item-margin) !important;
             background-color: transparent;
             min-height: var(--_tab-item-height);

@@ -1,6 +1,6 @@
 @use "menu";
 .protyle-hint:not(.keyboard__util > .protyle-hint) {
-    @include menu.menu-container-common-simple;
+    @include menu.menu-container-direct;
 }
 .protyle-hint {
     padding: var(--_menu-padding) 0;

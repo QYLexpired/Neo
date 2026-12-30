@@ -9,7 +9,7 @@
     background-color: transparent;
     padding: var(--_card-block-padding);
     box-shadow: var(--neo-main-shadow);
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
     .protyle-wysiwyg__embed {
         border-color: var(--b3-border-color-trans);
     }

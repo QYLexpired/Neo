@@ -1,7 +1,7 @@
 @use "../utils";
 @use "../component";
 .toolbar__icon {
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
     color: var(--b3-theme-on-surface);
     transition: var(--b3-transition);
     &:not(.toolbar__icon--active) {
@@ -22,7 +22,7 @@
     }
 }
 #toolbarTabs {
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
     color: var(--b3-theme-on-surface);
     transition: var(--b3-transition);
     &:hover,

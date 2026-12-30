@@ -1,6 +1,6 @@
 @use "../utils";
 .mobile-tabs__item {
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
     border: unset;
     outline: none;
     background-color: transparent;

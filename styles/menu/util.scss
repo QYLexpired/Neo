@@ -1,7 +1,7 @@
 @use "../utils";
 @use "menu";
 .protyle-util:not(.protyle-util--mobile) {
-    @include menu.menu-container-common-simple;
+    @include menu.menu-container-direct;
 }
 .protyle-util {
     padding: var(--_menu-padding) 0;
@@ -36,7 +36,7 @@
     box-shadow: unset;
     outline: 0.5px solid oklch(from currentColor l c h / 0.18);
     outline-offset: -0.5px;
-    @include utils.superellipse-use(utils.$circle);
+    @include utils.superellipse(utils.$circle);
     transition: var(--_emoji-transiton);
     &:hover {
         box-shadow: unset !important;

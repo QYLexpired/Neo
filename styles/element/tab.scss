@@ -2,7 +2,7 @@
 @use "../component";
 @use "../tab/appearance";
 @mixin tab-item-surface {
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
     background-color: oklch(from var(--b3-theme-on-background) l c h / 0.05);
     padding: var(--_card-block-padding);
 }
@@ -59,7 +59,7 @@
         }
     }
     .tabs-tab {
-        @include utils.superellipse-use(utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item);
         margin: var(--_tab-item-margin);
         background-color: transparent;
         min-height: var(--_tab-item-height);
@@ -159,7 +159,7 @@
 .protyle-wysiwyg > .tab-item > .tab-item-info {
     border-bottom: unset;
     .tab-item-title {
-        @include utils.superellipse-use(utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item);
         font-size: 1em;
         padding: 2px 12px;
         box-shadow: var(--neo-main-shadow);
@@ -168,7 +168,7 @@
 // 未初始化的页签块
 .protyle-wysiwyg .tabs[data-node-id]:not([data-tabs-ready=true]),
 .b3-typography .tabs[data-node-id]:not([data-tabs-ready=true]) {
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
     border: 1px solid var(--b3-border-color-trans);
     padding: var(--_card-block-padding);
     & > .tab-item {

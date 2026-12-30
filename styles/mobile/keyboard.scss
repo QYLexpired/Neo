@@ -1,16 +1,13 @@
 @use "../utils";
 @use "../component";
+@use "../menu/menu";
 #keyboardToolbar {
-    background-color: var(--b3-menu-background);
-    border-top: unset;
-    @include utils.superellipse-use(utils.$radius-box utils.$radius-box 0 0);
-    box-shadow: var(--b3-menu-shadow);
+    @include menu.menu-container-direct(
+        $radius: utils.$radius-box utils.$radius-box 0 0,
+        $scope: global
+    );
     &.keyboard--sheet-open {
         border-radius: 0;
-    }
-    @include utils.frostedglass-menu($scope: global);
-    .neo-frostedglass-scope-global.neo-frostedglass-luminous-on & {
-        @include utils.frostedglass-luminous(menu-simple);
     }
 }
 .keyboard__bar {
@@ -27,7 +24,7 @@
     background-color: transparent;
 }
 .keyboard__slash-item {
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
     background-color: transparent;
     outline: 1px solid var(--b3-border-color-trans);
     outline-offset: -1px;

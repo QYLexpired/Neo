@@ -154,7 +154,7 @@
         outline: 1px solid var(--b3-border-color-trans);
         outline-offset: -1px;
         background-color: transparent;
-        @include utils.superellipse-use(utils.$radius-card);
+        @include utils.superellipse(utils.$radius-card);
         transition: var(--b3-transition);
         &:hover {
             box-shadow: unset;
@@ -172,7 +172,7 @@
             margin-left: unset;
             margin-inline-start: 16px;
             img {
-                @include utils.superellipse-use(utils.$radius-card);
+                @include utils.superellipse(utils.$radius-card);
             }
         }
         .b3-card__actions > .b3-chip--warning {
@@ -200,7 +200,7 @@
     }
 }
 .config-bazaar__readme {
-    @include utils.superellipse-use(utils.$radius-box);
+    @include utils.superellipse(utils.$radius-box);
     overflow: hidden;
     .item__header {
         top: 12px;
@@ -229,7 +229,7 @@
         }
     }
     .item__side {
-        @include utils.superellipse-use(utils.$radius-box 0 0 utils.$radius-box);
+        @include utils.superellipse(utils.$radius-box 0 0 utils.$radius-box);
         padding: 0;
         margin: 1px 0 1px 1px;
         background-color: oklch(from var(--b3-theme-surface) l c h / 0.7);
@@ -242,7 +242,7 @@
         }
         .item__img {
             margin: 8px auto;
-            @include utils.superellipse-use(utils.$radius-card);
+            @include utils.superellipse(utils.$radius-card);
         }
         .item__meta-title {
             color: var(--b3-theme-on-background);

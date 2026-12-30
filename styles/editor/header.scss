@@ -17,7 +17,7 @@
     opacity: 1;
 }
 .protyle-attr--refcount {
-    @include utils.superellipse-use(utils.$radius-chip);
+    @include utils.superellipse(utils.$radius-chip);
     top: 0px;
     padding: 2px 7px;
     color: var(--b3-theme-accent);

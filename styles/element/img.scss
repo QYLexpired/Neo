@@ -88,7 +88,7 @@
     margin: 10px auto 16px;
 }
 .viewer-container--mobile .viewer-toolbar > ul {
-    @include utils.superellipse-use(utils.$radius-box);
+    @include utils.superellipse(utils.$radius-box);
 }
 .viewer-container:not(.viewer-container--mobile) .viewer-toolbar > ul > li {
     display: grid;

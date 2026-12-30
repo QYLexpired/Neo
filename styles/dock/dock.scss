@@ -3,7 +3,7 @@
 .dock__item {
     @include utils.icon;
     transition-property: box-shadow, background-color;
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
 }
 .dock__item--active,
 .dock__item--activefocus {
@@ -33,67 +33,3 @@
     left: 50%;
     transform: translateX(-50%);
 }
-/* 导致顶栏页签位置无法更新
-$dock-transition: 0.45s var(--neo-ease-spring-3);
-#dockLeft,
-#dockRight {
-    transition: display $dock-transition;
-    transition-behavior: allow-discrete;
-    width: 42px;
-}
-#dockLeft {
-    &:not(.fn__none) {
-        animation: neo-dockLeft-expand $dock-transition;
-    }
-    &.fn__none {
-        animation: neo-dockLeft-collapse $dock-transition;
-    }
-}
-#dockRight {
-    &:not(.fn__none) {
-        animation: neo-dockRight-expand $dock-transition;
-    }
-    &.fn__none {
-        animation: neo-dockLeft-collapse $dock-transition;
-    }
-}
-@keyframes neo-dockLeft-expand {
-    from {
-        width: 0px;
-        margin-right: var(--_layout-gap);
-    }
-    to {
-        width: 42px;
-        margin-right: calc(var(--_layout-gap) / -2);
-    }
-}
-@keyframes neo-dockLeft-collapse {
-    from {
-        width: 42px;
-        margin-right: calc(var(--_layout-gap) * -1.5);
-    }
-    to {
-        width: 0px;
-        margin-right: 0;
-    }
-}
-@keyframes neo-dockRight-expand {
-    from {
-        width: 0px;
-        margin-left: var(--_layout-gap);
-    }
-    to {
-        width: 42px;
-        margin-left: calc(var(--_layout-gap) / -2);
-    }
-}
-@keyframes neo-dockRight-collapse {
-    from {
-        width: 42px;
-        margin-left: calc(var(--_layout-gap) * -1.5);
-    }
-    to {
-        width: 0px;
-        margin-left: 0;
-    }
-}*/

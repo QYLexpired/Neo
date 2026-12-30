@@ -24,7 +24,7 @@
     outline-offset: -0.5px;
     padding: var(--_card-block-padding);
     margin: 0.4em 0;
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
     @at-root {
         .b3-typography .callout-title,
         .protyle-wysiwyg .callout-title,

@@ -5,7 +5,7 @@
     .b3-menu.b3-menu--sheet,
     .b3-dialog__container.mobile-bottom-sheet,
     .mobile-sheet-layout--standalone > .mobile-sheet-panel {
-        @include menu.menu-container-common(utils.$radius-box utils.$radius-box 0 0);
+        @include menu.menu-container-layered(utils.$radius-box utils.$radius-box 0 0);
         margin: 0;
     }
     .b3-dialog__container.mobile-bottom-sheet,
@@ -32,8 +32,8 @@
         .mobile-sheet-layout--standalone > .mobile-sheet-panel {
             --_sheet-available-height: 100cqh;
             --_sheet-radius: #{utils.$radius-box};
-            @supports (corner-shape: superellipse(1.4)) {
-                --_sheet-radius: #{utils.$radius-box * utils.$k};
+            @supports (corner-shape: superellipse(utils.$superellipse-factor)) {
+                --_sheet-radius: #{utils.$radius-box * utils.$superellipse-factor};
             }
             --_sheet-radius-y: round(up, clamp(0px, var(--_sheet-available-height) - 100%, var(--_sheet-radius)), var(--_sheet-radius));
             border-top-left-radius: var(--_sheet-radius) var(--_sheet-radius-y);

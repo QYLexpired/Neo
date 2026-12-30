@@ -6,7 +6,7 @@
     color: var(--b3-theme-accent);
 }
 .counter {
-    @include utils.superellipse-use(utils.$radius-chip);
+    @include utils.superellipse(utils.$radius-chip);
     &--bg,
     .block__icons & {
         background-color: var(--b3-list-hover);
@@ -23,7 +23,7 @@
     box-shadow: unset;
     background-color: transparent;
     transition: var(--b3-transition);
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
     &:hover {
         background-color: var(--b3-list-hover);
     }

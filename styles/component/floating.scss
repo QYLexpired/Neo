@@ -1,14 +1,14 @@
 @use "../utils";
-@mixin floating-element($radius: null, $glass: true, $luminous: true, $important: false) {
+@mixin floating-element($radius: null, $glass: true, $luminous: true, $important: false, $glass-selector: "&", $pseudo: null) {
     @if $radius != null {
-        @include utils.superellipse-use($radius, $important);
+        @include utils.superellipse($radius, $important);
     }
     box-shadow: var(--neo-main-shadow);
     @if $glass {
-        @include utils.frostedglass-floating;
+        @include utils.frostedglass-floating($glass-selector: $glass-selector);
         @if $luminous {
             @include utils.root-state(".neo-frostedglass-luminous-on") {
-                @include utils.frostedglass-luminous(floating);
+                @include utils.frostedglass-luminous(floating, $pseudo: $pseudo);
             }
         }
     } @else if $important {

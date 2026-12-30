@@ -27,7 +27,7 @@
     }
 }
 .sy__outline.workspace-review-outline--active {
-    @include dialog.dialog-container-common;
+    @include dialog.dialog-container-layered;
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -67,7 +67,7 @@
         flex: 0 1 auto;
         padding: 0 10px 10px;
         > button.b3-list-item {
-            @include utils.superellipse-use(utils.$radius-item);
+            @include utils.superellipse(utils.$radius-item);
             color: var(--b3-theme-on-surface);
             &:hover {
                 background-color: var(--b3-list-hover);
@@ -143,7 +143,7 @@
 .card__v2-completion-actions > .b3-button[data-type],
 .card__v2-session-actions > .b3-button[data-type],
 .card__v2-session-actions > .b3-button[data-rating] {
-    @include utils.superellipse-use(utils.$capsule);
+    @include utils.superellipse(utils.$capsule);
     outline: none;
     box-shadow: none;
     background-color: oklch(from var(--b3-theme-on-background) l c h / 0.05);
@@ -252,7 +252,7 @@
                 min-block-size: 44px;
             }
             padding-inline: 12px;
-            @include utils.superellipse-use(utils.$capsule);
+            @include utils.superellipse(utils.$capsule);
             &::after {
                 content: attr(aria-label);
                 font-size: 13px;
@@ -273,13 +273,13 @@
     outline: 1px solid var(--b3-border-color-trans);
     outline-offset: -1px;
     background: transparent;
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
 }
 .card__v2-picker-row,
 .card__v2-conflict-revision,
 .card__manage-thumbnail,
 .card__v2-management[data-card-layout="gallery"] .card__manage-thumbnail {
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
 }
 .card__v2-conflict-revision {
     background-color: var(--b3-list-hover);
@@ -292,7 +292,7 @@
 }
 @media (max-width: 839px) {
     .card__v2-image-options {
-        @include menu.menu-container-common-simple;
+        @include menu.menu-container-direct;
         .neo-frostedglass-luminous-on & {
             overflow: auto;
         }
@@ -441,7 +441,7 @@ div.card__v2-occlusion[data-flashcard-occlusion-id] {
     --_cloze-stops: var(--_cloze-dot) 0.105em, transparent 0.135em;
     --_cloze-spacing: 0.48em;
     --_cloze-alpha: 0.145;
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
     block-size: $placeholder-height;
 }
 %block-placeholder {
@@ -503,7 +503,7 @@ span.card__v2-occlusion[data-occlusion-id],
     --_cloze-stops: var(--_cloze-dot) 0.085em, transparent 0.115em;
     --_cloze-spacing: 0.408em;
     --_cloze-alpha: 0.35;
-    @include utils.superellipse-use(utils.$capsule);
+    @include utils.superellipse(utils.$capsule);
     inline-size: 1.8em;
     block-size: 0.85em;
     display: inline-block;
@@ -554,7 +554,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
 }
 .card__v2-choice-source,
 .card__v2-choice-option {
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
     padding: 8px;
     border: none;
     transition: var(--b3-transition);
@@ -605,7 +605,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
     transition-delay: 0s;
 }
 .card__v2-answer-result {
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
     outline: none;
     padding-inline: 12px;
     > svg {
@@ -642,7 +642,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
     }
 }
 .card__v2-management[data-details="true"] .card__v2-management-source-preview {
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
     box-sizing: border-box;
     padding: 12px;
     background-color: oklch(from var(--b3-theme-surface) l c h / 0.7);
@@ -650,14 +650,14 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
         font-weight: 600;
     }
     .card__manage-drawer-face {
-        @include utils.superellipse-use(utils.$radius-block);
+        @include utils.superellipse(utils.$radius-block);
     }
 }
 @container flashcard-management (min-width: 721px) {
     .card__v2-management[data-card-layout="table"] {
         .card__v2-managed-card {
             border-block-end: 0;
-            @include utils.superellipse-use(utils.$radius-item);
+            @include utils.superellipse(utils.$radius-item);
         }
         .card__v2-managed-header {
             background-color: var(--flashcard-management-surface);
@@ -670,7 +670,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
     }
 }
 .card__manage-sidebar {
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse(utils.$radius-card);
     border: unset;
     background-color: oklch(from var(--b3-theme-surface) l c h / 0.7);
     [data-type="stateShortcut"]::before {
@@ -739,7 +739,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
 .card__manage-row-status .card__v2-managed-badge,
 .card__manage-row-tags > span,
 .card__v2-managed-metrics [data-management-cell="due"] time {
-    @include utils.superellipse-use(utils.$radius-chip);
+    @include utils.superellipse(utils.$radius-chip);
     background-color: oklch(from currentColor l c h / 0.08);
 }
 .card__manage-row-status .card__v2-managed-badge:first-child,
@@ -755,7 +755,7 @@ span.card__v2-occlusion[data-occlusion-id].card__v2-occlusion--join-start {
     gap: 0;
     @include utils.overflow-fade-mask(utils.$fade-mask-m, "left right");
     > .b3-button {
-        @include utils.superellipse-use(utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item);
         position: relative;
         margin: 6px 3px;
         padding: 5px 16px;

@@ -18,5 +18,5 @@
     outline: .5px solid oklch(from currentColor l c h / 0.12);
     outline-offset: -0.5px;
     padding: 2px 4px;
-    @include utils.superellipse-use(utils.$radius-chip);
+    @include utils.superellipse(utils.$radius-chip);
 }

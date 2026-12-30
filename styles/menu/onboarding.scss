@@ -1,4 +1,4 @@
 @use "menu";
 .onboarding {
-    @include menu.menu-container-common;
+    @include menu.menu-container-layered;
 }

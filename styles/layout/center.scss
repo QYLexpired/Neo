@@ -6,7 +6,7 @@ body:not(.body--window) {
             padding: calc(var(--_layout-gap) / 2);
             min-height: 0;
             & > [data-type="wnd"] {
-                @include utils.superellipse(utils.$radius-layout);
+                border-radius: utils.$radius-layout;
                 box-shadow: var(--neo-layout-shadow-blur);
                 position: relative;
                 &::before {
@@ -38,7 +38,7 @@ body:not(.body--window) {
                     display: none;
                 }
                 & > .layout-tab-container {
-                    @include utils.superellipse(utils.$radius-layout);
+                    border-radius: utils.$radius-layout;
                     box-shadow: var(--neo-layout-shadow-blur);
                     position: relative;
                     &::before {

@@ -3,7 +3,7 @@
 $table-border-color: oklch(from currentColor l c h / 0.2);
 @mixin table-frame {
     border: 1px solid $table-border-color;
-    @include utils.superellipse-use(utils.$radius-block);
+    @include utils.superellipse(utils.$radius-block);
 }
 %neo-table,
 .b3-typography table,
@@ -81,7 +81,7 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
 .protyle-table-control__add--both {
     border: unset;
     box-shadow: none;
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
     background-color: transparent;
     background-image: unset;
     &:hover {
@@ -104,7 +104,7 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
 .protyle-table-control__handle {
     &::before {
         background-color: var(--b3-theme-on-surface);
-        @include utils.superellipse-use(utils.$radius-item);
+        @include utils.superellipse(utils.$radius-item);
     }
     svg {
         @include component.floating-element(utils.$radius-item, $luminous: false);

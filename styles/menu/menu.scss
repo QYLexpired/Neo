@@ -62,22 +62,35 @@
         @content;
     }
 }
-@mixin menu-container-common($radius: utils.$radius-card) {
+@mixin menu-container-layered($radius: utils.$radius-card) {
     border: unset;
     box-shadow: var(--b3-menu-shadow);
     background-color: var(--b3-menu-background);
-    @include utils.superellipse-use($radius);
+    @include utils.superellipse($radius);
     @include utils.root-state(".neo-frostedglass") {
         background-color: transparent;
         box-shadow: var(--b3-menu-shadow-blur);
     }
     @include utils.root-state(".neo-frostedglass-luminous-on") {
-        @include utils.frostedglass-luminous(menu);
+        @include utils.frostedglass-luminous(menu-container-layered);
     }
     &::before {
-        @include utils.frostedglass-before;
+        @include utils.frostedglass-layer;
         @include utils.frostedglass-menu;
         box-shadow: var(--b3-menu-shadow-inset);
+    }
+}
+@mixin menu-container-direct($radius: utils.$radius-card, $luminous: true, $scope: null) {
+    @include utils.superellipse($radius);
+    background-color: var(--b3-menu-background);
+    @include utils.frostedglass-menu($scope: $scope);
+    border: unset;
+    box-shadow: var(--b3-menu-shadow);
+    @if $luminous {
+        $scope-selector: if(sass($scope == global): ".neo-frostedglass-scope-global"; else: "");
+        @include utils.root-state("#{$scope-selector}.neo-frostedglass-luminous-on") {
+            @include utils.frostedglass-luminous(menu-container-direct);
+        }
     }
 }
 @keyframes neo-menu-entrance {
@@ -94,18 +107,6 @@
         transform: scale(1);
     }
 }
-@mixin menu-container-common-simple($luminous: true) {
-    @include utils.superellipse-use(utils.$radius-card);
-    background-color: var(--b3-menu-background);
-    @include utils.frostedglass-menu;
-    border: unset;
-    box-shadow: var(--b3-menu-shadow);
-    @if $luminous {
-        @include utils.root-state(".neo-frostedglass-luminous-on") {
-            @include utils.frostedglass-luminous(menu-simple);
-        }
-    }
-}
 :root {
     --_menu-padding: 8px;
     --_menu-item-lineheight: 24px;
@@ -116,7 +117,7 @@
 }
 .b3-menu,
 .b3-menu__submenu {
-    @include menu-container-common;
+    @include menu-container-layered;
     --b3-ui-menu-padding: var(--_menu-padding) 0;
     --b3-ui-menu-item-padding: 0 var(--_menu-padding);
 }
@@ -176,7 +177,7 @@
 }
 .b3-menu__item {
     line-height: var(--_menu-item-lineheight);
-    @include utils.superellipse-use(utils.$radius-item);
+    @include utils.superellipse(utils.$radius-item);
     @include menu-item-child-trans-origin;
     @include menu-item-child {
         transition-property: none !important;
