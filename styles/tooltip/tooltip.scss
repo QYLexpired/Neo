@@ -1,20 +1,9 @@
 @use "../utils";
+@use "../component";
 $tooltip-delay: 100ms;
-@mixin tooltip-common($luminous: true) {
-    color: var(--b3-theme-on-background);
-    background-color: var(--b3-menu-background);
-    @include utils.superellipse-use(utils.$radius-item);
-    @include utils.frostedglass-tooltip;
-    box-shadow: var(--neo-main-shadow);
-    line-height: 16px;
-    @if $luminous {
-        .neo-frostedglass-luminous-on & {
-            @include utils.frostedglass-luminous(tooltip);
-        }
-    }
-}
 .tooltip {
-    @include tooltip-common;
+    @include component.floating-element(utils.$radius-item);
+    line-height: 16px;
     animation: neo-tooltip-entrance 300ms var(--neo-ease-spring-2) both;
     animation-delay: $tooltip-delay !important;
     transform-origin: center;
@@ -34,7 +23,8 @@ $tooltip-delay: 100ms;
 }
 .b3-tooltips {
     &::after {
-        @include tooltip-common($luminous: false);
+        @include component.floating-element(utils.$radius-item, $luminous: false);
+        line-height: 16px;
         transition-delay: $tooltip-delay;
     }
     &:hover::after {

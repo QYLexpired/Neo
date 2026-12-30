@@ -62,11 +62,11 @@
         @content;
     }
 }
-@mixin menu-container-common {
+@mixin menu-container-common($radius: utils.$radius-card) {
     border: unset;
     box-shadow: var(--b3-menu-shadow);
     background-color: var(--b3-menu-background);
-    @include utils.superellipse-use(utils.$radius-card);
+    @include utils.superellipse-use($radius);
     @include utils.root-state(".neo-frostedglass") {
         background-color: transparent;
         box-shadow: var(--b3-menu-shadow-blur);
@@ -94,14 +94,16 @@
         transform: scale(1);
     }
 }
-@mixin menu-container-common-simple($luminous-type: menu-simple) {
+@mixin menu-container-common-simple($luminous: true) {
     @include utils.superellipse-use(utils.$radius-card);
     background-color: var(--b3-menu-background);
     @include utils.frostedglass-menu;
     border: unset;
     box-shadow: var(--b3-menu-shadow);
-    @include utils.root-state(".neo-frostedglass-luminous-on") {
-        @include utils.frostedglass-luminous($luminous-type);
+    @if $luminous {
+        @include utils.root-state(".neo-frostedglass-luminous-on") {
+            @include utils.frostedglass-luminous(menu-simple);
+        }
     }
 }
 :root {

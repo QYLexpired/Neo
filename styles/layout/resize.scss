@@ -44,7 +44,7 @@
         &:not(.layout__resize--lr) {
             margin: -3px 0;
             &::after {
-                background-color: var(--b3-border-color-trans);
+                background-color: var(--_ide-divider-color);
             }
             &:hover {
                 &::after {
@@ -55,7 +55,7 @@
         &--lr {
             margin: 0 -3px;
             &::after {
-                background-color: var(--b3-border-color-trans);
+                background-color: var(--_ide-divider-color);
                 top: 0;
                 height: 100%;
             }

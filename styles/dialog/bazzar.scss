@@ -1,6 +1,5 @@
 @use "../utils";
 @use "../component";
-@use "setting";
 .config-bazaar__panel {
     html[data-ui-density="compact"] & {
         --_bazaar-inset: 10px;
@@ -210,19 +209,17 @@
         padding: 0;
         font-size: 16px;
         position: absolute;
-        box-shadow: var(--neo-main-shadow);
-        @include utils.superellipse-use(utils.$circle);
         width: 32px;
         height: 32px;
         justify-content: center;
         z-index: 1;
         color: var(--b3-theme-on-surface);
-        background-color: var(--b3-theme-background);
-        @include utils.frostedglass-tooltip;
-        .neo-frostedglass-luminous-on & {
-            @include utils.frostedglass-luminous(tooltip);
+        &,
+        [data-frontend$="mobile"] #model .config--mobile &,
+        [data-frontend$="mobile"] #menu .config--mobile & {
+            @include component.floating-element(utils.$circle);
         }
-        @include setting.back-button-motion;
+        @include component.floating-button-press;
         .b3-list-item__text {
             display: none;;
         }

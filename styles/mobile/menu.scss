@@ -6,21 +6,17 @@
     }
 }
 .b3-menu.b3-menu--fullscreen {
-    background-color: var(--b3-theme-background);
-    border-radius: 0;
-    corner-shape: unset;
-    box-shadow: unset;
+    &:not(.b3-menu--sheet) {
+        background-color: var(--b3-theme-background);
+        border-radius: 0;
+        corner-shape: unset;
+        box-shadow: unset;
+    }
     [data-frontend$="mobile"] &:not(.b3-menu--sheet) {
-        @include utils.root-state(".neo-frostedglass-scope-global") {
-            background-color: transparent;
-        }
-        &::before {
-            @include utils.frostedglass-menu($scope: global);
-            @include utils.root-state(".neo-frostedglass-scope-global") {
-                border-radius: 0;
-                corner-shape: unset;
-                box-shadow: unset;
-            }
+        @include utils.frostedglass($blur: t, $color: background, $scope: global);
+        &::before,
+        &::after {
+            content: none;
         }
     }
     .b3-menu__title {

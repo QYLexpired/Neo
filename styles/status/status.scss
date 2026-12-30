@@ -11,11 +11,7 @@
 }
 @supports (bottom: anchor(--a bottom)) {
     html:not([data-frontend$="mobile"]) .status {
-        background-color: var(--b3-menu-background);
-        &:not(.status--floating),
-        &.status--floating-open {
-            @include utils.frostedglass-menu;
-        }
+        @include utils.frostedglass-floating($glass-selector: "&:not(.status--floating), &.status--floating-open");
         box-shadow: var(--neo-main-shadow);
         height: 28px;
         line-height: 28px;
@@ -44,7 +40,8 @@
             max-width: max(anchor-size(--anchor-layout-center) - 16px, 200px);
         }
         @include utils.root-state(".neo-frostedglass-luminous-on") {
-            @include utils.frostedglass-luminous(status);
+            --_status-position-factor: 3;
+            @include utils.frostedglass-luminous(floating, $pseudo: after);
         }
         .toolbar__item {
             &:hover {

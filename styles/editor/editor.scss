@@ -1,11 +1,10 @@
 @use "../utils";
 @use "../component";
-@use "../tooltip/tooltip";
 .protyle {
     background-color: transparent;
 }
 .protyle__formatting {
-    @include tooltip.tooltip-common;
+    @include component.floating-element(utils.$radius-item);
     border: 0;
     line-height: 20px;
     animation: neo-tooltip-entrance 0.2s var(--neo-ease-out-3);
@@ -98,15 +97,9 @@
     padding: 0 4px;
     max-width: max-content;
     transition: var(--b3-transition);
-    @include utils.superellipse-use(utils.$capsule);
-    box-shadow: var(--neo-main-shadow);
+    @include component.floating-element(utils.$capsule);
     .neo-frostedglass & {
         mix-blend-mode: luminosity;
-    }
-    background-color: var(--b3-theme-background);
-    @include utils.frostedglass-tooltip;
-    .neo-frostedglass-luminous-on & {
-        @include utils.frostedglass-luminous(toolbar);
     }
     & > .protyle-icon:only-child:not(.protyle-icon--text) {
         margin: 0 -4px;
@@ -173,18 +166,15 @@
     &::before {
         content: "";
         z-index: -1;
-        background-color: var(--b3-theme-background);
         box-shadow: var(--neo-main-shadow);
-        @include utils.frostedglass-tooltip;
+        @include utils.frostedglass-floating;
     }
     .neo-frostedglass-luminous-on & {
-        --neo-main-shadow: var(--_frostedglass-luminous-tooltip-shadow);
+        --neo-main-shadow: var(--_frostedglass-luminous-floating-shadow);
         &::after {
             content: "";
             z-index: -1;
-            box-shadow: var(--_frostedglass-luminous-tooltip-glow);
-            filter: blur(4px);
-            transform: translateY(8px);
+            @include utils.frostedglass-glow(floating);
         }
     }
 }

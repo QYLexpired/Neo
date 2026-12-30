@@ -1,36 +1,24 @@
 @use "../utils";
+@use "../menu/menu";
 @use "icon";
 [data-frontend$="mobile"] {
     .b3-menu.b3-menu--sheet,
     .b3-dialog__container.mobile-bottom-sheet,
     .mobile-sheet-layout--standalone > .mobile-sheet-panel {
-        background-color: var(--b3-menu-background);
-        @include utils.superellipse-use(utils.$radius-box utils.$radius-box 0 0);
-        box-shadow: var(--b3-menu-shadow);
+        @include menu.menu-container-common(utils.$radius-box utils.$radius-box 0 0);
         margin: 0;
     }
-    .b3-dialog__container.mobile-bottom-sheet {
-        @include utils.root-state(".neo-frostedglass") {
-            background-color: transparent;
-        }
-        @include utils.root-state(".neo-frostedglass-scope-global.neo-frostedglass-luminous-on") {
-            box-shadow: var(--b3-dialog-shadow-blur);
-        }
-        &::before {
-            @include utils.frostedglass($blur: t, $color: background);
-            @include utils.root-state(".neo-frostedglass") {
-                content: "";
+    .b3-dialog__container.mobile-bottom-sheet,
+    .mobile-sheet-layout--standalone > .mobile-sheet-panel {
+        @include utils.root-state(".neo-frostedglass-luminous-on") {
+            overflow: auto;
+            &::after {
+                bottom: 16px;
             }
         }
     }
     .mobile-sheet-layout--standalone > .mobile-sheet-panel {
         @include utils.root-state(".neo-frostedglass") {
-            background-color: var(--b3-theme-background);
-            box-shadow: var(--b3-dialog-shadow);
-        }
-        @include utils.root-state(".neo-frostedglass-scope-global") {
-            background-color: transparent;
-            box-shadow: var(--b3-dialog-shadow-blur);
             z-index: 0;
         }
     }
@@ -64,9 +52,8 @@
     }
     .b3-menu.b3-menu--sheet {
         overflow: clip;
-        @include utils.root-state(".neo-frostedglass") {
-            background-color: transparent;
-            box-shadow: var(--b3-menu-shadow-blur);
+        @include utils.root-state(".neo-frostedglass-luminous-on") {
+            overflow: clip;
         }
         > .b3-menu__title:not(.b3-menu__title--root) {
             z-index: 2;
@@ -99,9 +86,7 @@
     }
     .b3-menu--sheet > .b3-menu__title:not(.b3-menu__title--root) {
         padding: 0 10px;
-        > .b3-menu__icon {
-            @include icon.mobile-panel-icon;
-        }
+        @include icon.mobile-panel-svg(".b3-menu__icon");
         .b3-menu__label {
             display: none;
         }

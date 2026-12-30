@@ -48,9 +48,11 @@
     }
 }
 .emojis__title {
+    top: 4px;
     max-width: fit-content;
     padding: 4px 12px !important;
-    @include component.floating-title;
+    color: var(--b3-theme-on-surface);
+    @include component.floating-element(utils.$capsule);
 }
 .emojis__types {
     padding: 8px 8px 0 8px;

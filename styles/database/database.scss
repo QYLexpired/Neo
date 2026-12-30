@@ -1,5 +1,4 @@
 @use "../utils";
-@use "../tooltip";
 @use "../component";
 @use "../menu/menu";
 @use "../element/link";
@@ -92,11 +91,7 @@ $database-title-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000
     &,
     &:hover,
     &:active {
-        background-color: var(--b3-theme-background);
-    }
-    .neo-frostedglass & {
-        background-color: oklch(from var(--b3-theme-background) l c h / 0.8);
-        backdrop-filter: blur(3px);
+        @include component.floating-element($glass: false);
     }
     &:hover {
         background-image: unset;
@@ -245,9 +240,8 @@ span.av__celltext--url:not(:empty) {
 }
 // button
 .av__cell [data-type=block-more] {
-    background-color: var(--b3-theme-background);
+    @include component.floating-element(utils.$radius-chip, $glass: false);
     color: var(--b3-theme-on-surface);
-    @include utils.superellipse-use(utils.$radius-chip);
     line-height: 16px;
     &:hover {
         color: var(--b3-theme-on-background);
@@ -479,7 +473,8 @@ span.av__celltext--url:not(:empty) {
     box-shadow: inset -2px 0 0 var(--_resize-hl) !important;
 }
 .av__width-tip {
-    @include tooltip.tooltip-common;
+    @include component.floating-element(utils.$radius-item);
+    line-height: 16px;
 }
 .av__panel .b3-menu .b3-chips input {
     background-color: transparent;

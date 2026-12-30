@@ -1,6 +1,8 @@
 @use "menu";
-.protyle-hint {
+.protyle-hint:not(.keyboard__util > .protyle-hint) {
     @include menu.menu-container-common-simple;
+}
+.protyle-hint {
     padding: var(--_menu-padding) 0;
     animation: neo-menu-entrance 0.5s var(--neo-ease-spring-3);
     transform-origin: top left;

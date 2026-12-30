@@ -1,4 +1,5 @@
 @use "../utils";
+@use "../component";
 @use "../component/button";
 @use "../component/input";
 .mindmap-view {
@@ -59,15 +60,13 @@
     --_mindmap-node-outline-color: var(--_mindmap-border-color-hover);
     outline-offset: -1px;
 }
-.mindmap-view__node:not([data-mindmap-shape]),
-button.mindmap-view__relation {
+.mindmap-view__node:not([data-mindmap-shape]) {
     @include utils.superellipse-use(utils.$radius-item);
 }
 button.mindmap-view__relation {
+    @include component.floating-element($radius: utils.$capsule, $glass: false);
     z-index: 2;
     color: var(--b3-theme-accent);
-    background-color: var(--b3-menu-background);
-    box-shadow: var(--neo-main-shadow);
     line-height: 16px;
 }
 .mindmap-view__node[data-mindmap-shape=rectangle],
@@ -237,11 +236,13 @@ button.mindmap-view__relation {
 .mindmap-view__route-status,
 .mindmap-view__inspector-popover,
 .mindmap-view__zoom-actions {
-    scrollbar-width: none;
-    background-color: var(--b3-menu-background);
-    @include utils.frostedglass($blur: t, $color: menu);
+    @include component.floating-element($glass: false);
     border: unset;
-    box-shadow: var(--neo-main-shadow);
+    scrollbar-width: none;
+}
+.mindmap-view__route-status,
+.mindmap-view__inspector-popover,
+.mindmap-view__zoom-actions {
     @include utils.superellipse-use(utils.$radius-card);
 }
 $inspector-slot: 34px;
@@ -324,9 +325,7 @@ $inspector-padding: 12px;
 }
 .block__icon.mindmap-view__fold,
 .block__icon.mindmap-view__add-child {
-    @include utils.superellipse-use(utils.$circle, $important: true);
-    background-color: var(--b3-menu-background) !important;
-    box-shadow: var(--neo-main-shadow);
+    @include component.floating-element($radius: utils.$circle, $glass: false, $important: true);
     border: unset;
     &,
     svg {

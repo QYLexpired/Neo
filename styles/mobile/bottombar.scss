@@ -1,4 +1,5 @@
 @use "../utils";
+@use "../component";
 [data-frontend$="mobile"] body {
     --mobile-bottom-bar-offset: 0;
 }
@@ -7,15 +8,10 @@ html[data-frontend="mobile"] body.body--android::after {
     z-index: 2;
 }
 #mobileBottomBar {
-    @include utils.superellipse-use(utils.$capsule);
-    justify-self: center;
+    @include component.floating-element(utils.$capsule);
     border: unset;
-    box-shadow: var(--neo-main-shadow);
-    background-color: var(--b3-menu-background);
-    @include utils.frostedglass-menu;
-    .neo-frostedglass-luminous-on & {
-        @include utils.frostedglass-luminous(toolbar);
-    }
+    padding: 0;
+    justify-self: center;
 }
 .mobile-bottom-bar__item {
     @include utils.icon($important: true);

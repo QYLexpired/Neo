@@ -2,7 +2,7 @@
 #sidebar,
 #sidebarRight {
     background-color: var(--b3-theme-background);
-    @include utils.frostedglass-menu($scope: global);
+    @include utils.frostedglass($blur: t, $color: background, $scope: global);
     .toolbar--dark {
         background-color: transparent;
     }

@@ -1,6 +1,8 @@
 @use "../utils";
+@use "../component";
 [data-frontend$="mobile"] {
     .status {
+        @include component.floating-element(utils.$capsule);
         bottom: -32px;
         height: 28px;
         line-height: 28px;
@@ -8,12 +10,5 @@
         margin: 0 12px 3px 12px;
         width: calc(100% - 24px);
         justify-self: center;
-        @include utils.superellipse-use(utils.$capsule);
-        box-shadow: var(--neo-main-shadow);
-        background-color: var(--b3-menu-background);
-        @include utils.frostedglass-menu;
-        @include utils.root-state(".neo-frostedglass-luminous-on") {
-            @include utils.frostedglass-luminous(status);
-        }
     }
 }

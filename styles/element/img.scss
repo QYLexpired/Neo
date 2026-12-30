@@ -1,4 +1,5 @@
 @use "../utils";
+@use "../component";
 .protyle-wysiwyg [data-node-id] .img--select,
 .mindmap-view__content .img--select {
     filter: unset;
@@ -8,59 +9,23 @@
     }
 }
 .viewer-backdrop {
-    background-color: transparent;
-    animation: neo-img-in 0.25s forwards;
-    .neo-mode-dark & {
-        animation-name: neo-img-in-dark;
-    }
-}
-@keyframes neo-img-in {
-    0% {
-        backdrop-filter: none;
-        opacity: 0;
-    }
-    100% {
-        backdrop-filter: brightness(0.75);
-        opacity: 1;
-    }
-}
-@keyframes neo-img-in-dark {
-    0% {
-        backdrop-filter: none;
-        opacity: 0;
-    }
-    100% {
-        backdrop-filter: brightness(0.5);
-        opacity: 1;
-    }
+    background-color: oklch(from var(--b3-theme-background) l c h / 0.5);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 .viewer-navigation > .viewer-prev,
 .viewer-navigation > .viewer-next {
     width: 32px;
     height: 32px;
-    transition: color var(--b3-transition), 0.65s var(--neo-ease-spring-3);
-    @include utils.superellipse-use(utils.$circle);
-    box-shadow: var(--neo-main-shadow);
-    .neo-frostedglass & {
-        mix-blend-mode: luminosity;
-    }
-    background-color: var(--b3-theme-background);
     color: var(--b3-theme-on-surface);
-    @include utils.frostedglass-tooltip;
-    .neo-frostedglass-luminous-on & {
-        @include utils.frostedglass-luminous(toolbar);
-    }
+    @include component.floating-button-press;
+    &,
     &:hover,
     &:focus {
-        scale: 1.12;
-        box-shadow: var(--neo-main-shadow);
-        color: var(--b3-theme-on-background);
-        background-color: var(--b3-theme-background);
-        @include utils.frostedglass-tooltip;
+        @include component.floating-element(utils.$circle, $glass: false);
     }
-    &:active {
-        transform: scale(0.95);
-        transition: color var(--b3-transition), transform 0.15s var(--neo-ease-out-3);
+    &:focus {
+        color: var(--b3-theme-on-background);
     }
 }
 .viewer-magnifier {
@@ -68,27 +33,40 @@
     border: unset;
 }
 .viewer-footer {
-    background-color: var(--b3-theme-background);
-    .neo-frostedglass & {
-        background-color: oklch(from var(--b3-theme-background) l c h / 0.9);
-    }
+    background-color: transparent;
 }
 .viewer-navbar {
-    background-color: transparent;
+    background-color: oklch(from var(--b3-theme-surface) l c h / 0.8);
     .viewer-list {
         transition: var(--b3-transition);
     }
 }
-.viewer-title {
+.viewer-title:not(:empty),
+.viewer-tooltip {
+    @include component.floating-element(utils.$radius-item, $glass: false);
+    box-sizing: border-box;
+    padding: 4px 12px;
     color: var(--b3-theme-on-surface);
-    &:hover {
-        color: var(--b3-theme-on-surface);
-    }
+}
+.viewer-title:not(:empty) {
+    line-height: 20px;
+    opacity: 1;
+}
+.viewer-tooltip {
+    width: max-content;
+    height: auto;
+    margin: 0;
+    translate: -50% -50%;
 }
 .viewer-toolbar > ul > li {
     background-color: transparent;
     transition: var(--b3-transition);
+    &:focus {
+        box-shadow: none;
+    }
     svg {
+        width: 17px;
+        height: 17px;
         color: var(--b3-theme-on-surface) !important;
         transition: var(--b3-transition);
     }
@@ -98,12 +76,26 @@
         }
     }
 }
-.viewer-tooltip {
-    background-color: transparent;
-    color: var(--b3-theme-on-surface);
-    &:hover {
-        color: var(--b3-theme-on-surface);
-    }
+.viewer-container .viewer-toolbar > ul {
+    @include component.floating-element(utils.$capsule, $glass: false);
+    padding: 6px;
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    max-width: calc(100% - 16px);
+    margin: 10px auto 16px;
+}
+.viewer-container--mobile .viewer-toolbar > ul {
+    @include utils.superellipse-use(utils.$radius-box);
+}
+.viewer-container:not(.viewer-container--mobile) .viewer-toolbar > ul > li {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 24px;
+    margin: 0;
 }
 // OCR
 .b3-text-field.image-ocr__text {
@@ -115,12 +107,6 @@
 .table__cell-rich [data-node-id] .img__net,
 .table__cell-rich [data-table-cell-node] .img__net {
     transition: var(--b3-transition);
-    @include utils.superellipse-use(utils.$circle);
-    box-shadow: var(--neo-main-shadow);
-    background-color: var(--b3-theme-background);
-    @include utils.frostedglass-tooltip;
+    @include component.floating-element(utils.$circle);
     color: var(--b3-theme-accent);
-    .neo-frostedglass-luminous-on & {
-        @include utils.frostedglass-luminous(toolbar);
-    }
 }

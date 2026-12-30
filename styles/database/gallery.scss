@@ -1,5 +1,4 @@
 @use "../utils";
-@use "../tooltip";
 @use "../component";
 .av__gallery-item {
     box-shadow: var(--neo-main-shadow);
@@ -38,7 +37,9 @@
     top: 0.3125em;
 }
 .av__gallery-cover-position-tip {
-    @include tooltip.tooltip-common;
+    @include component.floating-element(utils.$radius-item);
+    color: var(--b3-theme-on-background);
+    line-height: 16px;
     font-size: min(85%, 9cqi);
     padding: 4px min(12px, 5cqi);
 }

@@ -1,4 +1,5 @@
 @use "../utils";
+@use "../component";
 .toolbar__icon {
     @include utils.superellipse-use(utils.$radius-item);
     color: var(--b3-theme-on-surface);
@@ -33,37 +34,69 @@
 #model .mobile-tabs__close {
     @include utils.icon;
 }
-@mixin mobile-panel-icon {
-    box-shadow: var(--neo-main-shadow);
-    background-color: var(--b3-theme-background);
-    @include utils.superellipse-use(utils.$circle);
+@mixin mobile-panel-icon($luminous: false) {
     padding: 8px;
     margin: 2px;
     height: 16px;
     width: 16px;
-    transition: var(--b3-transition), 0.65s var(--neo-ease-spring-4);
-    @include utils.frostedglass-tooltip;
+    @include component.floating-element(utils.$circle, $luminous: $luminous);
+    @include component.floating-button-press;
     &:hover {
-        color: var(--b3-theme-on-background);
         scale: 1;
     }
-    &:active {
-        transform: scale(1.2);
-        transition: var(--b3-transition), 0.65s var(--neo-ease-spring-4);
+}
+@mixin anchored-glow($anchor) {
+    content: "";
+    position: absolute;
+    position-anchor: $anchor;
+    position-visibility: anchors-visible;
+    top: anchor(top, 0px);
+    left: anchor(left, 0px);
+    width: anchor-size(width, 0px);
+    height: anchor-size(height, 0px);
+    border-radius: utils.$circle;
+    pointer-events: none;
+    z-index: 1;
+    @include utils.frostedglass-glow(floating);
+}
+@mixin mobile-panel-svg($selector) {
+    > #{$selector} {
+        @include mobile-panel-icon;
+    }
+    @supports (anchor-scope: --_panel-icon) and (width: anchor-size(width, 0px)) {
+        @include utils.root-state(".neo-frostedglass-luminous-on") {
+            anchor-scope: --_panel-icon, --_model-close;
+            > #{$selector} {
+                anchor-name: --_panel-icon;
+                --neo-main-shadow: var(--_frostedglass-luminous-floating-shadow);
+            }
+            &::after {
+                @include anchored-glow(--_panel-icon);
+            }
+        }
     }
 }
-#sidebar > .toolbar > .toolbar__icon,
-#sidebarRight > .toolbar > .toolbar__icon,
-#mobileTopBar > #toolbarSidebarLeft,
-#mobileTopBar > #toolbarSidebarRight,
-#menu > .toolbar > .toolbar__icon,
-#menu > .toolbar > .toolbar__button,
-#model > .toolbar > .toolbar__icon {
-    @include mobile-panel-icon;
+#sidebar > .toolbar,
+#sidebarRight > .toolbar,
+#menu > .toolbar,
+#model > .toolbar {
+    @include mobile-panel-svg(".toolbar__icon");
+}
+@supports (anchor-scope: --_panel-icon) and (width: anchor-size(width, 0px)) {
+    .neo-frostedglass-luminous-on #model > .toolbar {
+        > #modelClose {
+            anchor-name: --_model-close;
+        }
+        &::before {
+            @include anchored-glow(--_model-close);
+        }
+    }
 }
 #mobileTopBar > #toolbarSidebarLeft,
 #mobileTopBar > #toolbarSidebarRight,
 #menu > .toolbar > .toolbar__button {
+    @include mobile-panel-icon($luminous: true);
+    position: relative;
     box-sizing: content-box;
     > svg {
         width: 16px;
@@ -95,12 +128,4 @@
     min-height: 32px;
     top: 8px;
     left: 8px;
-    &:hover {
-        color: var(--b3-theme-on-background);
-        scale: 1;
-    }
-    &:active {
-        transform: scale(1.2);
-        transition: color var(--b3-transition), 0.65s var(--neo-ease-spring-3);
-    }
 }

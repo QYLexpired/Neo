@@ -1,4 +1,5 @@
 @use "../utils";
+@use "../component";
 @use "dialog";
 .config__panel {
     background-color: transparent;
@@ -100,17 +101,6 @@
 .config-about__motto {
     color: oklch(from var(--b3-theme-surface) l c h / 0.7);
 }
-@mixin back-button-motion {
-    transition: color var(--b3-transition), scale 250ms var(--neo-ease-out-3);
-    &:hover {
-        color: var(--b3-theme-on-background);
-        scale: 1.06;
-    }
-    &:active {
-        scale: 0.96;
-        transition-duration: var(--b3-transition), 100ms;
-    }
-}
 .config__view {
     $slide-distance: 64px;
     @include dialog.dialog-container-common;
@@ -153,19 +143,13 @@
             position: absolute;
             left: 12px;
             top: 12px;
-            box-shadow: var(--neo-main-shadow);
-            @include utils.superellipse-use(utils.$circle);
             width: 32px;
             height: 32px;
             justify-content: center;
             z-index: 1;
             color: var(--b3-theme-on-surface);
-            background-color: var(--b3-theme-background);
-            @include utils.frostedglass-tooltip;
-            .neo-frostedglass-luminous-on & {
-                @include utils.frostedglass-luminous(tooltip);
-            }
-            @include back-button-motion;
+            @include component.floating-element($radius: utils.$circle);
+            @include component.floating-button-press;
             .block__logoicon {
                 margin: 0;
                 padding: 0;

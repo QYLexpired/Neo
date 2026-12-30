@@ -10,6 +10,10 @@
     line-height: 16px;
 }
 #mobileTopBar {
+    background-color: var(--b3-theme-background);
+    .neo-frostedglass-luminous-on & {
+        z-index: 6;
+    }
     .toolbar__button {
         @include utils.icon;
     }
@@ -19,7 +23,4 @@
     & > .protyle-breadcrumb {
         background-color: var(--b3-theme-background);
     }
-}
-#mobileTopBar {
-    background-color: var(--b3-theme-background);
 }

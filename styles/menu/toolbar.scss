@@ -1,9 +1,7 @@
 @use "../utils";
-@use "menu";
+@use "../component/floating";
 .protyle-toolbar {
-    @include menu.menu-container-common-simple(toolbar);
-    box-shadow: var(--neo-main-shadow);
-    @include utils.superellipse-use(utils.$capsule);
+    @include floating.floating-element(utils.$capsule);
     padding: 6px;
     animation: neo-toolbar-entrance 0.45s var(--neo-ease-spring-2);
     transform-origin: 50% 150%;

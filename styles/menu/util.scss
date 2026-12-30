@@ -1,7 +1,9 @@
 @use "../utils";
 @use "menu";
-.protyle-util {
+.protyle-util:not(.protyle-util--mobile) {
     @include menu.menu-container-common-simple;
+}
+.protyle-util {
     padding: var(--_menu-padding) 0;
     animation: neo-menu-entrance 0.5s var(--neo-ease-spring-3);
     transform-origin: center;

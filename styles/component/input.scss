@@ -266,6 +266,7 @@ $slider-track-height: 6px;
     }
 }
 .protyle-scroll__bar .b3-slider {
+    --neo-main-shadow: var(--neo-main-shadow-rotate);
     padding: 0 4px;
     height: 18px;
 }

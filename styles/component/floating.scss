@@ -1,0 +1,30 @@
+@use "../utils";
+@mixin floating-element($radius: null, $glass: true, $luminous: true, $important: false) {
+    @if $radius != null {
+        @include utils.superellipse-use($radius, $important);
+    }
+    box-shadow: var(--neo-main-shadow);
+    @if $glass {
+        @include utils.frostedglass-floating;
+        @if $luminous {
+            @include utils.root-state(".neo-frostedglass-luminous-on") {
+                @include utils.frostedglass-luminous(floating);
+            }
+        }
+    } @else if $important {
+        background-color: var(--b3-menu-background) !important;
+    } @else {
+        background-color: var(--b3-menu-background);
+    }
+}
+@mixin floating-button-press {
+    transition: color var(--b3-transition), transform 0.65s var(--neo-ease-spring-3), filter 0.32s var(--neo-ease-out-3);
+    &:hover {
+        color: var(--b3-theme-on-background);
+    }
+    &:active {
+        transform: scale(1.2);
+        filter: brightness(1.05) saturate(1.05);
+        transition-duration: var(--b3-transition), 0.65s, 90ms;
+    }
+}

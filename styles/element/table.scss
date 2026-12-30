@@ -1,5 +1,5 @@
 @use "../utils";
-@use "../tooltip";
+@use "../component";
 $table-border-color: oklch(from currentColor l c h / 0.2);
 @mixin table-frame {
     border: 1px solid $table-border-color;
@@ -96,7 +96,8 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
     }
 }
 .protyle-table-control__size {
-    @include tooltip.tooltip-common;
+    @include component.floating-element(utils.$radius-item);
+    line-height: 16px;
     animation: neo-tooltip-entrance 0.6s var(--neo-ease-spring-3);
 }
 // 控制
@@ -106,14 +107,12 @@ $table-border-color: oklch(from currentColor l c h / 0.2);
         @include utils.superellipse-use(utils.$radius-item);
     }
     svg {
-        background-color: var(--b3-menu-background);
-        @include utils.frostedglass-tooltip;
-        @include utils.superellipse-use(utils.$radius-item);
-        box-shadow: none;
+        @include component.floating-element(utils.$radius-item, $luminous: false);
         color: var(--b3-theme-on-surface);
-        outline: 0.5px solid oklch(from currentColor l c h / 0.25);
-        outline-offset: -0.5px;
     }
+}
+.protyle-table-control__handle--column svg {
+    --neo-main-shadow: var(--neo-main-shadow-rotate);
 }
 .protyle-table-control__height,
 .protyle-table-control__width {
