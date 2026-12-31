@@ -5,13 +5,12 @@ $message-exit:
     filter 1.2s var(--neo-ease-spring-2),
     scale 1.2s var(--neo-ease-spring-2);
 .b3-snackbar {
-    --_message-entrance-delay: 0s;
     width: fit-content;
     margin-left: auto;
     transition: none !important;
     transform: none !important;
     .b3-snackbars--show &:not(.b3-snackbar--hide) {
-        animation: neo-message-entrance 0.35s var(--neo-ease-spring-1) var(--_message-entrance-delay) backwards;
+        animation: neo-message-entrance 320ms var(--neo-ease-spring-1);
     }
     &--hide {
         opacity: 0;
@@ -21,9 +20,6 @@ $message-exit:
         transition: $message-exit !important;
     }
     @for $index from 2 through 5 {
-        &:nth-child(#{$index}) {
-            --_message-entrance-delay: #{($index - 1) * 70ms};
-        }
         &--hide:nth-child(#{$index} of .b3-snackbar--hide) {
             transition-delay: ($index - 1) * 40ms !important;
         }
