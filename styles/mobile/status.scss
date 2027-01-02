@@ -2,7 +2,7 @@
 @use "../component";
 [data-frontend$="mobile"] {
     .status {
-        @include component.floating-element(utils.$capsule);
+        @include component.floating-element(utils.$capsule, $liquid: capsule);
         bottom: -32px;
         height: 28px;
         line-height: 28px;

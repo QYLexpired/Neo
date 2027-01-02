@@ -13,8 +13,9 @@
 @supports (bottom: anchor(--a bottom)) {
     html:not([data-frontend$="mobile"]) .status {
         @include floating.floating-element(
-            $glass-selector: "&:not(.status--floating), &.status--floating-open",
-            $pseudo: after
+            $glass-selector: "&:not(.status--floating)",
+            $pseudo: after,
+            $liquid: capsule
         );
         height: 28px;
         line-height: 28px;
@@ -29,6 +30,7 @@
             opacity: 0;
             transition: clip-path var(--_floating-status-motion), opacity 150ms ease, visibility 0s 150ms;
             &.status--floating-open {
+                @include utils.glass-menu($liquid: status);
                 --_floating-status-motion: 400ms var(--neo-ease-spring-2);
                 clip-path: inset(-24px 0 0 -24px round 0);
                 opacity: 1;
@@ -42,8 +44,11 @@
             right: calc(anchor(--anchor-layout-center right) + calc(var(--_layout-gap) * var(--_status-position-factor, 1.5)));
             max-width: max(anchor-size(--anchor-layout-center) - 16px, 200px);
         }
-        @include utils.root-state(".neo-frostedglass-luminous-on") {
+        @include utils.root-state(".neo-glass-luminous-on") {
             --_status-position-factor: 3;
+        }
+        & > .status__msg:empty {
+            padding-left: 0;
         }
         .toolbar__item {
             &:hover {

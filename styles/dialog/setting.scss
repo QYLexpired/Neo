@@ -101,6 +101,19 @@
 .config-about__motto {
     color: oklch(from var(--b3-theme-surface) l c h / 0.7);
 }
+[data-frontend$="desktop"].neo-glass-scope-global {
+    $open-view: ".config__view--show:not(.fn__none)";
+    .b3-dialog__container:has(.config__panel > #{$open-view}),
+    .b3-dialog__container:has(.config__panel > .config__tab-wrap > .config__tab-container:not(.fn__none) #{$open-view}),
+    .config__panel .config__view:has(~ #{$open-view}),
+    .config__panel:has(> #{$open-view}) > .config__tab-wrap .config__view {
+        background-color: var(--b3-theme-background);
+        &::before,
+        &::after {
+            content: none;
+        }
+    }
+}
 .config__view {
     $slide-distance: 64px;
     @include dialog.dialog-container-layered;
@@ -148,7 +161,7 @@
             justify-content: center;
             z-index: 1;
             color: var(--b3-theme-on-surface);
-            @include component.floating-element($radius: utils.$circle);
+            @include component.floating-element(utils.$circle, $liquid: capsule);
             @include component.floating-button-press;
             .block__logoicon {
                 margin: 0;

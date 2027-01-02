@@ -347,7 +347,7 @@ span.av__celltext--url:not(:empty) {
 .av__panel .b3-menu,
 .av__automation-filter {
     .av__select-dropdown {
-        @include menu.menu-container-direct;
+        @include menu.menu-container-direct($liquid: menu);
         padding: var(--_menu-padding);
     }
     .av__select-option,
@@ -473,7 +473,7 @@ span.av__celltext--url:not(:empty) {
     box-shadow: inset -2px 0 0 var(--_resize-hl) !important;
 }
 .av__width-tip {
-    @include component.floating-element(utils.$radius-item);
+    @include component.floating-element(utils.$radius-item, $liquid: tooltip);
     line-height: 16px;
 }
 .av__panel .b3-menu .b3-chips input {
@@ -700,7 +700,7 @@ span.av__celltext--url:not(:empty) {
 .av__richtext-mask {
     background-color: transparent;
     > .av__richtext-editor {
-        @include menu.menu-container-layered;
+        @include menu.menu-container-layered($liquid: menu);
     }
 }
 // 条件颜色

@@ -198,7 +198,6 @@ $neo-custom-task-codes: neo-list-exclude($neo-task-codes, $neo-standard-task-cod
         }
     }
 }
-// 取消任务状态删除线
 .li[data-subtype="t"] > .p,
 .tabs-task ~ .tabs-tab-label {
     text-decoration: none !important;

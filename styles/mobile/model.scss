@@ -1,7 +1,7 @@
 @use "../utils";
 #model {
     background-color: var(--b3-theme-background);
-    @include utils.frostedglass($blur: t, $color: background, $scope: global);
+    @include utils.glass-material($blur: t, $color: background, $scope: global);
     #modelMain > .fn__flex-column {
         background-color: transparent !important;
     }

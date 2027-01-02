@@ -214,7 +214,7 @@ button.mindmap-view__relation {
 .mindmap-view__toolbar-group {
     @include utils.superellipse(utils.$radius-card);
     background-color: var(--b3-theme-background);
-    .neo-frostedglass & {
+    .neo-glass & {
         background-color: oklch(from var(--b3-theme-background) l c h / 0.8);
     }
 }

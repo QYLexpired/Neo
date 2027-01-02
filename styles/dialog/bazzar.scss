@@ -41,7 +41,7 @@
         margin: 0 16px;
         min-height: 42px;
         box-sizing: border-box;
-        .neo-frostedglass & {
+        .neo-glass & {
             background-color: transparent;
             input,
             select,
@@ -206,7 +206,6 @@
         top: 12px;
         left: 12px;
         margin: 0;
-        padding: 0;
         font-size: 16px;
         position: absolute;
         width: 32px;
@@ -215,9 +214,10 @@
         z-index: 1;
         color: var(--b3-theme-on-surface);
         &,
-        [data-frontend$="mobile"] #model .config--mobile &,
-        [data-frontend$="mobile"] #menu .config--mobile & {
-            @include component.floating-element(utils.$circle);
+        #model .config--mobile &,
+        #menu .config--mobile & {
+            padding: 0;
+            @include component.floating-element(utils.$circle, $liquid: capsule);
         }
         @include component.floating-button-press;
         .b3-list-item__text {

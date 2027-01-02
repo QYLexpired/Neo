@@ -1,6 +1,6 @@
 @use "menu";
 .protyle-hint:not(.keyboard__util > .protyle-hint) {
-    @include menu.menu-container-direct;
+    @include menu.menu-container-direct($liquid: menu);
 }
 .protyle-hint {
     padding: var(--_menu-padding) 0;

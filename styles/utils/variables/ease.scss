@@ -5,6 +5,9 @@ $input-outline-transition:
     outline-color $input-outline-duration var(--neo-ease-out-2),
     outline-offset $input-outline-duration var(--neo-ease-out-2),
     outline-style 0s $input-outline-duration;
+$thumb-spring: transform 0.6s var(--neo-ease-spring-3);
+$thumb-press: $thumb-spring, background-color 45ms ease-out, box-shadow 75ms;
+$thumb-release: $thumb-spring, background-color 110ms 50ms, box-shadow 120ms 50ms, backdrop-filter 0s 170ms allow-discrete;
 :root {
     --neo-ease-1: cubic-bezier(0.25, 0, 0.5, 1);
     --neo-ease-2: cubic-bezier(0.25, 0, 0.4, 1);

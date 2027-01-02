@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "../utils";
 @use "../menu/menu";
 @use "button";
@@ -41,7 +42,6 @@ $menu-offset: calc(-1 * $menu-padding);
             outline-style: none;
         }
     }
-    // 普通输入框和内部可编辑的复合输入框共用聚焦样式。
     &:focus-within {
         box-shadow: unset;
         background-color: var(--b3-list-hover);
@@ -76,12 +76,12 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         display: none;
     }
     &::picker(select) {
-        @include menu.menu-container-direct($luminous: false);
+        @include menu.menu-container-direct($luminous: false, $liquid: menu);
         appearance: base-select;
         color: var(--b3-theme-on-background);
         padding: $menu-padding;
-        .neo-frostedglass-luminous-on & {
-            @include utils.frostedglass-luminous(menu-container-direct, $preserve-overflow: true) using ($offset) {
+        .neo-glass-luminous-on & {
+            @include utils.glass-luminous(menu-container-direct, $preserve-overflow: true) using ($offset) {
                 // 收回与位移相同的距离，避免光晕盒子撑大 picker 的滚动区域
                 bottom: $offset;
             }
@@ -197,7 +197,6 @@ body.body--linux .b3-select { // body用来覆盖思源样式
         background-color: var(--b3-theme-background) !important;    
     }
 }
-// 验证码图片与输入框共用外层描边。
 .b3-form__img > .b3-text-field:focus-within {
     outline: none;
 }
@@ -225,11 +224,14 @@ html[data-frontend*="desktop"] {
         width: calc(100% + 2 * $template-inset);
     }
 }
-$slider-thumb-border-width: 0;
-$slider-thumb-y: -5px;
-$slider-thumb-height: 13px;
-$slider-thumb-width: 20px;
 $slider-track-height: 6px;
+$slider-unit: math.div($slider-track-height, 7);
+$slider-thumb-width: 27 * $slider-unit;
+$slider-thumb-height: 18 * $slider-unit;
+$slider-thumb-scale: 1.3;
+:root {
+    --_slider-thumb-width: #{$slider-thumb-width};
+}
 .b3-slider,
 .protyle-scroll__bar .b3-slider {
     height: 26px;
@@ -243,25 +245,23 @@ $slider-track-height: 6px;
     }
     &::-webkit-slider-thumb {
         -webkit-appearance: none;
-        height: $slider-thumb-height;
         width: $slider-thumb-width;
-        margin-top: calc(($slider-track-height - $slider-thumb-height) / 2);
+        height: $slider-thumb-height;
+        margin-top: math.div($slider-track-height - $slider-thumb-height, 2);
         @include utils.superellipse(utils.$capsule);
         background: #ffffff;
         box-shadow: var(--neo-main-shadow) !important;
-        transition: 0.8s var(--neo-ease-spring-4);
+        transform: none !important;
+        transition: utils.$thumb-release;
     }
     .neo-mode-dark &::-webkit-slider-thumb {
-        background-color: #e0e0e0 !important;
+        background-color: #e0e0e0;
     }
-    &:hover {
-        &::-webkit-slider-thumb {
-            transform: none !important;
-        }
-    }
-    &:focus {
-        &::-webkit-slider-thumb {
-            transform: scale(1.25) !important;
+    &:enabled:active:not([aria-disabled="true"])::-webkit-slider-thumb {
+        transform: scale($slider-thumb-scale) !important;
+        transition: utils.$thumb-press;
+        &:active {
+            @include utils.glass-liquid(slider, $color: thumb);
         }
     }
 }

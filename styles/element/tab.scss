@@ -165,7 +165,6 @@
         box-shadow: var(--neo-main-shadow);
     }
 }
-// 未初始化的页签块
 .protyle-wysiwyg .tabs[data-node-id]:not([data-tabs-ready=true]),
 .b3-typography .tabs[data-node-id]:not([data-tabs-ready=true]) {
     @include utils.superellipse(utils.$radius-block);
@@ -175,7 +174,6 @@
         padding: 0;
     }
 }
-// PDF 展开全部页签，每组标题与正文共用编辑器的背景。
 body[data-export-pdf="true"] #preview .tabs[data-node-id]:not([data-tabs-ready=true]) {
     border: 0;
     padding: 0;

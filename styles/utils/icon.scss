@@ -32,7 +32,6 @@ $task-cancelled-mask: $input-checkbox-indeterminate-mask;
     mask-size: contain;
     mask-repeat: no-repeat;
 }
-// 辅助：根据 $important 决定是否输出 !important
 @mixin _maybe-important($prop, $value, $important: false) {
     @if $important {
         #{$prop}: $value !important;

@@ -18,7 +18,7 @@ body {
 html[data-frontend] {
     &::after {
         display: var(--_neo-plus-inactive-notice, block);
-        content: "Note: Neo+ is not installed or enabled, so the theme will not display correctly.";
+        content: "Important: For the full Neo experience, please install and enable the Neo+ companion plugin.";
         position: fixed;
         top: 50%;
         left: 50%;
@@ -44,10 +44,10 @@ html[data-frontend] {
 }
 html[data-frontend][lang="zh-CN"] {
     &::after {
-        content: "注意：当前未安装或未启用Neo+插件，Neo主题无法正常显示";
+        content: "重要提醒：为获得完整的主题体验，请安装并启用配套插件Neo+";
     }
 }
-// 兼容尚未提供 --_neo-plus-inactive-notice 的旧版 Neo+，避免仅更新主题时宿主误报。
+// 兼容尚未提供 --_neo-plus-inactive-notice 的旧版 Neo+，避免仅更新主题时宿主误报
 html.neo-enabled::after {
     display: none;
 }

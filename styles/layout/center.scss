@@ -60,8 +60,20 @@ body:not(.body--window) {
         }
     }
 }
-.layout__empty .b3-list-item {
-    --b3-list-hover: transparent;
+.layout__empty {
+    // 发布页的图标与快捷列表共用上下自动边距，覆盖图标的内联负边距。
+    & > img:not(.fn__none) {
+        margin-top: auto !important;
+        max-width: min(192px, 100%);
+        max-height: 40%;
+        object-fit: contain;
+        & + .b3-list {
+            margin-top: 0;
+        }
+    }
+    .b3-list-item {
+        --b3-list-hover: transparent;
+    }
 }
 .layout__empty,
 #empty.b3-list--mobile {
@@ -80,7 +92,6 @@ body:not(.body--window) {
         }
     }
 }
-// 让手机端空白页导航视觉居中
 #empty.b3-list--mobile {
     display: grid;
     grid-template-columns: fit-content(200px);

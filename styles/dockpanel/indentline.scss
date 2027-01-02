@@ -12,7 +12,6 @@
 }
 #sidebar .b3-list--mobile,
 #sidebarRight .b3-list--mobile {
-    // 移动端侧栏的箭头为 14px。
     --_indent-arrow-half-width: 7px;
     --_sidebar-toggle-padding: 8px;
     .sy__backlink .backlinkList__item > .b3-list-item {
@@ -82,7 +81,6 @@ body > .tag-tree__list,
         padding-inline: var(--_sidebar-toggle-padding) !important;
     }
     & > .b3-list > ul > .file-tree__row[data-type="navigation-closed"] {
-        // 关闭的笔记本在分组标题下显示为一级子项。
         --_file-tree-depth-offset: 1;
     }
 }

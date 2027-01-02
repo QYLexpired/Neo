@@ -1,7 +1,7 @@
 @use "../utils";
 @use "../component/floating";
 .protyle-toolbar {
-    @include floating.floating-element(utils.$capsule);
+    @include floating.floating-element(utils.$capsule, $liquid: capsule);
     padding: 6px;
     animation: neo-toolbar-entrance 0.45s var(--neo-ease-spring-2);
     transform-origin: 50% 150%;

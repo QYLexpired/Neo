@@ -5,16 +5,9 @@
 > Neo主题是完全免费的，如果喜欢这个主题，欢迎在[GitHub](https://github.com/QYLexpired/Neo)为我点亮小星星，也可以[请我喝杯咖啡](https://icnmjy02sv9g.feishu.cn/wiki/FekNwrtB7ia1WckYelRckwzZnig?from=from_copylink)
 ## 更新日志
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
-### <span style="font-family: neo;">1.8.13</span>
+### <span style="font-family: neo;">2.0.0</span>
 - 引入液态玻璃材质
 - 为消息提示框引入粒子动效
-### <span style="font-family: neo;">1.8.12</span>
-- 全面适配思维导图样式
-- 修复侧栏标签列表缩进异常的问题
-- 优化部分纹理效果
-- 超级融合支持配置题头图效果
-- 优化Linux端窗口控制按钮
-- 移除繁体中文支持
 ## 说明
 - 主题的部分样式和功能无法仅通过CSS实现，因此需要安装并启用主题的配套插件：[Neo+](https://github.com/QYLexpired/Neo-Plus)（点击[此处](siyuan://bazaar/plugins/Neo-Plus/readme)跳转至Neo+集市页）
 - Neo主题和Neo+插件均不会对文档数据进行任何修改，可随时启用或停用，不存在迁移负担
@@ -25,7 +18,7 @@
 #### 精致考究的设计
 - 采用OKLCH色彩空间构建色彩模型，实现灵活的配色扩展并兼顾文字可读性
 - 使用超椭圆平滑圆角
-- 全局使用毛玻璃效果，让界面通透且富有层次感
+- 全局使用玻璃材质，让界面通透且富有层次感
 - 引入溢出渐隐效果，让滚动内容在边缘自然淡出
 - 添加弹性缓动动效，让界面切换与操作反馈更自然
 #### 千变万化的配色
@@ -61,8 +54,8 @@
     - 该特性添加了部分模糊、折射效果，可能导致卡顿
 - 多列斜杠菜单
     - 存在分屏时，菜单可能会延伸到其他编辑器，导致遮挡区域的光标无法通过方向键移动到其他块
-- 毛玻璃
-    - 导致渲染压力增加，若感知卡顿需关闭或调整至轻量档位
+- 玻璃材质
+    - 导致渲染压力增加，若感知卡顿需关闭或调整至轻量档位，其中液态玻璃材质需谨慎开启
 - 流体光标
     - 光标拖尾动画会导致性能显著降低，需谨慎开启
 ## 致谢

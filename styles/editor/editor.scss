@@ -4,7 +4,7 @@
     background-color: transparent;
 }
 .protyle__formatting {
-    @include component.floating-element(utils.$radius-item);
+    @include component.floating-element(utils.$radius-item, $liquid: tooltip);
     border: 0;
     line-height: 20px;
     animation: neo-tooltip-entrance 0.2s var(--neo-ease-out-3);
@@ -89,7 +89,7 @@
 }
 .fullscreen {
     background-color: var(--b3-theme-background);
-    @include utils.frostedglass($blur: l, $color: background, $scope: global);
+    @include utils.glass-material($blur: l, $color: background, $scope: global);
 }
 .protyle-icons,
 .av__gallery-actions,
@@ -97,8 +97,8 @@
     padding: 0 4px;
     max-width: max-content;
     transition: var(--b3-transition);
-    @include component.floating-element(utils.$capsule);
-    .neo-frostedglass & {
+    @include component.floating-element(utils.$capsule, $liquid: capsule);
+    .neo-glass & {
         mix-blend-mode: luminosity;
     }
     & > .protyle-icon:only-child:not(.protyle-icon--text) {
@@ -166,14 +166,14 @@
     &::before {
         content: "";
         z-index: -1;
-        @include component.floating-element($luminous: false);
+        @include component.floating-element($luminous: false, $liquid: capsule);
     }
-    .neo-frostedglass-luminous-on & {
-        --neo-main-shadow: var(--_frostedglass-luminous-floating-shadow);
+    .neo-glass-luminous-on & {
+        --neo-main-shadow: var(--_glass-luminous-floating-shadow);
         &::after {
             content: "";
             z-index: -1;
-            @include utils.frostedglass-glow(floating);
+            @include utils.glass-glow(floating);
         }
     }
 }

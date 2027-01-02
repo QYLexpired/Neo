@@ -13,7 +13,7 @@
         box-shadow: unset;
     }
     [data-frontend$="mobile"] &:not(.b3-menu--sheet) {
-        @include utils.frostedglass($blur: t, $color: background, $scope: global);
+        @include utils.glass-material($blur: t, $color: background, $scope: global);
         &::before,
         &::after {
             content: none;

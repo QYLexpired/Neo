@@ -8,16 +8,18 @@ $-root-states: (
     ".neo-mode-light",
     ".neo-mode-dark"
 );
-@mixin root-state($state) {
+@mixin root-state($states) {
     $targets: ();
-    @each $branch in & {
-        $first: list.nth($branch, 1);
-        @if selector.is-superselector($-root-states, $first) {
-            $branch: list.set-nth($branch, 1, selector.unify($state, $first));
-        } @else {
-            $branch: list.join($state, $branch, space);
+    @each $state in $states {
+        @each $branch in & {
+            $first: list.nth($branch, 1);
+            @if selector.is-superselector($-root-states, $first) {
+                $branch: list.set-nth($branch, 1, selector.unify($state, $first));
+            } @else {
+                $branch: list.join($state, $branch, space);
+            }
+            $targets: list.append($targets, $branch, comma);
         }
-        $targets: list.append($targets, $branch, comma);
     }
     @at-root #{$targets} {
         @content;

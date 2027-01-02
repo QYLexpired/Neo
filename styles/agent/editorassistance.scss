@@ -1,7 +1,7 @@
 @use "../menu/menu";
 @use "../component";
 .ai-editor-panel {
-    @include menu.menu-container-layered;
+    @include menu.menu-container-layered($liquid: menu);
 }
 .ai-editor-panel__header {
     border-bottom: unset;

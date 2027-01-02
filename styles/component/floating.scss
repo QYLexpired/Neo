@@ -1,14 +1,14 @@
 @use "../utils";
-@mixin floating-element($radius: null, $glass: true, $luminous: true, $important: false, $glass-selector: "&", $pseudo: null) {
+@mixin floating-element($radius: null, $glass: true, $luminous: true, $important: false, $glass-selector: "&", $pseudo: null, $liquid: null, $scope: null) {
     @if $radius != null {
         @include utils.superellipse($radius, $important);
     }
     box-shadow: var(--neo-main-shadow);
     @if $glass {
-        @include utils.frostedglass-floating($glass-selector: $glass-selector);
+        @include utils.glass-floating($scope: $scope, $glass-selector: $glass-selector, $liquid: $liquid);
         @if $luminous {
-            @include utils.root-state(".neo-frostedglass-luminous-on") {
-                @include utils.frostedglass-luminous(floating, $pseudo: $pseudo);
+            @include utils.root-state(utils.glass-state(".neo-glass-luminous-on", $scope)) {
+                @include utils.glass-luminous(floating, $pseudo: $pseudo);
             }
         }
     } @else if $important {
@@ -16,6 +16,9 @@
     } @else {
         background-color: var(--b3-menu-background);
     }
+}
+.neo-glass-preview-control {
+    @include floating-element($liquid: preview, $scope: preview);
 }
 @mixin floating-button-press {
     transition: color var(--b3-transition), transform 0.65s var(--neo-ease-spring-3), filter 0.32s var(--neo-ease-out-3);

@@ -1,7 +1,17 @@
+@use "../component/switch";
 @use "../utils/variables/ease";
+@use "../utils/variables/radius";
 @use "../utils/variables/shadow";
 @use "../utils/rootstate";
+@use "../utils/superellipse";
 $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoast, bubblegum;
+$switch-diameter: switch.$switch-unit * 12;
+$switch-inset: switch.$switch-unit * 3;
+$switch-checked-x: switch.$switch-width - $switch-diameter - $switch-inset;
+$switch-transition:
+    transform 0.6s var(--neo-ease-spring-3),
+    background-color 0.6s var(--neo-ease-spring-3),
+    box-shadow 0.6s var(--neo-ease-spring-3);
 @mixin brutalism-palette {
     @each $p in $brutalism-palettes {
         .neo-palette-#{$p} {
@@ -36,40 +46,69 @@ $brutalism-palettes: zine, retroconsole, bumblebee, glitch, acid, californiacoas
         @include brutalism-shadow;
     }
     .b3-switch {
+        @include superellipse.superellipse(radius.$capsule);
         background-color: var(--b3-theme-background);
         box-shadow: var(--neo-main-shadow) !important;
-        &::after {
-            width: 12px !important;
-            height: 12px !important;
-            background-color: var(--_brutalism-ink);
-            transform: translateX(3px) translateY(-50%);
+        transition: background-color 0.8s, box-shadow 0.8s, transform 0.45s var(--neo-ease-spring-3);
+        &::before {
+            display: none !important;
+            backdrop-filter: none !important;
         }
-        &:active {
+        &::after {
+            width: $switch-diameter !important;
+            height: $switch-diameter !important;
+            @include superellipse.superellipse(radius.$capsule);
+            background-color: var(--_brutalism-ink) !important;
+            translate: none;
+            transform: translateX($switch-inset) translateY(-50%);
+            transition: $switch-transition;
+        }
+        &:active:not(:disabled):not([aria-disabled="true"]) {
             &::after {
                 box-shadow: 0 0 0 1px var(--_brutalism-ink) inset;
-                transform: translateX(3px) translateY(-50%) !important;
+                transform: translateX($switch-inset) translateY(-50%) !important;
+                transition: $switch-transition;
             }
             &:checked::after {
-                transform: translateX(21px) translateY(-50%) !important;
+                transform: translateX($switch-checked-x) translateY(-50%) !important;
             }
         }
         &:checked {
             background-color: var(--_brutalism-highlight);
             &::after {
-                background-color: var(--_brutalism-ink) !important;
-                transform: translateX(21px) translateY(-50%);
+                transform: translateX($switch-checked-x) translateY(-50%);
             }
+        }
+    }
+    @at-root .neo-glass-material-liquid#{&} .b3-switch:not(:disabled):not([aria-disabled="true"]) {
+        transition: background-color 240ms, box-shadow 240ms, transform 0.45s var(--neo-ease-spring-3);
+        &::after {
+            transition: transform 520ms var(--neo-ease-spring-3), background-color 140ms 70ms, box-shadow 160ms 60ms;
+        }
+        &:active::after {
+            transition: transform 260ms var(--neo-ease-spring-2), background-color 60ms ease-out, box-shadow 100ms;
         }
     }
     @at-root .neo-mode-dark#{&} .b3-switch {
         &:not(:checked) {
             background-color: oklch(from var(--b3-theme-on-background) l c h / 0.12);
         }
-        &::after {
-            background-color: var(--b3-theme-on-surface);
+        &:not(:checked)::after {
+            background-color: var(--b3-theme-on-surface) !important;
         }
         &:checked {
             background-color: color-mix(var(--_brutalism-highlight) 60%, white);
+        }
+    }
+    .b3-slider,
+    .protyle-scroll__bar .b3-slider {
+        &::-webkit-slider-runnable-track {
+            background-color: var(--b3-theme-background);
+            box-shadow: 0 0 0 1.5px var(--_brutalism-ink) inset;
+        }
+        &::-webkit-slider-thumb {
+            background-color: var(--_brutalism-highlight) !important;
+            backdrop-filter: none !important;
         }
     }
     .b3-text-field,

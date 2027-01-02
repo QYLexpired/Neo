@@ -81,7 +81,6 @@ $ref-annotation-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000
 .av__celltext--rich span[data-type~=virtual-block-ref] {
     @include link.link-underline-hover;
 }
-// PDF 导出时，思源将块引用从 span 转为 a。
 body[data-export-pdf="true"] #preview .protyle-wysiwyg a[data-type~=block-ref] {
     @include link.link-underline(dashed);
 }

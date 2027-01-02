@@ -69,7 +69,7 @@ $message-exit:
     display: none;
 }
 .b3-snackbar__content {
-    @include menu.menu-container-direct;
+    @include menu.menu-container-direct($liquid: menu);
     padding: 12px 24px !important; // 覆盖内联
     pre {
         padding: 8px 12px;

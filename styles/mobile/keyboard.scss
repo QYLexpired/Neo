@@ -4,7 +4,8 @@
 #keyboardToolbar {
     @include menu.menu-container-direct(
         $radius: utils.$radius-box utils.$radius-box 0 0,
-        $scope: global
+        $scope: global,
+        $liquid: sheet
     );
     &.keyboard--sheet-open {
         border-radius: 0;
@@ -39,7 +40,7 @@
     }
 }
 .protyle-util--mobile {
-    @include component.floating-element(utils.$radius-card);
+    @include component.floating-element(utils.$radius-card, $liquid: menu);
     border: unset;
     top: 12px !important;
     left: 12px !important;

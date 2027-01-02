@@ -27,7 +27,7 @@
     }
 }
 .sy__outline.workspace-review-outline--active {
-    @include dialog.dialog-container-layered;
+    @include dialog.dialog-container-layered($liquid: dialog);
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -96,7 +96,7 @@
 }
 .card__v2-session.fullscreen {
     background-color: var(--b3-theme-background);
-    @include utils.frostedglass($blur: l, $color: background, $scope: global);
+    @include utils.glass-material($blur: l, $color: background, $scope: global);
 }
 .card__v2-session-header,
 .mobile-bottom-sheet-dialog .card__v2-session-info,
@@ -292,8 +292,8 @@
 }
 @media (max-width: 839px) {
     .card__v2-image-options {
-        @include menu.menu-container-direct;
-        .neo-frostedglass-luminous-on & {
+        @include menu.menu-container-direct($liquid: menu);
+        .neo-glass-luminous-on & {
             overflow: auto;
         }
     }
@@ -303,7 +303,7 @@
     outline-offset: -2px;
 }
 .card__v2-image-selection-tools {
-    @include component.floating-element(utils.$capsule);
+    @include component.floating-element(utils.$capsule, $liquid: capsule);
     box-sizing: border-box;
     align-items: center;
     padding: 4px;

@@ -1,49 +1,87 @@
+@use "sass:math";
 @use "../utils";
-// switch
-$switch-border-width: 2px;
-$switch-thumb-height: 13px;
-$switch-thumb-width: 21px;
-$switch-width: 36px;
+$switch-height: 18px;
+$switch-unit: math.div($switch-height, 16);
+$switch-width: $switch-unit * 36;
+$switch-inset: $switch-unit * 1.25;
+$switch-thumb-width: $switch-unit * 20.75;
+$switch-thumb-height: $switch-height - $switch-inset * 2;
+$lens-padding: 3px;
+$lens-width: $switch-thumb-width + $lens-padding * 2;
+$lens-height: $switch-thumb-height + $lens-padding * 2;
+$switch-checked-x: $switch-width - $switch-thumb-width - $switch-inset;
+$switch-timing: 280ms cubic-bezier(0.26, 0.05, 0.18, 1);
+$switch-slide: translate $switch-timing;
+$thumb-scale: 1.54;
 .b3-switch {
     width: $switch-width;
-    height: calc($switch-thumb-height + $switch-border-width * 2);
+    height: $switch-height;
     @include utils.superellipse(utils.$capsule);
+    @supports (corner-shape: superellipse(1.04)) {
+        border-radius: #{8.16 * $switch-unit} / 50%;
+        corner-shape: superellipse(1.04);
+    }
     border: none;
     background-color: var(--b3-switch-background);
     box-shadow: 0 4px 8px -3px rgba(0, 0, 0, 0.15) inset;
-    transition: background-color 0.8s, box-shadow 0.8s, transform 0.45s var(--neo-ease-spring-3);
+    overflow: visible;
+    transition: background-color $switch-timing, box-shadow 180ms, transform 0.45s var(--neo-ease-spring-3);
+    &::before,
+    &::after {
+        top: 50%;
+        translate: $switch-inset -50%;
+        transform: none;
+        transition: $switch-slide, utils.$thumb-release;
+    }
     &::before {
         display: none !important;
+        @include utils.root-state(".neo-glass-material-liquid") {
+            display: block !important;
+            width: $lens-width;
+            height: $lens-height;
+            left: -$lens-padding;
+            border-radius: 0;
+            opacity: 1;
+            background-color: transparent;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 #{math.div($lens-width, 1px)} #{math.div($lens-height, 1px)}' preserveAspectRatio='none'%3E%3Crect x='#{$lens-padding}' y='#{$lens-padding}' width='#{$switch-thumb-width}' height='#{$switch-thumb-height}' rx='#{math.div($switch-thumb-height, 2)}'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+        }
     }
     &::after {
         width: $switch-thumb-width;
         height: $switch-thumb-height;
         @include utils.superellipse(utils.$capsule);
-        top: 50%;
+        @supports (corner-shape: superellipse(1.045)) {
+            border-radius: #{6.93 * $switch-unit} / 50%;
+            corner-shape: superellipse(1.045);
+        }
         left: 0;
-        transform: translateX(2px) translateY(-50%);
         background-color: var(--b3-switch-thumb);
-        transition: 0.6s var(--neo-ease-spring-3);
     }
     &:checked {
         background-color: var(--neo-switch-primary);
+        &::before,
         &::after {
-            @include utils.superellipse(utils.$capsule);
-            top: 50%;
-            left: 0;
-            transform: translateX(13px) translateY(-50%);
-            background-color: var(--b3-switch-checked) !important;
+            translate: $switch-checked-x -50%;
+            transform: none;
+        }
+        &::after {
+            background-color: var(--b3-switch-checked);
             box-shadow: var(--b3-switch-thumb-shadow);
         }
     }
-    &:active {
+    &:active:not(:disabled):not([aria-disabled="true"]) {
+        &::before,
         &::after {
-            transform: translateX(2px) translateY(-50%) scale(1.35) !important;
-            box-shadow: var(--neo-main-shadow);
+            transform: scale($thumb-scale) !important;
+            transition: $switch-slide, utils.$thumb-press;
         }
-        &:checked {
-            &::after {
-                transform: translateX(12px) translateY(-50%) scale(1.35) !important;
+        &::before {
+            @include utils.glass-liquid(switch, $color: thumb);
+        }
+        &::after {
+            box-shadow: var(--neo-main-shadow);
+            @include utils.root-state(".neo-glass-material-liquid") {
+                background-color: transparent;
             }
         }
     }

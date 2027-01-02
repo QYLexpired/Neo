@@ -1,0 +1,252 @@
+@use "sass:map";
+@use "rootstate";
+@use "superellipse";
+$_blur-sizes: (t: 3px, s: 6px, m: 12px, l: 20px, g: 32px);
+$_colors: (background: --b3-theme-background, surface: --b3-theme-surface, menu: --b3-menu-background, thumb: --b3-switch-thumb);
+$_liquid-defaults: (
+    blur: var(--_glass-liquid-blur),
+    alpha: var(--_glass-liquid-alpha),
+    saturate: var(--_glass-liquid-saturate)
+);
+$_menu-filters: (filter: url("#neo-liquidglass-menu"), filter-round: url("#neo-liquidglass-menu-round"));
+$_dialog-filters: (filter: url("#neo-liquidglass-dialog"), filter-round: url("#neo-liquidglass-dialog-round"));
+$_thumb-material: (blur: 0, saturate: 1.035, brightness: 1.035);
+$_liquid-presets: (
+    menu: map.merge($_liquid-defaults, $_menu-filters),
+    dialog: map.merge($_liquid-defaults, $_dialog-filters),
+    dialog-loading: map.merge($_liquid-defaults, $_menu-filters),
+    sheet: map.merge($_liquid-defaults, (
+        filter: url("#neo-liquidglass-sheet"),
+        filter-round: url("#neo-liquidglass-sheet-round")
+    )),
+    popover: map.merge($_liquid-defaults, $_dialog-filters),
+    dock: map.merge($_liquid-defaults, (
+        filter: url("#neo-liquidglass-dock"),
+        filter-round: url("#neo-liquidglass-dock-round")
+    )),
+    dock-left: map.merge($_liquid-defaults, (filter: url("#neo-liquidglass-dock-left"))),
+    dock-right: map.merge($_liquid-defaults, (filter: url("#neo-liquidglass-dock-right"))),
+    dock-bottom: map.merge($_liquid-defaults, (filter: url("#neo-liquidglass-dock-bottom"))),
+    tooltip: map.merge($_liquid-defaults, (
+        filter: url("#neo-liquidglass-tooltip"),
+        filter-round: url("#neo-liquidglass-tooltip-round")
+    )),
+    status: map.merge($_liquid-defaults, (
+        filter: url("#neo-liquidglass-status"),
+        filter-round: url("#neo-liquidglass-status-round")
+    )),
+    capsule: map.merge($_liquid-defaults, (filter: url("#neo-liquidglass-capsule"))),
+    switch: map.merge($_thumb-material, (filter: url("#neo-liquidglass-switch"), alpha: 0.04)),
+    slider: map.merge($_thumb-material, (filter: var(--_glass-slider-filter), alpha: 0.12)),
+    preview: map.merge($_liquid-defaults, (filter: url("#neo-liquidglass-preview")))
+);
+:root {
+    --_glass-brightness: 1.05;
+}
+.neo-glass-material-liquid,
+.neo-glass-material-frosted.neo-glass-variant-light {
+    @each $size, $blur in $_blur-sizes {
+        --_glass-frosted-blur-#{$size}: #{$blur};
+    }
+    --_glass-frosted-alpha: 0.8;
+    --_glass-frosted-saturate: 1.5;
+}
+.neo-glass-material-frosted.neo-glass-variant-heavy {
+    --_glass-frosted-blur-t: 8px;
+    --_glass-frosted-blur-s: 12px;
+    --_glass-frosted-blur-m: 15px;
+    --_glass-frosted-blur-l: 24px;
+    --_glass-frosted-blur-g: 36px;
+    --_glass-frosted-alpha: 0.75;
+    --_glass-frosted-saturate: 1.8;
+}
+.neo-glass-material-liquid {
+    &.neo-glass-variant-clear {
+        --_glass-liquid-blur: 1px;
+        --_glass-liquid-alpha: 0.65;
+        --_glass-liquid-saturate: 1.8;
+        &.neo-glass-preview {
+            --_glass-liquid-blur: 0.5px;
+            --_glass-liquid-alpha: 0.5;
+        }
+    }
+    &.neo-glass-variant-balanced {
+        --_glass-liquid-blur: 2px;
+        --_glass-liquid-alpha: 0.7;
+        --_glass-liquid-saturate: 1.5;
+    }
+}
+@function glass-state($state, $scope: null) {
+    @if $scope == preview {
+        @return ":root .neo-glass-preview#{$state}";
+    }
+    $root: if(sass($scope == global): ".neo-glass-scope-global"; else: "");
+    @return "#{$root}#{$state}";
+}
+@mixin glass-layer($scope: null) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    corner-shape: inherit;
+    pointer-events: none;
+    @include rootstate.root-state(if(sass($scope == global): ".neo-glass-scope-global"; else: ".neo-glass")) {
+        content: "";
+    }
+}
+@mixin _render-material($selectors, $filter, $color-var, $alpha, $saturate, $brightness: null) {
+    @include rootstate.root-state($selectors) {
+        background-color: oklch(from var(#{$color-var}) l c h / #{$alpha});
+        backdrop-filter: $filter saturate($saturate) brightness($brightness or var(--_glass-brightness));
+    }
+}
+@function _liquid-filter($filter, $blur) {
+    @return if(sass($blur == 0): $filter; else: blur($blur) $filter);
+}
+@mixin glass-liquid($name, $color: background, $scope: null) {
+    $preset: map.get($_liquid-presets, $name);
+    @if $preset == null {
+        @error "Unknown liquid glass preset: #{$name}";
+    }
+    $selector: glass-state(".neo-glass-material-liquid", $scope);
+    $color-var: map.get($_colors, $color) or --b3-theme-background;
+    $blur: map.get($preset, blur);
+    $alpha: map.get($preset, alpha);
+    $saturate: map.get($preset, saturate);
+    $filter: _liquid-filter(map.get($preset, filter), $blur);
+    $round: map.get($preset, filter-round);
+    $brightness: map.get($preset, brightness);
+    @include rootstate.root-state($selector) {
+        @content;
+    }
+    @if $round {
+        @supports not (corner-shape: superellipse(superellipse.$superellipse-factor)) {
+            @include _render-material($selector, _liquid-filter($round, $blur), $color-var, $alpha, $saturate, $brightness);
+        }
+        @supports (corner-shape: superellipse(superellipse.$superellipse-factor)) {
+            @include _render-material($selector, $filter, $color-var, $alpha, $saturate, $brightness);
+        }
+    } @else {
+        @include _render-material($selector, $filter, $color-var, $alpha, $saturate, $brightness);
+    }
+}
+@mixin glass-frosted($blur: s, $color: background, $alpha: var(--_glass-frosted-alpha), $scope: null, $liquid: null) {
+    $frosted: glass-state(".neo-glass-material-frosted", $scope);
+    $color-var: map.get($_colors, $color) or --b3-theme-background;
+    $blur-value: if(sass(map.has-key($_blur-sizes, $blur)): var(--_glass-frosted-blur-#{$blur}); else: $blur);
+    @if $liquid == null {
+        $frosted: ($frosted, glass-state(".neo-glass-material-liquid", $scope));
+    }
+    @include _render-material($frosted, blur(#{$blur-value}), $color-var, $alpha, var(--_glass-frosted-saturate));
+}
+@mixin glass-material($blur: s, $color: background, $alpha: var(--_glass-frosted-alpha), $scope: null, $liquid: null) {
+    @if $liquid != null {
+        @include glass-liquid($liquid, $color, $scope);
+    }
+    @include glass-frosted($blur, $color, $alpha, $scope, $liquid);
+}
+.neo-mode-light {
+    --_glass-luminous-menu-glow: 0 0 0 3px oklch(from var(--b3-theme-on-background) calc(l - 0.35) c h / 0.225) inset;
+    --_glass-luminous-dialog-glow: 0 0 0 3px oklch(from var(--b3-theme-on-background) calc(l - 0.35) c h / 0.225) inset;
+    --_glass-luminous-floating-glow: 0 0 0 3px oklch(from var(--b3-theme-on-background) calc(l - 0.35) c h / 0.225) inset;
+    --_glass-luminous-floating-shadow: 0 0 0 0.5px oklch(from var(--b3-theme-on-background) calc(l - 0.035) c h / 0.08), 0.5px 0 0 0 oklch(from var(--b3-theme-on-background) calc(l - 0.035) c h / 0.25), -0.5px 0 0 0 oklch(from var(--b3-theme-on-background) calc(l - 0.035) c h / 0.25), 0 0 0 0.5px oklch(from var(--b3-theme-background) 0.99 c h / 0.06) inset, 0 1px 1px -0.5px oklch(from var(--b3-theme-background) 0.99 c h / 0.68) inset, 0 -1px 1px -0.5px oklch(from var(--b3-theme-background) 0.99 c h / 0.6) inset;
+    // 子菜单宽度落在半像素时，毛玻璃合成可能吞掉 0.5px 零模糊的右外描边；把左右描边画在铺满菜单的 ::before 玻璃层内侧
+    --_glass-luminous-menu-shadow-blur: 0 0 transparent;
+    --_glass-luminous-menu-shadow-inset: 0 0 0 0.5px oklch(from var(--b3-theme-on-background) calc(l - 0.035) c h / 0.095) inset, 0.5px 0 0 0 oklch(from var(--b3-theme-on-background) calc(l - 0.035) c h / 0.265) inset, -0.5px 0 0 0 oklch(from var(--b3-theme-on-background) calc(l - 0.035) c h / 0.265) inset, 0 0 0 0.5px oklch(from var(--b3-theme-background) 0.99 c h / 0.06) inset, 0 1px 1px -0.5px oklch(from var(--b3-theme-background) 0.99 c h / 0.68) inset, 0 -1px 1px -0.5px oklch(from var(--b3-theme-background) 0.99 c h / 0.6) inset;
+    --_glass-luminous-menu-shadow: var(--_glass-luminous-menu-shadow-inset), var(--_glass-luminous-menu-shadow-blur);
+    --_glass-luminous-dialog-shadow-blur: 0 0 0 0.5px oklch(from var(--b3-theme-on-background) calc(l - 0.035) c h / 0.135), 0.5px 0 0 0 oklch(from var(--b3-theme-on-background) calc(l - 0.035) c h / 0.265), -0.5px 0 0 0 oklch(from var(--b3-theme-on-background) calc(l - 0.035) c h / 0.265);
+}
+.neo-mode-dark {
+    --_glass-brightness: 0.9;
+    --_glass-luminous-menu-glow: 0 0 0 3px oklch(from var(--b3-theme-background) calc(l - 0.35) c h / 0.8) inset;
+    --_glass-luminous-dialog-glow: 0 0 0 3px oklch(from var(--b3-theme-background) calc(l - 0.35) c h / 0.8) inset;
+    --_glass-luminous-floating-glow: 0 0 0 3px oklch(from var(--b3-theme-background) calc(l - 0.35) c h / 0.8) inset;
+    --_glass-luminous-floating-shadow: 0.5px 0 0 0 oklch(from var(--b3-theme-background) calc(l - 0.05) c h / 0.8), -0.5px 0 0 0 oklch(from var(--b3-theme-background) calc(l - 0.05) c h / 0.8), 0 0 0 0.5px oklch(from var(--b3-theme-on-background) calc(l + 0.02) c h / 0.05) inset, 0 0.75px 1px -0.5px oklch(from var(--b3-theme-on-background) calc(l + 0.05) c h / 0.48) inset, 0 -0.75px 1px -0.5px oklch(from var(--b3-theme-on-background) calc(l + 0.05) c h / 0.48) inset;
+    --_glass-luminous-menu-shadow-blur: 1px 0 0 0 oklch(from var(--b3-theme-background) calc(l - 0.05) c h / 0.8), -1px 0 0 0 oklch(from var(--b3-theme-background) calc(l - 0.05) c h / 0.8);
+    --_glass-luminous-menu-shadow-inset: 0 0 0 1px oklch(from var(--b3-theme-on-background) calc(l + 0.02) c h / 0.05) inset, 0 1px 1px -0.5px oklch(from var(--b3-theme-on-background) calc(l + 0.05) c h / 0.5) inset, 0 -1px 1px -0.5px oklch(from var(--b3-theme-on-background) calc(l + 0.05) c h / 0.5) inset;
+    --_glass-luminous-menu-shadow: var(--_glass-luminous-menu-shadow-inset), var(--_glass-luminous-menu-shadow-blur);
+    --_glass-luminous-dialog-shadow-blur: 1px 0 0 0 oklch(from var(--b3-theme-background) calc(l - 0.05) c h / 0.8), -1px 0 0 0 oklch(from var(--b3-theme-background) calc(l - 0.05) c h / 0.8);
+}
+$_luminous-presets: (
+    menu-container-layered: (
+        shadow-property: --b3-menu-shadow-blur,
+        shadow-source: --_glass-luminous-menu-shadow-blur,
+        extra-vars: (--b3-menu-shadow-inset: var(--_glass-luminous-menu-shadow-inset)),
+        glow-source: --_glass-luminous-menu-glow,
+        pseudo: after,
+        blur: 7px,
+        offset: 16px,
+        overflow: visible
+    ),
+    menu-container-direct: (
+        shadow-property: --b3-menu-shadow,
+        shadow-source: --_glass-luminous-menu-shadow,
+        glow-source: --_glass-luminous-menu-glow,
+        pseudo: before,
+        blur: 7px,
+        offset: 16px,
+        overflow: visible
+    ),
+    dialog-container-layered: (
+        shadow-property: --b3-dialog-shadow-blur,
+        shadow-source: --_glass-luminous-dialog-shadow-blur,
+        glow-source: --_glass-luminous-dialog-glow,
+        pseudo: after,
+        blur: 7px,
+        offset: 16px
+    ),
+    floating: (
+        shadow-property: --neo-main-shadow,
+        shadow-source: --_glass-luminous-floating-shadow,
+        glow-source: --_glass-luminous-floating-glow,
+        pseudo: before,
+        blur: 5px,
+        offset: 10px,
+        overflow: visible
+    )
+);
+@mixin glass-luminous($type, $pseudo: null, $preserve-overflow: false) {
+    $config: map.get($_luminous-presets, $type);
+    @if $config == null {
+        @error "Unknown glass-luminous type: #{$type}";
+    }
+    #{map.get($config, shadow-property)}: var(#{map.get($config, shadow-source)});
+    @each $property, $value in map.get($config, extra-vars) {
+        #{$property}: $value;
+    }
+    @if not $preserve-overflow and map.has-key($config, overflow) {
+        overflow: map.get($config, overflow);
+    }
+    @if $pseudo == null {
+        $pseudo: map.get($config, pseudo);
+    }
+    &::#{$pseudo} {
+        position: absolute;
+        content: "";
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        corner-shape: inherit;
+        pointer-events: none;
+        @include glass-glow($type);
+        @content(map.get($config, offset));
+    }
+}
+@mixin glass-glow($type) {
+    $config: map.get($_luminous-presets, $type);
+    box-shadow: var(#{map.get($config, glow-source)});
+    filter: blur(map.get($config, blur));
+    transform: translate(0px, map.get($config, offset));
+}
+@mixin glass-floating($scope: null, $glass-selector: "&", $liquid: null) {
+    background-color: var(--b3-menu-background);
+    #{$glass-selector} {
+        @include glass-menu($scope: $scope, $liquid: $liquid);
+    }
+}
+@mixin glass-menu($scope: null, $liquid: null) {
+    @include glass-material($blur: t, $color: menu, $scope: $scope, $liquid: $liquid);
+}
+@mixin glass-dialog($scope: null, $liquid: null) {
+    @include glass-material($blur: s, $color: background, $scope: $scope, $liquid: $liquid);
+}

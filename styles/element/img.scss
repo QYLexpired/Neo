@@ -107,6 +107,6 @@
 .table__cell-rich [data-node-id] .img__net,
 .table__cell-rich [data-table-cell-node] .img__net {
     transition: var(--b3-transition);
-    @include component.floating-element(utils.$circle);
+    @include component.floating-element(utils.$circle, $liquid: capsule);
     color: var(--b3-theme-accent);
 }

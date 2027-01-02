@@ -7,7 +7,7 @@
     .neo-mode-dark & {
         backdrop-filter: brightness(0.5);
     }
-    .neo-frostedglass-scope-global & {
+    .neo-glass-scope-global & {
         z-index: -2;
         backdrop-filter: blur(2px);
     }
@@ -30,21 +30,21 @@
         @content;
     }
 }
-@mixin dialog-container-layered($radius: utils.$radius-box) {
+@mixin dialog-container-layered($radius: utils.$radius-box, $liquid: null) {
     border: unset;
     box-shadow: var(--b3-dialog-shadow);
     background-color: var(--b3-theme-background);
     @include utils.superellipse($radius);
-    @include utils.root-state(".neo-frostedglass-scope-global") {
+    @include utils.root-state(".neo-glass-scope-global") {
         background-color: transparent;
         box-shadow: var(--b3-dialog-shadow-blur);
     }
-    @include utils.root-state(".neo-frostedglass-scope-global.neo-frostedglass-luminous-on") {
-        @include utils.frostedglass-luminous(dialog-container-layered);
+    @include utils.root-state(".neo-glass-scope-global.neo-glass-luminous-on") {
+        @include utils.glass-luminous(dialog-container-layered);
     }
     &::before {
-        @include utils.frostedglass-layer($scope: global);
-        @include utils.frostedglass-dialog($scope: global);
+        @include utils.glass-layer($scope: global);
+        @include utils.glass-dialog($scope: global, $liquid: $liquid);
         box-shadow: var(--b3-dialog-shadow-inset);
     }
 }
@@ -58,6 +58,15 @@
 }
 .b3-dialog__loading {
     @include dialog-container-layered(utils.$radius-card);
+}
+.b3-dialog:not(.b3-dialog--window) {
+    &:not([data-frontend$="mobile"] [data-key="dialog-opencard"] > .b3-dialog) > .b3-dialog__container:not(.mobile-bottom-sheet)::before,
+    [data-frontend$="desktop"] & .config__panel .config__view::before {
+        @include utils.glass-liquid(dialog, $scope: global);
+    }
+    & > .b3-dialog__loading::before {
+        @include utils.glass-liquid(dialog-loading, $scope: global);
+    }
 }
 .b3-dialog__progress {
     @include progress.progress-track;

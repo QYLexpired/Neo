@@ -1,8 +1,5 @@
 @use "../utils";
 @use "../component";
-:root {
-    --_emoji-transiton: 0.65s var(--neo-ease-spring-4);
-}
 [data-key="dialog-emojis"] .b3-dialog__scrim {
     opacity: 0 !important;
     transition: none !important;
@@ -15,7 +12,7 @@
     .emojis__type {
         @include utils.icon;
         @include utils.superellipse(utils.$radius-item);
-        transition: var(--_emoji-transiton);
+        transition: 0.65s var(--neo-ease-spring-4);
         &:hover,
         &.emojis__type--current {
             color: var(--b3-theme-on-background);
@@ -28,7 +25,7 @@
         @include utils.icon;
         @include utils.superellipse(utils.$radius-item);
         color: unset;
-        transition: var(--_emoji-transiton);
+        transition: 0.65s var(--neo-ease-spring-4);
         &:hover {
             animation: neo-emoji-flow 0.32s var(--neo-ease-out-2) both;
             transform: scale(1.35);
@@ -52,7 +49,7 @@
     max-width: fit-content;
     padding: 4px 12px !important;
     color: var(--b3-theme-on-surface);
-    @include component.floating-element(utils.$capsule);
+    @include component.floating-element(utils.$capsule, $liquid: capsule);
 }
 .emojis__types {
     padding: 8px 8px 0 8px;

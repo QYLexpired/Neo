@@ -234,7 +234,7 @@
     height: 32px;
     border: unset;
     color: var(--b3-theme-on-surface);
-    @include component.floating-element;
+    @include component.floating-element(utils.$circle, $liquid: capsule);
     @include component.floating-button-press;
 }
 // Token 用量

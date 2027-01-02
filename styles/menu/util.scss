@@ -1,7 +1,7 @@
 @use "../utils";
 @use "menu";
 .protyle-util:not(.protyle-util--mobile) {
-    @include menu.menu-container-direct;
+    @include menu.menu-container-direct($liquid: menu);
 }
 .protyle-util {
     padding: var(--_menu-padding) 0;
@@ -32,12 +32,11 @@
 }
 .color__square,
 .protyle-font__style {
-    transition: var(--b3-transition);
     box-shadow: unset;
     outline: 0.5px solid oklch(from currentColor l c h / 0.18);
     outline-offset: -0.5px;
     @include utils.superellipse(utils.$circle);
-    transition: var(--_emoji-transiton);
+    transition: 0.65s var(--neo-ease-spring-4);
     &:hover {
         box-shadow: unset !important;
         scale: 1.15;

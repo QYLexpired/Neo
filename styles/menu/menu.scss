@@ -1,6 +1,5 @@
 @use "../utils";
 @mixin menu-item-child {
-    // 菜单项的子元素
     & > .b3-menu__icon,
     & > .b3-menu__label,
     & > .b3-menu__label .b3-label__text,
@@ -15,7 +14,6 @@
     }
 }
 @mixin menu-item-child-bg {
-    // 菜单项的子元素（更改background-color）
     & > .window-workspace__selection .window-workspace__check {
         &[type="checkbox"],
         &[type="radio" i]::before,
@@ -25,7 +23,6 @@
     }
 }
 @mixin menu-item-child-trans-origin {
-    // 特殊的菜单项子元素需要变化
     & > .window-workspace__selection .window-workspace__check[type="radio" i]::before {
         transition-property: none;
     }
@@ -34,12 +31,10 @@
     }
 }
 @mixin menu-item-child-trans-current {
-    // 特殊的菜单项子元素在悬停时需要变化
     & > .b3-switch,
     & > .b3-menu__label .b3-switch {
         outline: 1px solid;
         @include utils.contrast-color(--neo-menu-primary, outline-color, 0.3);
-        transition: none;
     }
     & > .b3-text-field,
     & > .b3-menu__label .b3-text-field,
@@ -53,7 +48,6 @@
     }
 }
 @mixin menu-item-warning {
-    // 警告色菜单项
     &.b3-menu__item--warning,
     &[data-type="delete-view"],
     &[data-type="remove"],
@@ -62,34 +56,34 @@
         @content;
     }
 }
-@mixin menu-container-layered($radius: utils.$radius-card) {
+@mixin menu-container-layered($radius: utils.$radius-card, $liquid: null) {
     border: unset;
     box-shadow: var(--b3-menu-shadow);
     background-color: var(--b3-menu-background);
     @include utils.superellipse($radius);
-    @include utils.root-state(".neo-frostedglass") {
+    @include utils.root-state(".neo-glass") {
         background-color: transparent;
         box-shadow: var(--b3-menu-shadow-blur);
     }
-    @include utils.root-state(".neo-frostedglass-luminous-on") {
-        @include utils.frostedglass-luminous(menu-container-layered);
+    @include utils.root-state(".neo-glass-luminous-on") {
+        @include utils.glass-luminous(menu-container-layered);
     }
     &::before {
-        @include utils.frostedglass-layer;
-        @include utils.frostedglass-menu;
+        @include utils.glass-layer;
+        @include utils.glass-menu($liquid: $liquid);
         box-shadow: var(--b3-menu-shadow-inset);
     }
 }
-@mixin menu-container-direct($radius: utils.$radius-card, $luminous: true, $scope: null) {
+@mixin menu-container-direct($radius: utils.$radius-card, $luminous: true, $scope: null, $liquid: null) {
     @include utils.superellipse($radius);
     background-color: var(--b3-menu-background);
-    @include utils.frostedglass-menu($scope: $scope);
+    @include utils.glass-menu($scope: $scope, $liquid: $liquid);
     border: unset;
     box-shadow: var(--b3-menu-shadow);
     @if $luminous {
-        $scope-selector: if(sass($scope == global): ".neo-frostedglass-scope-global"; else: "");
-        @include utils.root-state("#{$scope-selector}.neo-frostedglass-luminous-on") {
-            @include utils.frostedglass-luminous(menu-container-direct);
+        $scope-selector: if(sass($scope == global): ".neo-glass-scope-global"; else: "");
+        @include utils.root-state("#{$scope-selector}.neo-glass-luminous-on") {
+            @include utils.glass-luminous(menu-container-direct);
         }
     }
 }
@@ -121,6 +115,12 @@
     --b3-ui-menu-padding: var(--_menu-padding) 0;
     --b3-ui-menu-item-padding: 0 var(--_menu-padding);
 }
+.b3-menu:not(.b3-menu--fullscreen):not(.b3-menu--sheet) {
+    &::before,
+    .b3-menu__submenu::before {
+        @include utils.glass-liquid(menu, $color: menu);
+    }
+}
 .b3-menu__submenu {
     padding: var(--b3-ui-menu-padding);
 }
@@ -143,7 +143,6 @@
     }
 }
 @mixin menu-item-current {
-    // 当前或悬停的菜单项
     &.b3-menu__item--current:not(.b3-menu__item--readonly):not([data-type=nobg]):not(.av__relation-table-row),
     &.b3-menu__item--show:not(.b3-menu__item--readonly),
     &.pdf__util__hide:hover,
@@ -154,7 +153,6 @@
     }
 }
 @mixin menu-item-current-style {
-    // 当前或悬停的菜单项样式
     background-color: var(--neo-menu-primary);
     @include utils.contrast-color(--neo-menu-primary);
     @include menu-item-warning {
@@ -204,9 +202,6 @@
     &:hover {
         opacity: 1;
     }
-}
-.neo-menu-item-second-icon-space {
-    width: 16px;
 }
 // 数据库菜单
 .av__panel .b3-menu__label {

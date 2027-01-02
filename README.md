@@ -5,13 +5,9 @@
 > Neo is completely free. If you enjoy it, you’re welcome to give it a star on [GitHub](https://github.com/QYLexpired/Neo) or [buy me a coffee](https://icnmjy02sv9g.feishu.cn/wiki/FekNwrtB7ia1WckYelRckwzZnig?from=from_copylink).
 ## <span style="font-family: neo;">Changelog</span>
 See the [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) for the full update history.
-### <span style="font-family: neo;">1.8.12</span>
-- Added full styling support for mind maps
-- Fixed incorrect indentation in the sidebar’s tag list
-- Refined several textures
-- Added options to customize banner effects in Super Fusion
-- Improved the window controls on Linux
-- Removed support for Traditional Chinese
+### <span style="font-family: neo;">2.0.0</span>
+- Added Liquid Glass as a material option
+- Added particle effects to snackbars
 ## <span style="font-family: neo;">Notes</span>
 - Some of Neo’s styles and features go beyond what CSS alone can do, so you’ll need to install and enable the [Neo+](https://github.com/QYLexpired/Neo-Plus) companion plugin ([open Neo+ in the Bazaar](siyuan://bazaar/plugins/Neo-Plus/readme)).
 - Neither Neo nor Neo+ changes your document data. You can enable or disable either at any time without migrating your notes.
@@ -22,7 +18,7 @@ See the [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) fo
 #### <span style="font-family: neo;">Refined Design</span>
 - Uses the OKLCH color space to support flexible palettes while keeping text readable
 - Smooth, rounded corners follow the curve of a superellipse
-- Frosted glass adds translucency and depth across the interface
+- Glass adds translucency and depth across the interface
 - Overflow fades soften the edges of scrollable content
 - Spring animations give transitions and interaction feedback a more natural feel
 #### <span style="font-family: neo;">A World of Color</span>
@@ -58,8 +54,8 @@ Some features change SiYuan’s default styling extensively, which leads to comp
     - Its blur and refraction effects may cause lag
 - Multicolumn Slash Menu
     - In split view, the menu may extend over another editor, preventing the caret in the covered area from moving to other blocks with the arrow keys
-- Frosted Glass
-    - Increases rendering load. If you notice lag, turn it off or switch to Lightweight mode
+- Glass Material
+    - Glass effects increase rendering load. Enable Liquid Glass with particular care. If you notice lag, turn off glass effects or switch to Lightweight mode
 - Fluid Cursor
     - The cursor trail can significantly slow down the interface. Enable it with care
 ## <span style="font-family: neo;">Acknowledgements</span>

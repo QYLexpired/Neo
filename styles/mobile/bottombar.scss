@@ -8,7 +8,7 @@ html[data-frontend="mobile"] body.body--android::after {
     z-index: 2;
 }
 #mobileBottomBar {
-    @include component.floating-element(utils.$capsule);
+    @include component.floating-element(utils.$capsule, $liquid: capsule);
     border: unset;
     padding: 0;
     justify-self: center;

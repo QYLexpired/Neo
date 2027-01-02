@@ -1,12 +1,16 @@
+@use "../utils";
 :where(.sync-checkout):not(.mobile-sheet-layout--standalone) > .sync-checkout__scrim {
     backdrop-filter: brightness(0.75);
     .neo-mode-dark & {
         backdrop-filter: brightness(0.5);
     }
-    .neo-frostedglass-scope-global & {
+    .neo-glass-scope-global & {
         z-index: -2;
         backdrop-filter: blur(2px);
     }
+}
+.sync-checkout:not(.mobile-sheet-layout--standalone) > .sync-checkout__panel.b3-dialog__loading::before {
+    @include utils.glass-liquid(dialog-loading, $scope: global);
 }
 .sync-checkout__notice {
     color: var(--b3-theme-on-surface);

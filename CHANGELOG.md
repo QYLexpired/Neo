@@ -1,3 +1,8 @@
+### v2.0.0 / 2027-01-02
+- 引入液态玻璃材质
+- 为消息提示框引入粒子动效
+- Added Liquid Glass as a material option
+- Added particle effects to snackbars
 ### v1.8.12 / 2026-12-30
 - 全面适配思维导图样式
 - 修复侧栏标签列表缩进异常的问题

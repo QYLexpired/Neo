@@ -1,6 +1,6 @@
 @use "../menu";
 .graph__panel {
-    @include menu.menu-container-direct;
+    @include menu.menu-container-direct($liquid: menu);
     top: 50px;
     bottom: 8px;
     right: -200%;

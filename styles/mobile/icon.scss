@@ -39,7 +39,7 @@
     margin: 2px;
     height: 16px;
     width: 16px;
-    @include component.floating-element(utils.$circle, $luminous: $luminous);
+    @include component.floating-element(utils.$circle, $luminous: $luminous, $liquid: capsule);
     @include component.floating-button-press;
     &:hover {
         scale: 1;
@@ -57,18 +57,18 @@
     border-radius: utils.$circle;
     pointer-events: none;
     z-index: 1;
-    @include utils.frostedglass-glow(floating);
+    @include utils.glass-glow(floating);
 }
 @mixin mobile-panel-svg($selector) {
     > #{$selector} {
         @include mobile-panel-icon;
     }
     @supports (anchor-scope: --_panel-icon) and (width: anchor-size(width, 0px)) {
-        @include utils.root-state(".neo-frostedglass-luminous-on") {
+        @include utils.root-state(".neo-glass-luminous-on") {
             anchor-scope: --_panel-icon, --_model-close;
             > #{$selector} {
                 anchor-name: --_panel-icon;
-                --neo-main-shadow: var(--_frostedglass-luminous-floating-shadow);
+                --neo-main-shadow: var(--_glass-luminous-floating-shadow);
             }
             &::after {
                 @include anchored-glow(--_panel-icon);
@@ -83,7 +83,7 @@
     @include mobile-panel-svg(".toolbar__icon");
 }
 @supports (anchor-scope: --_panel-icon) and (width: anchor-size(width, 0px)) {
-    .neo-frostedglass-luminous-on #model > .toolbar {
+    .neo-glass-luminous-on #model > .toolbar {
         > #modelClose {
             anchor-name: --_model-close;
         }
@@ -122,6 +122,7 @@
     display: none;
 }
 [data-frontend$="mobile"] .config__view .b3-dialog__header .block__logo,
+#menu .config--mobile .config-bazaar__readme .item__header,
 #model .config--mobile .config-bazaar__readme .item__header {
     width: 32px;
     height: 32px;
