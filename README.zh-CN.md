@@ -5,6 +5,8 @@
 > Neo主题是完全免费的，如果喜欢这个主题，欢迎在[GitHub](https://github.com/QYLexpired/Neo)为我点亮小星星，也可以[请我喝杯咖啡](https://icnmjy02sv9g.feishu.cn/wiki/FekNwrtB7ia1WckYelRckwzZnig?from=from_copylink)
 ## 更新日志
 完整更新历史可查看[CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md)
+### <span style="font-family: neo;">2.0.1</span>
+- 出于性能考虑，在移动端禁用液态玻璃材质
 ### <span style="font-family: neo;">2.0.0</span>
 - 引入液态玻璃材质
 - 为消息提示框引入粒子动效

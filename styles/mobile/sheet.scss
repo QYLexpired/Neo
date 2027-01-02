@@ -78,6 +78,10 @@
             }
         }
     }
+    .mobile-bottom-sheet .card__main:not(.fullscreen),
+    .protyle-db-row--mobile {
+        background-color: transparent;
+    }
     .b3-menu--sheet .b3-menu__title::before,
     .mobile-bottom-sheet > .b3-menu__title--root::before,
     .ai-editor-panel--mobile .ai-editor-panel__grip::before {

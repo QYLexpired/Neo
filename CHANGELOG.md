@@ -1,3 +1,6 @@
+### v2.0.1 / 2027-01-02
+- 出于性能考虑，在移动端禁用液态玻璃材质
+- Disabled Liquid Glass on mobile devices to prevent slowdowns
 ### v2.0.0 / 2027-01-02
 - 引入液态玻璃材质
 - 为消息提示框引入粒子动效

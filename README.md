@@ -5,6 +5,8 @@
 > Neo is completely free. If you enjoy it, you’re welcome to give it a star on [GitHub](https://github.com/QYLexpired/Neo) or [buy me a coffee](https://icnmjy02sv9g.feishu.cn/wiki/FekNwrtB7ia1WckYelRckwzZnig?from=from_copylink).
 ## <span style="font-family: neo;">Changelog</span>
 See the [CHANGELOG](https://github.com/QYLexpired/Neo/blob/main/CHANGELOG.md) for the full update history.
+### <span style="font-family: neo;">2.0.1</span>
+- Disabled Liquid Glass on mobile devices to prevent slowdowns
 ### <span style="font-family: neo;">2.0.0</span>
 - Added Liquid Glass as a material option
 - Added particle effects to snackbars

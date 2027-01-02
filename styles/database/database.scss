@@ -84,6 +84,9 @@ $database-title-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000
 .av__cell:hover .block__icon {
     background-color: transparent !important;
 }
+[data-frontend$="mobile"] .av__cell[data-dtype="block"]:not(.av__cell--header) .av__row-actions {
+    overflow: visible;
+}
 .av__row-actions .av__row-action,
 .av__cell-action {
     @include utils.icon;
